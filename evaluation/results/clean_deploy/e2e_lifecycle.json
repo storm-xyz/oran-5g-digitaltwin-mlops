@@ -1,0 +1,102 @@
+{
+  "generated_at": "2026-12-21T22:11:58.712293+00:00",
+  "served_before": "1",
+  "training": {
+    "registered_version": "2",
+    "promoted": true,
+    "gate": {
+      "promoted": true,
+      "decision": "promoted_better",
+      "reason": "challenger F1 0.9948 >= champion F1 0.9943 + 0.0",
+      "incumbent_version": "1",
+      "incumbent_test_f1": 0.9942738157209786,
+      "challenger_test_f1": 0.9947862356621481
+    },
+    "f1_score": 0.9947862356621481
+  },
+  "second_training": {
+    "registered_version": "3",
+    "promoted": true,
+    "gate": {
+      "promoted": true,
+      "decision": "promoted_better",
+      "reason": "challenger F1 0.9960 >= champion F1 0.9955 + 0.0",
+      "incumbent_version": "2",
+      "incumbent_test_f1": 0.9955379276152702,
+      "challenger_test_f1": 0.996039603960396
+    },
+    "f1_score": 0.996039603960396
+  },
+  "traffic": {
+    "ok": 531,
+    "failed": 0,
+    "versions": [
+      "1",
+      "2",
+      "1",
+      "2"
+    ]
+  },
+  "checks": [
+    {
+      "check": "training registered a new version",
+      "passed": true,
+      "detail": "v2"
+    },
+    {
+      "check": "reload succeeds",
+      "passed": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "check": "serving follows the gate decision",
+      "passed": true,
+      "detail": "gate=promoted_better served=v2 expected=v2"
+    },
+    {
+      "check": "rollback succeeds",
+      "passed": true,
+      "detail": "v2 -> v1"
+    },
+    {
+      "check": "predictions use the rolled-back version",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "rollback survives a reload (alias moved)",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "rollback to a missing version is refused, serving unchanged",
+      "passed": true,
+      "detail": "HTTP 404"
+    },
+    {
+      "check": "rollback without API key is refused",
+      "passed": true,
+      "detail": "HTTP 401"
+    },
+    {
+      "check": "restore original champion",
+      "passed": true,
+      "detail": "v2"
+    },
+    {
+      "check": "next training can still score the serving champion",
+      "passed": true,
+      "detail": "gate=promoted_better"
+    },
+    {
+      "check": "serving follows the second gate decision",
+      "passed": true,
+      "detail": "v3"
+    },
+    {
+      "check": "no failed /predict during the whole cycle",
+      "passed": true,
+      "detail": "ok=531 failed=0"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+# Temporary public link to the stack running on this machine (Cloudflare quick tunnel).
+# Started by start.ps1. cloudflared can reach only Caddy, and Caddy asks for a login.
+name: oran-tunnel
+
+networks:
+  edge:
+  oran-net:
+    external: true
+    name: oran-5g-network
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    networks: [edge, oran-net]
+    environment:
+      SITE_USER: ${SITE_USER:?run start.ps1}
+      SITE_PASSWORD_HASH: ${SITE_PASSWORD_HASH:?run start.ps1}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    restart: "no"
+
+  # No automatic restart: the link must not come back by itself after a reboot.
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    networks: [edge]
+    command: tunnel --no-autoupdate --url http://caddy:8080
+    depends_on: [caddy]
+    restart: "no"

@@ -1,0 +1,478 @@
+# ============================================================
+#  O-RAN 5G Digital Twin — MLOps Platform
+#  Docker Compose Orchestration
+# ============================================================
+
+# Shared log-rotation defaults for every service (10m x 3 files).
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+networks:
+  oran-net:
+    driver: bridge
+    name: oran-5g-network
+
+# Every published port listens on this machine only: the read endpoints have no
+# login and there is no TLS. Set BIND_ADDR=0.0.0.0 only behind a TLS proxy.
+
+volumes:
+  zookeeper_data:
+  kafka_data:
+  influxdb_data:
+  influxdb_config:
+  mlflow_db:
+  mlflow_artifacts:
+  grafana_data:
+
+services:
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.7.1
+    container_name: oran-zookeeper
+    hostname: zookeeper
+    networks:
+      - oran-net
+    ports:
+      - "${BIND_ADDR:-127.0.0.1}:2181:2181"
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+      ZOOKEEPER_SYNC_LIMIT: 2
+      ZOOKEEPER_4LW_COMMANDS_WHITELIST: "ruok"
+    volumes:
+      - zookeeper_data:/var/lib/zookeeper/data
+    healthcheck:
+      test: ["CMD-SHELL", "echo ruok | nc localhost 2181 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 384M
+    logging: *default-logging
+    restart: unless-stopped
+
+  kafka:
+    image: confluentinc/cp-kafka:7.7.1
+    container_name: oran-kafka
+    hostname: kafka
+    networks:
+      - oran-net
+    ports:
+      - "${BIND_ADDR:-127.0.0.1}:9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,PLAINTEXT_INTERNAL://kafka:29092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_INTERNAL:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT_INTERNAL
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_GROUP_INITIAL_REBALANCE_DELAY_MS: 0
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+    # After a restart ZooKeeper can still hold the previous broker's registration
+    # (NodeExists) for up to its session timeout, and Kafka exits. One exit is
+    # enough for `docker compose up` to give up on everything behind Kafka, so
+    # retry inside the container and give the broker time to deregister on stop.
+    stop_grace_period: 40s
+    command:
+      - bash
+      - -c
+      - |
+        stop=0
+        trap 'stop=1; kill -TERM "$$pid" 2>/dev/null' TERM INT
+        for attempt in 1 2 3 4 5 6 7 8; do
+          /etc/confluent/docker/run &
+          pid=$$!
+          while kill -0 "$$pid" 2>/dev/null; do wait "$$pid"; done
+          [ "$$stop" = 1 ] && exit 0
+          echo "Kafka exited (attempt $$attempt), retrying in 5s"
+          sleep 5
+        done
+        exit 1
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+    depends_on:
+      zookeeper:
+        # On empty volumes Kafka gave up before ZooKeeper listened, and `up`
+        # then left everything that depends on Kafka unstarted.
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z localhost 9092 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 768M
+    logging: *default-logging
+    restart: unless-stopped
+
+  influxdb:
+    image: influxdb:2.7
+    container_name: oran-influxdb
+    hostname: influxdb
+    networks:
+      - oran-net
+    ports:
+      - "${BIND_ADDR:-127.0.0.1}:8086:8086"
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: ${INFLUXDB_USER:-admin}
+      DOCKER_INFLUXDB_INIT_PASSWORD: ${INFLUXDB_PASSWORD:?INFLUXDB_PASSWORD must be set}
+      DOCKER_INFLUXDB_INIT_ORG: ${INFLUXDB_ORG:-oran_lab}
+      DOCKER_INFLUXDB_INIT_BUCKET: ${INFLUXDB_BUCKET:-five_g_metrics}
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: ${INFLUXDB_TOKEN:?INFLUXDB_TOKEN must be set}
+      DOCKER_INFLUXDB_INIT_RETENTION: "30d"
+    volumes:
+      - influxdb_data:/var/lib/influxdb2
+      - influxdb_config:/etc/influxdb2
+    healthcheck:
+      test: ["CMD", "influx", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 768M
+    logging: *default-logging
+    restart: unless-stopped
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v2.19.0
+    container_name: oran-mlflow
+    hostname: mlflow
+    networks:
+      - oran-net
+    ports:
+      - "${BIND_ADDR:-127.0.0.1}:5000:5000"
+    # The fastapi-app service mounts the same artifacts volume and must be able
+    # to create registered_model_meta inside model dirs as an unprivileged user.
+    # umask 000 makes every dir/file the server creates world-writable, so model
+    # loading never hits a PermissionError no matter which container wrote the run.
+    command: >
+      sh -c "umask 000 && exec mlflow server
+      --backend-store-uri sqlite:////mlflow/db/mlflow.db
+      --default-artifact-root /mlflow/artifacts
+      --host 0.0.0.0
+      --port 5000"
+    volumes:
+      - mlflow_db:/mlflow/db
+      - mlflow_artifacts:/mlflow/artifacts
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+        reservations:
+          memory: 1G
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://localhost:5000/health')\""]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 20s
+    logging: *default-logging
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana-oss:11.4.0
+    container_name: oran-grafana
+    hostname: grafana
+    networks:
+      - oran-net
+    ports:
+      - "${BIND_ADDR:-127.0.0.1}:${GRAFANA_PORT:-3001}:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:?GRAFANA_ADMIN_PASSWORD must be set}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /var/lib/grafana/dashboards/5g_telemetry_board.json
+      INFLUXDB_TOKEN: ${INFLUXDB_TOKEN:?INFLUXDB_TOKEN must be set}
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./monitoring/grafana/provisioning:/etc/grafana/provisioning
+      - ./monitoring/grafana/dashboards_json:/var/lib/grafana/dashboards
+    depends_on:
+      influxdb:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:3000/api/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 512M
+    logging: *default-logging
+    restart: unless-stopped
+
+  digital-twin:
+    build:
+      context: ./digital_twin
+      dockerfile: Dockerfile
+    container_name: oran-digital-twin
+    hostname: digital-twin
+    networks:
+      - oran-net
+    environment:
+      KAFKA_BROKER: kafka:9092
+      KAFKA_TOPIC: ${KAFKA_TOPIC:-5g_metrics}
+      PUBLISH_INTERVAL_SEC: ${PUBLISH_INTERVAL_SEC:-2}
+      NUM_CELLS: ${NUM_CELLS:-3}
+      ANOMALY_PROBABILITY: ${ANOMALY_PROBABILITY:-0.10}
+      USE_REAL_DATASET: ${USE_REAL_DATASET:-true}
+      DATASET_PATH: /data/Dataset_Clean_ML.csv
+    volumes:
+      # ~319 MB, deliberately not baked into the image. Mounted at the /data
+      # location that the Dockerfile creates and config.py documents.
+      - ./Dataset_Clean_ML.csv:/data/Dataset_Clean_ML.csv:ro
+    depends_on:
+      kafka:
+        # Short-form depends_on only waits for the container to exist, which left
+        # the producer logging "Connection refused" against kafka:9092 for its
+        # whole startup.
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          # Blast-radius guard: the twin streams the dataset and sits well under
+          # 100 MB, but on a ~4 GB Docker VM an unbounded regression here once
+          # OOM-killed unrelated containers instead of just this one.
+          memory: 512M
+    healthcheck:
+      # kafka_producer.py refreshes this file only when the broker acks a batch,
+      # so a stale heartbeat means nothing is reaching Kafka — not merely that
+      # the process exited. Deliberately reports "no traffic" as unhealthy.
+      test: ["CMD-SHELL", "python -c \"import os,sys,time; p=os.getenv('HEARTBEAT_FILE','/tmp/twin_heartbeat'); sys.exit(0 if os.path.exists(p) and time.time()-os.path.getmtime(p)<30 else 1)\""]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+    logging: *default-logging
+    restart: unless-stopped
+
+  data-pipeline:
+    build:
+      context: ./data_pipeline
+      dockerfile: Dockerfile
+    container_name: oran-data-pipeline
+    hostname: data-pipeline
+    networks:
+      - oran-net
+    environment:
+      KAFKA_BROKER: kafka:9092
+      KAFKA_TOPIC: ${KAFKA_TOPIC:-5g_metrics}
+      INFLUXDB_URL: ${INFLUXDB_URL:-http://influxdb:8086}
+      INFLUXDB_TOKEN: ${INFLUXDB_TOKEN:?INFLUXDB_TOKEN must be set}
+      INFLUXDB_ORG: ${INFLUXDB_ORG:-oran_lab}
+      INFLUXDB_BUCKET: ${INFLUXDB_BUCKET:-five_g_metrics}
+      FASTAPI_URL: http://fastapi-app:8000
+      # Forwards records to /predict, which now requires X-API-Key.
+      API_KEY: ${API_KEY:?API_KEY must be set}
+    depends_on:
+      influxdb:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+    healthcheck:
+      # kafka_consumer.py refreshes this file only after a batch is actually
+      # persisted to InfluxDB, so health means the Kafka -> InfluxDB path is
+      # really carrying data. A dead broker or a dead InfluxDB shows up here.
+      test: ["CMD-SHELL", "python -c \"import os,sys,time; p=os.getenv('HEARTBEAT_FILE','/tmp/pipeline_heartbeat'); sys.exit(0 if os.path.exists(p) and time.time()-os.path.getmtime(p)<60 else 1)\""]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+    logging: *default-logging
+    restart: unless-stopped
+
+  fastapi-app:
+    build:
+      context: ./fastapi_app
+      dockerfile: Dockerfile
+    container_name: oran-fastapi
+    hostname: fastapi-app
+    networks:
+      - oran-net
+    ports:
+      - "${BIND_ADDR:-127.0.0.1}:${FASTAPI_PORT:-8000}:8000"
+    environment:
+      MLFLOW_TRACKING_URI: ${MLFLOW_TRACKING_URI:-http://mlflow:5000}
+      MODEL_NAME: ${MODEL_NAME:-oran_5g_anomaly_detector}
+      INFLUXDB_URL: ${INFLUXDB_URL:-http://influxdb:8086}
+      INFLUXDB_ORG: ${INFLUXDB_ORG:-oran_lab}
+      INFLUXDB_BUCKET: ${INFLUXDB_BUCKET:-five_g_metrics}
+      KAFKA_BROKER: kafka:9092
+      # Answer within seconds when MLflow is down (default: minutes of retries).
+      MLFLOW_HTTP_REQUEST_TIMEOUT: "5"
+      MLFLOW_HTTP_REQUEST_MAX_RETRIES: "1"
+      # Guards the mutating endpoints via the X-API-Key header. No fallback:
+      # those routes fail closed (503) if this is missing.
+      API_KEY: ${API_KEY:?API_KEY must be set}
+      # The UI is served by the edge nginx on :80 and calls the API through it
+      # on same-origin relative paths, so CORS only matters for the Vite dev
+      # server (:3000 per ui/vite.config.js, :5173 for `vite` defaults).
+      CORS_ALLOW_ORIGINS: ${CORS_ALLOW_ORIGINS:-http://localhost,http://127.0.0.1,http://localhost:3000,http://localhost:5173}
+      MAX_UPLOAD_BYTES: ${MAX_UPLOAD_BYTES:-104857600}
+      # Copilot LLM. Unset is a supported mode: /api/copilot/ask and
+      # /api/copilot/suggestions then answer from the rca_engine playbook and
+      # report source="rules" instead of "gemini".
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.6-flash}
+      GEMINI_TIMEOUT_SEC: ${GEMINI_TIMEOUT_SEC:-60}
+      GEMINI_MAX_CALLS_PER_MIN: ${GEMINI_MAX_CALLS_PER_MIN:-20}
+      SUGGESTIONS_CACHE_TTL_SEC: ${SUGGESTIONS_CACHE_TTL_SEC:-60}
+      # Optional outbound alerting (Telegram Bot API and/or generic JSON Webhook).
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+      ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}
+      ALERT_COOLDOWN_SEC: ${ALERT_COOLDOWN_SEC:-120}
+      ALERT_STREAM_ENABLED: ${ALERT_STREAM_ENABLED:-false}
+      ALERT_STREAM_COOLDOWN_SEC: ${ALERT_STREAM_COOLDOWN_SEC:-1800}
+      ALERT_ANOMALY_THRESHOLD: ${ALERT_ANOMALY_THRESHOLD:-0.95}
+    volumes:
+      - mlflow_artifacts:/mlflow/artifacts
+    depends_on:
+      mlflow:
+        condition: service_healthy
+    healthcheck:
+      # /health is the one unauthenticated route (main.py), so no header needed.
+      # start_period covers the real cost of startup: MLflow model load, SHAP
+      # explainer build and matplotlib font-cache generation (~25s observed).
+      test: ["CMD-SHELL", "python -c \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8000/health',timeout=5).status==200 else 1)\""]
+      interval: 15s
+      timeout: 10s
+      retries: 4
+      start_period: 60s
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 1G
+    logging: *default-logging
+    restart: unless-stopped
+
+  mlops-pipeline:
+    build:
+      context: ./mlops_pipeline
+      dockerfile: Dockerfile
+    container_name: oran-mlops-pipeline
+    hostname: mlops-pipeline
+    networks:
+      - oran-net
+    environment:
+      INFLUXDB_URL: ${INFLUXDB_URL:-http://influxdb:8086}
+      INFLUXDB_TOKEN: ${INFLUXDB_TOKEN:?INFLUXDB_TOKEN must be set}
+      INFLUXDB_ORG: ${INFLUXDB_ORG:-oran_lab}
+      INFLUXDB_BUCKET: ${INFLUXDB_BUCKET:-five_g_metrics}
+      MLFLOW_TRACKING_URI: ${MLFLOW_TRACKING_URI:-http://mlflow:5000}
+      MODEL_NAME: ${MODEL_NAME:-oran_5g_anomaly_detector}
+      DRIFT_CHECK_INTERVAL_SEC: ${DRIFT_CHECK_INTERVAL_SEC:-300}
+      RETRAIN_DRIFT_THRESHOLD: ${RETRAIN_DRIFT_THRESHOLD:-0.45}
+      RETRAIN_COOLDOWN_MINUTES: ${RETRAIN_COOLDOWN_MINUTES:-30}
+      FASTAPI_URL: http://fastapi-app:8000
+      # Posts to /reload and /api/mlops/sync, which now require X-API-Key.
+      API_KEY: ${API_KEY:?API_KEY must be set}
+      DATASET_PATH: /data/Dataset_Clean_ML.csv
+      RETRAIN_HISTORY_FILE: /mlflow/artifacts/.state_mlops/retraining_history.json
+      MIN_TRAIN_ROWS: ${MIN_TRAIN_ROWS:-200}
+      INITIAL_TRAIN_TARGET_ROWS: ${INITIAL_TRAIN_TARGET_ROWS:-50000}
+      INITIAL_TRAIN_DATA_MINUTES: ${INITIAL_TRAIN_DATA_MINUTES:-1440}
+      RETRAIN_MIN_ROWS: ${RETRAIN_MIN_ROWS:-20000}
+    volumes:
+      - mlflow_artifacts:/mlflow/artifacts
+      - ./Dataset_Clean_ML.csv:/data/Dataset_Clean_ML.csv:ro
+    depends_on:
+      influxdb:
+        condition: service_healthy
+      mlflow:
+        condition: service_healthy
+      fastapi-app:
+        condition: service_started
+    healthcheck:
+      # retraining_trigger.py sleeps in DRIFT_CHECK_INTERVAL_SEC (300s) cycles but
+      # refreshes this file in short slices during the wait, so the threshold is
+      # about loop liveness, not about how often it retrains.
+      test: ["CMD-SHELL", "python -c \"import os,sys,time; p=os.getenv('HEARTBEAT_FILE','/tmp/mlops_heartbeat'); sys.exit(0 if os.path.exists(p) and time.time()-os.path.getmtime(p)<120 else 1)\""]
+      interval: 30s
+      timeout: 5s
+      # A blocking train_model() run can outlast the 120s staleness window, so
+      # tolerate several consecutive misses before declaring the loop dead.
+      retries: 6
+      start_period: 180s
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 1.5G
+    logging: *default-logging
+    restart: unless-stopped
+
+  ui:
+    build:
+      context: ./ui
+      dockerfile: Dockerfile
+      # Vite inlines VITE_* at BUILD time, so these must be build args — a
+      # runtime `environment:` entry is ignored. Empty (the default) makes the
+      # bundle use same-origin relative paths (/api, /ws), which is correct
+      # behind the edge nginx. Only set them if the API moves to another origin.
+      args:
+        VITE_API_URL: ${VITE_API_URL-}
+        VITE_WS_URL: ${VITE_WS_URL-}
+    container_name: oran-ui
+    hostname: ui
+    networks:
+      - oran-net
+    environment:
+      # RUNTIME vars (unlike VITE_*): envsubst renders them into the image's
+      # own nginx config at container start.
+      BACKEND_ORIGIN: ${BACKEND_ORIGIN:-http://fastapi-app:8000}
+      DNS_RESOLVER: ${DNS_RESOLVER:-127.0.0.11}
+    depends_on:
+      - fastapi-app
+    # Health is defined by the image's own HEALTHCHECK (GET /ui-health on :3000).
+    # Not repeated here so the two cannot drift apart.
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
+    logging: *default-logging
+    restart: unless-stopped
+
+  nginx:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    container_name: oran-nginx
+    hostname: nginx
+    networks:
+      - oran-net
+    ports:
+      - "${BIND_ADDR:-127.0.0.1}:80:80"
+    deploy:
+      resources:
+        limits:
+          cpus: "0.25"
+          memory: 128M
+    logging: *default-logging
+    restart: unless-stopped

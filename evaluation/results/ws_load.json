@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-12-21T22:02:01.186788+00:00",
+  "url": "ws://127.0.0.1/ws/anomalies",
+  "clients": 50,
+  "seconds": 60,
+  "connected": 50,
+  "errors": [],
+  "predict_ok": 1408,
+  "predict_failed": 0,
+  "stayed_connected": 50,
+  "min_messages": 1447,
+  "max_messages": 1455,
+  "passed": true
+}

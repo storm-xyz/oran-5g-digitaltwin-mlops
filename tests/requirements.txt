@@ -1,0 +1,4 @@
+-r ../fastapi_app/requirements.txt
+-r ../mlops_pipeline/requirements.txt
+pytest
+httpx

@@ -1,0 +1,42 @@
+# Optional local fast/low-bandwidth Dockerfile for mlops-pipeline.
+#
+# Reuses the Python ML stack already installed in the locally built fastapi-app
+# image (mlflow, xgboost, lightgbm, catboost, shap, nvidia-nccl-cu12,
+# scikit-learn, pandas, numpy, matplotlib, requests) and installs only the
+# missing packages (evidently, influxdb-client, scipy<1.14), saving ~1+ GB of
+# duplicate downloads on CPU-only / slow-link machines.
+#
+# Build with:
+#   docker build -t oran-5g-digitaltwin-mlops-2026-11-26-mlops-pipeline:latest \
+#     -f mlops_pipeline/Dockerfile.reuse-fastapi mlops_pipeline
+
+FROM oran-5g-digitaltwin-mlops-2026-11-26-fastapi-app:latest
+
+USER root
+WORKDIR /app
+
+RUN rm -rf /app/* /uploaded_data
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir --default-timeout=300 --retries=5 \
+    "evidently==0.4.33" \
+    "influxdb-client>=1.38.0,<2.0.0" \
+    "scipy>=1.12.0,<1.14.0" \
+    "numpy>=1.26.0,<2.0.0" \
+    "mlflow==2.19.0"
+
+# fastapi-app already created group 10001 (mlartifacts). Reuse gid 10001 for mlops
+# with uid 10001 to match mlops_pipeline/docker-entrypoint.sh permissions.
+RUN (id -u mlops >/dev/null 2>&1 || useradd --create-home --uid 10001 --gid 10001 mlops)
+
+ENV HOME=/home/mlops \
+    MPLCONFIGDIR=/home/mlops/.cache/matplotlib \
+    TMPDIR=/home/mlops/tmp
+RUN mkdir -p "$MPLCONFIGDIR" "$TMPDIR" /mlflow/artifacts \
+    && chown -R 10001:10001 /home/mlops /mlflow /app
+
+COPY --chown=10001:10001 . .
+RUN chmod +x /app/docker-entrypoint.sh
+
+ENTRYPOINT ["/app/docker-entrypoint.sh"]
+CMD ["python", "retraining_trigger.py"]

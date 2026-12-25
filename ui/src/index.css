@@ -1,0 +1,181 @@
+/* ═══════════════════════════════════════════════════════════════
+   CLOUD MLOps & TELECOM NETWORK INTELLIGENCE — Design System
+   Palette: Warm Cream, Alabaster, Espresso, Sage & Warm Amber
+   ═══════════════════════════════════════════════════════════════ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════
+   Creamy Design Tokens
+   ═══════════════════════════════════════════ */
+:root {
+  /* Creamy Base Palette */
+  --bg-base:        #FAF8F5; /* Warm Alabaster Cream */
+  --bg-deep:        #F3EFEA; /* Warm Oat / Sand */
+  --bg-card:        #FFFFFF; /* Pure Crisp White */
+  --bg-card-alt:    #F6F3EE; /* Light Cream Layer */
+  --bg-elevated:    #FFFFFF;
+
+  /* Accents */
+  --accent:         #0F766E; /* Warm Deep Teal / Sage */
+  --accent-bright:  #14B8A6;
+  --accent-warm:    #D97706; /* Warm Caramel / Amber */
+  --accent-terracotta: #C25E38; /* Soft Terracotta */
+
+  /* Status Colors */
+  --ok:             #059669; /* Soft Emerald */
+  --warning:        #D97706; /* Warm Amber */
+  --danger:         #E11D48; /* Soft Rose */
+  --info:           #2563EB; /* Soft Royal Blue */
+
+  /* Typography Colors (Espresso & Warm Slates) */
+  --text-primary:   #1C1917; /* Deep Espresso Charcoal */
+  --text-secondary: #57534E; /* Warm Stone Gray */
+  --text-muted:     #6D665E; /* Accessible Warm Muted Gray */
+  --text-dim:       #A8A29E; /* Soft Border Gray */
+
+  /* Borders & Dividers */
+  --border:         #E7E2D8; /* Cream Border */
+  --border-bright:  #D8D1C3;
+  --border-accent:  rgba(15, 118, 110, 0.3);
+
+  /* Shadows (Warm, soft, diffuse) */
+  --shadow-card:    0 4px 20px -2px rgba(68, 64, 60, 0.05),
+                    0 2px 6px -1px rgba(68, 64, 60, 0.03);
+  --shadow-hover:   0 12px 28px -4px rgba(68, 64, 60, 0.08),
+                    0 4px 10px -2px rgba(68, 64, 60, 0.04);
+
+  /* Typography Stacks */
+  --font-sans:      'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono:      'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* ═══════════════════════════════════════════
+   Base Reset & Global
+   ═══════════════════════════════════════════ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+/* Elegant ambient warm cream lighting */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(1000px 500px at 15% -5%, rgba(217, 119, 6, 0.03), transparent 60%),
+    radial-gradient(900px 600px at 85% 5%, rgba(15, 118, 110, 0.03), transparent 60%),
+    linear-gradient(180deg, var(--bg-base) 0%, var(--bg-deep) 100%);
+}
+
+#root { position: relative; z-index: 1; min-height: 100vh; }
+
+/* ═══════════════════════════════════════════
+   Focus & Selection
+   ═══════════════════════════════════════════ */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+::selection { background: #E6E0D4; color: #1C1917; }
+
+/* ═══════════════════════════════════════════
+   Scrollbar Utilities
+   ═══════════════════════════════════════════ */
+::-webkit-scrollbar        { width: 6px; height: 6px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: #D6CEC0; border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: #B8AE9E; }
+* { scrollbar-width: thin; scrollbar-color: #D6CEC0 transparent; }
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* ═══════════════════════════════════════════
+   Creamy Card System
+   ═══════════════════════════════════════════ */
+.glass {
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+.glass:hover {
+  border-color: var(--border-bright);
+  box-shadow: var(--shadow-hover);
+}
+
+/* ═══════════════════════════════════════════
+   Animations & Reduced Motion
+   ═══════════════════════════════════════════ */
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.slide-down { animation: slideDown 0.28s ease-out both; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in { animation: fadeIn 0.35s ease-out both; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ═══════════════════════════════════════════
+   Chart Overrides — Creamy Light Theme
+   ═══════════════════════════════════════════ */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: #FFFFFF !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 10px 25px -5px rgba(0,0,0,0.08) !important;
+  color: var(--text-primary) !important;
+  font-size: 0.8rem !important;
+}
+.recharts-cartesian-axis-tick-value { fill: #57534E; font-size: 11px; }
+.recharts-cartesian-grid line        { stroke: #E7E2D8; }
+.recharts-surface:focus { outline: none; }
+
+/* ═══════════════════════════════════════════
+   Monospace & Print Layout
+   ═══════════════════════════════════════════ */
+.font-mono, code, kbd {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+@media print {
+  @page { margin: 12mm; }
+  body { background: #FFFFFF !important; }
+  body::before { display: none !important; }
+}

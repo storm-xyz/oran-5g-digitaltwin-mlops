@@ -1,0 +1,33 @@
+﻿2026-12-22 21:15:48,808 - train - INFO - 🏆 Champion: LightGBM — selected on val_f1=0.9960 | test f1=0.9996 | test acc=0.9998
+2026-12-22 21:15:49,013 - train - INFO - ✅ PROMOTED v1 → 'champion' (no live champion to compare against)
+2026-12-22 21:15:49,151 - train - INFO - AutoML training complete. Champion: LightGBM | Run ID: 9bb67b93ce214da8b5a4610b86021822
+2026-12-22 21:15:49,177 - __main__ - INFO - Initial training successful — Champion: LightGBM | F1: 0.9996 | Run ID: 9bb67b93ce214da8b5a4610b86021822
+2026-12-22 21:15:50,989 - __main__ - INFO - FastAPI model reload successful.
+2026-12-22 21:19:34,150 - __main__ - INFO - FastAPI model reload successful.
+2026-12-22 21:24:35,266 - __main__ - INFO - Signal [Accuracy]: 0.9998
+2026-12-22 21:24:35,397 - __main__ - INFO - Signal [Drift]: 0.00% (0/7 features)
+2026-12-22 21:24:35,397 - __main__ - INFO - Decision: ✔ SKIP | Trigger: cooldown | Reason: In cooldown period (74s remaining)
+2026-12-22 21:29:35,412 - __main__ - INFO - Signal [Accuracy]: 0.9998
+2026-12-22 21:29:35,615 - __main__ - INFO - Signal [Drift]: 0.00% (0/7 features)
+2026-12-22 21:29:35,615 - __main__ - INFO - Decision: ✔ SKIP | Trigger: none | Reason: All signals within normal range — no retraining needed
+2026-12-22 21:31:25,104 - __main__ - INFO - FastAPI model reload successful.
+2026-12-22 21:36:26,381 - __main__ - INFO - Signal [Accuracy]: 0.9998
+2026-12-22 21:36:26,614 - __main__ - INFO - Signal [Drift]: 0.00% (0/7 features)
+2026-12-22 21:36:26,614 - __main__ - INFO - Decision: ✔ SKIP | Trigger: none | Reason: All signals within normal range — no retraining needed
+2026-12-22 21:41:26,622 - __main__ - INFO - Signal [Accuracy]: 0.9998
+2026-12-22 21:41:26,876 - __main__ - INFO - Signal [Drift]: 14.29% (1/7 features)
+2026-12-22 21:41:26,876 - __main__ - INFO - Decision: ✔ SKIP | Trigger: none | Reason: All signals within normal range — no retraining needed
+2026-12-22 21:46:26,886 - __main__ - INFO - Signal [Accuracy]: 0.9998
+2026-12-22 21:46:27,140 - __main__ - INFO - Signal [Drift]: 28.57% (2/7 features)
+2026-12-22 21:46:27,140 - __main__ - INFO - Decision: ✔ SKIP | Trigger: none | Reason: All signals within normal range — no retraining needed
+2026-12-22 21:51:27,160 - __main__ - INFO - Signal [Accuracy]: 0.9998
+2026-12-22 21:51:27,497 - __main__ - INFO - Signal [Drift]: 85.71% (6/7 features)
+2026-12-22 21:51:27,497 - __main__ - INFO - Decision: ⚠ RETRAIN | Trigger: drift | Reason: Data drift (85.71%) exceeds threshold (30.00%)
+2026-12-22 21:51:51,178 - train - INFO - 🏆 Champion: XGBoost — selected on val_f1=0.9876 | test f1=0.9719 | test acc=0.9833
+2026-12-22 21:51:51,437 - train - INFO - ✅ PROMOTED v2 → 'champion' (challenger F1 0.9719 >= champion F1 0.9660 + 0.0)
+2026-12-22 21:51:51,630 - train - INFO - AutoML training complete. Champion: XGBoost | Run ID: 7fa696b2bdfd4e75819dab050862bad9
+2026-12-22 21:51:51,652 - __main__ - INFO - Retraining succeeded — Champion: XGBoost | F1: 0.9719 | Run ID: 7fa696b2bdfd4e75819dab050862bad9
+2026-12-22 21:51:52,122 - __main__ - INFO - FastAPI model reload successful.
+2026-12-22 21:56:52,154 - __main__ - INFO - Signal [Accuracy]: 0.9833
+2026-12-22 21:56:52,711 - __main__ - INFO - Signal [Drift]: 14.29% (1/7 features)
+2026-12-22 21:56:52,711 - __main__ - INFO - Decision: ✔ SKIP | Trigger: cooldown | Reason: In cooldown period (299s remaining)

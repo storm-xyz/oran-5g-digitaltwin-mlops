@@ -1,0 +1,28 @@
+apiVersion: 1
+
+providers:
+  - name: 'Grafana datasources'
+    orgId: 1
+    folder: ''
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    allowUiUpdates: true
+    options:
+      path: /etc/grafana/provisioning/datasources
+
+datasources:
+  - name: InfluxDB
+    uid: influxdb
+    type: influxdb
+    access: proxy
+    url: http://influxdb:8086
+    isDefault: true
+    jsonData:
+      version: Flux
+      organization: oran_lab
+      defaultBucket: five_g_metrics
+      tlsSkipVerify: true
+    secureJsonData:
+      token: $INFLUXDB_TOKEN
+    editable: true

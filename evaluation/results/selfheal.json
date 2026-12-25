@@ -1,0 +1,4557 @@
+{
+  "generated_at": "2026-12-21T22:01:00.307230+00:00",
+  "simulated": true,
+  "model_version": "37",
+  "healthy_readings": 600,
+  "false_alarms": 0,
+  "overall": {
+    "episodes": 100,
+    "detected": 100,
+    "mean_detection_delay_readings": 1.19,
+    "first_action_correct": 97,
+    "eventually_correct_action": 100,
+    "mean_kpis": {
+      "before": {
+        "dl_throughput_mbps": 39.87126055167757,
+        "latency_ms": 12.006529082332705,
+        "sinr_avg": 17.982707427514914,
+        "handover_success_rate": 99.5
+      },
+      "during_fault": {
+        "dl_throughput_mbps": 14.65426874111804,
+        "latency_ms": 26.417601655061052,
+        "sinr_avg": 10.172907247935665,
+        "handover_success_rate": 96.5813652419814
+      },
+      "after_fault": {
+        "dl_throughput_mbps": 40.0279735693282,
+        "latency_ms": 11.99580860041841,
+        "sinr_avg": 18.011387163233465,
+        "handover_success_rate": 99.5
+      },
+      "window_control": {
+        "dl_throughput_mbps": 23.83117173922147,
+        "latency_ms": 20.544238894396905,
+        "sinr_avg": 12.635840121403538,
+        "handover_success_rate": 97.93862455189485
+      },
+      "window_loop": {
+        "dl_throughput_mbps": 38.44549347196727,
+        "latency_ms": 12.686910016698668,
+        "sinr_avg": 17.587365952777397,
+        "handover_success_rate": 99.35267116154105
+      }
+    },
+    "mean_exposure_control": 12.99,
+    "mean_exposure_loop": 2.24
+  },
+  "by_fault": {
+    "CONGESTION": {
+      "episodes": 20,
+      "detected": 20,
+      "mean_detection_delay_readings": 0.0,
+      "first_action_correct": 20,
+      "eventually_correct_action": 20,
+      "mean_kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.875974031851726,
+          "latency_ms": 12.051398308748658,
+          "sinr_avg": 18.02818473420419,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 8.038451032742008,
+          "latency_ms": 60.071916474980185,
+          "sinr_avg": 18.033044902407244,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.09884605200692,
+          "latency_ms": 11.984986640722324,
+          "sinr_avg": 18.029518977147877,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 20.141228777222885,
+          "latency_ms": 41.953517187438656,
+          "sinr_avg": 18.072374045877815,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.57230176825084,
+          "latency_ms": 14.29811349193603,
+          "sinr_avg": 18.04313404670921,
+          "handover_success_rate": 99.5
+        }
+      },
+      "mean_exposure_control": 13.1,
+      "mean_exposure_loop": 1.0
+    },
+    "INTERFERENCE": {
+      "episodes": 20,
+      "detected": 20,
+      "mean_detection_delay_readings": 0.0,
+      "first_action_correct": 20,
+      "eventually_correct_action": 20,
+      "mean_kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.78804401040066,
+          "latency_ms": 12.009563531808915,
+          "sinr_avg": 17.96736113488817,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 11.991663736387611,
+          "latency_ms": 12.037399107951202,
+          "sinr_avg": -0.5306512973727855,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.93443711015234,
+          "latency_ms": 12.008707433240172,
+          "sinr_avg": 18.012751863176682,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 21.679830269147985,
+          "latency_ms": 12.0219657440424,
+          "sinr_avg": 5.90058279176907,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.609248360611744,
+          "latency_ms": 12.017467114472806,
+          "sinr_avg": 17.111145899780514,
+          "handover_success_rate": 99.5
+        }
+      },
+      "mean_exposure_control": 13.7,
+      "mean_exposure_loop": 1.0
+    },
+    "HANDOVER_STORM": {
+      "episodes": 20,
+      "detected": 20,
+      "mean_detection_delay_readings": 0.0,
+      "first_action_correct": 20,
+      "eventually_correct_action": 20,
+      "mean_kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.01327334848156,
+          "latency_ms": 12.024774590519751,
+          "sinr_avg": 17.965068022479063,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 19.88312989777176,
+          "latency_ms": 36.01491839622541,
+          "sinr_avg": 17.94948901331835,
+          "handover_success_rate": 84.90682620990704
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.07211601302946,
+          "latency_ms": 12.016871910369149,
+          "sinr_avg": 17.98724647466093,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 29.28830658773672,
+          "latency_ms": 24.812218761648452,
+          "sinr_avg": 17.95314106468485,
+          "handover_success_rate": 91.69312275947428
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 39.08130944185798,
+          "latency_ms": 13.177059920394948,
+          "sinr_avg": 17.990297376463502,
+          "handover_success_rate": 98.76335580770532
+        }
+      },
+      "mean_exposure_control": 11.2,
+      "mean_exposure_loop": 1.0
+    },
+    "COVERAGE_HOLE": {
+      "episodes": 20,
+      "detected": 20,
+      "mean_detection_delay_readings": 0.0,
+      "first_action_correct": 17,
+      "eventually_correct_action": 20,
+      "mean_kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.76129556163845,
+          "latency_ms": 11.975285656656478,
+          "sinr_avg": 17.918745945963504,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 3.9938652655923166,
+          "latency_ms": 12.009192843203248,
+          "sinr_avg": -2.532869495958782,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.07168821181362,
+          "latency_ms": 12.000684365230303,
+          "sinr_avg": 18.033924284420436,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 14.221716047410501,
+          "latency_ms": 11.981273244815636,
+          "sinr_avg": 3.307058540845042,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 37.925697373706335,
+          "latency_ms": 11.99695260806208,
+          "sinr_avg": 16.806574165167348,
+          "handover_success_rate": 99.5
+        }
+      },
+      "mean_exposure_control": 15.05,
+      "mean_exposure_loop": 1.25
+    },
+    "HARDWARE_DRIFT": {
+      "episodes": 20,
+      "detected": 20,
+      "mean_detection_delay_readings": 5.95,
+      "first_action_correct": 20,
+      "eventually_correct_action": 20,
+      "mean_kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.91771580601546,
+          "latency_ms": 11.971623323929714,
+          "sinr_avg": 18.034177300039648,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 29.364233773096508,
+          "latency_ms": 11.954581452945215,
+          "sinr_avg": 17.94552311728429,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.96278045963866,
+          "latency_ms": 11.967792652530115,
+          "sinr_avg": 17.993494216761416,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 33.82477701458929,
+          "latency_ms": 11.952219534039385,
+          "sinr_avg": 17.946044163840885,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.038910415409454,
+          "latency_ms": 11.94495694862746,
+          "sinr_avg": 17.98567827576641,
+          "handover_success_rate": 99.5
+        }
+      },
+      "mean_exposure_control": 11.9,
+      "mean_exposure_loop": 6.95
+    }
+  },
+  "episodes": [
+    {
+      "fault": "CONGESTION",
+      "duration": 18,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "congestion",
+      "first_action": "congestion",
+      "cleared_at": 1,
+      "exposure_control": 18,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.430210482119584,
+          "latency_ms": 11.92249018093578,
+          "sinr_avg": 18.07202952688134,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 7.982034804113137,
+          "latency_ms": 60.221649952572534,
+          "sinr_avg": 18.205563285922608,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.60951035754627,
+          "latency_ms": 12.1541645862193,
+          "sinr_avg": 18.11041401427233,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 12.58493772518578,
+          "latency_ms": 53.41154175462797,
+          "sinr_avg": 18.107392320548602,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 39.118756133784444,
+          "latency_ms": 14.328238196479745,
+          "sinr_avg": 18.074942557680075,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "INTERFERENCE",
+      "duration": 6,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "interference",
+      "first_action": "interference",
+      "cleared_at": 1,
+      "exposure_control": 6,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.74692050118969,
+          "latency_ms": 11.832185136280424,
+          "sinr_avg": 18.697825328849323,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 12.038208516948641,
+          "latency_ms": 12.163537873256047,
+          "sinr_avg": 0.6754636990106043,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.893471277707626,
+          "latency_ms": 11.930749727553223,
+          "sinr_avg": 18.28638735179537,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 31.922565338695925,
+          "latency_ms": 11.959581417468124,
+          "sinr_avg": 13.150129807871203,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.69487702817825,
+          "latency_ms": 11.969178419707891,
+          "sinr_avg": 17.44838682711696,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HANDOVER_STORM",
+      "duration": 18,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "call_drop_wave",
+      "first_action": "call_drop_wave",
+      "cleared_at": 1,
+      "exposure_control": 18,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.41361167305531,
+          "latency_ms": 12.037987127829313,
+          "sinr_avg": 17.676781549664856,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 19.91280120395902,
+          "latency_ms": 35.877258178476865,
+          "sinr_avg": 18.0185920598811,
+          "handover_success_rate": 84.59873485427062
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.53857988991462,
+          "latency_ms": 12.09343060223859,
+          "sinr_avg": 18.006850427932505,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 22.737654564795733,
+          "latency_ms": 32.496857705172815,
+          "sinr_avg": 18.000647920479548,
+          "handover_success_rate": 86.72748701794625
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.57298723707106,
+          "latency_ms": 13.284916877415831,
+          "sinr_avg": 18.007904048653568,
+          "handover_success_rate": 98.81949924143902
+        }
+      }
+    },
+    {
+      "fault": "COVERAGE_HOLE",
+      "duration": 20,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 1,
+      "exposure_control": 20,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 38.835586279714285,
+          "latency_ms": 11.934154948692202,
+          "sinr_avg": 17.875743724716475,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 4.024297812276625,
+          "latency_ms": 12.06666046187819,
+          "sinr_avg": -2.862361075255939,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.55549064917599,
+          "latency_ms": 12.011196065225759,
+          "sinr_avg": 17.950475436603774,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 5.659395863791517,
+          "latency_ms": 12.025787324118653,
+          "sinr_avg": -1.9201126816488563,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 37.73241742969189,
+          "latency_ms": 11.985525368743684,
+          "sinr_avg": 16.919462395918988,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HARDWARE_DRIFT",
+      "duration": 18,
+      "false_alarms": 0,
+      "detected_at": 10,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 11,
+      "exposure_control": 18,
+      "exposure_loop": 11,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.737703074892266,
+          "latency_ms": 11.86171676877524,
+          "sinr_avg": 17.669635331491538,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 28.992339995558822,
+          "latency_ms": 12.04793740747453,
+          "sinr_avg": 18.085583133624585,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.55964657763968,
+          "latency_ms": 11.890808934398587,
+          "sinr_avg": 18.00270671905737,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 30.386094514977366,
+          "latency_ms": 12.004446123971107,
+          "sinr_avg": 17.990941617327362,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 37.013684381456805,
+          "latency_ms": 11.99369718092431,
+          "sinr_avg": 17.956316614007676,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "CONGESTION",
+      "duration": 20,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "congestion",
+      "first_action": "congestion",
+      "cleared_at": 1,
+      "exposure_control": 20,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.034316231470655,
+          "latency_ms": 11.781375336037975,
+          "sinr_avg": 18.271556585874738,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 8.045538823441765,
+          "latency_ms": 59.24391261530942,
+          "sinr_avg": 18.087166165368206,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.089679964057005,
+          "latency_ms": 11.905895892598725,
+          "sinr_avg": 18.018567700448312,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 9.48736644163843,
+          "latency_ms": 57.01990754257819,
+          "sinr_avg": 18.05677306402653,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.58864709786682,
+          "latency_ms": 14.115228691366001,
+          "sinr_avg": 18.095526353907413,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "INTERFERENCE",
+      "duration": 16,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "interference",
+      "first_action": "interference",
+      "cleared_at": 1,
+      "exposure_control": 16,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 41.049475452060086,
+          "latency_ms": 12.068366887651756,
+          "sinr_avg": 17.573492587098873,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 11.925236231503092,
+          "latency_ms": 11.886034548777015,
+          "sinr_avg": 0.1808235604835534,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.24298023808313,
+          "latency_ms": 12.054996160730465,
+          "sinr_avg": 17.92231527578096,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 18.44538722262,
+          "latency_ms": 11.859037107434409,
+          "sinr_avg": 4.301453492644844,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.89411554557737,
+          "latency_ms": 12.043891377600731,
+          "sinr_avg": 16.979040932103675,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HANDOVER_STORM",
+      "duration": 6,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "call_drop_wave",
+      "first_action": "call_drop_wave",
+      "cleared_at": 1,
+      "exposure_control": 6,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 41.76108272429247,
+          "latency_ms": 11.83579255108723,
+          "sinr_avg": 18.386632412109783,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 19.592984671336854,
+          "latency_ms": 36.31332936203608,
+          "sinr_avg": 17.940356598298397,
+          "handover_success_rate": 87.81433536673063
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.683781069724695,
+          "latency_ms": 11.779123879139334,
+          "sinr_avg": 17.62450531330823,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 33.689449421330764,
+          "latency_ms": 18.72957140827429,
+          "sinr_avg": 17.702295549363345,
+          "handover_success_rate": 96.16123867620874
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.677421126648106,
+          "latency_ms": 12.926607530064159,
+          "sinr_avg": 17.712592267709862,
+          "handover_success_rate": 98.9790187564358
+        }
+      }
+    },
+    {
+      "fault": "COVERAGE_HOLE",
+      "duration": 19,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 1,
+      "exposure_control": 19,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.095647344835946,
+          "latency_ms": 11.893996910467344,
+          "sinr_avg": 17.246131341944743,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 3.975522351805967,
+          "latency_ms": 11.899676552876965,
+          "sinr_avg": -2.173304978596343,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.83368797673709,
+          "latency_ms": 12.040842320546735,
+          "sinr_avg": 17.722203362127306,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 7.5217743871680955,
+          "latency_ms": 11.863672434976927,
+          "sinr_avg": -0.23011180380726717,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.12254412285347,
+          "latency_ms": 12.04946348634068,
+          "sinr_avg": 16.89189013727272,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HARDWARE_DRIFT",
+      "duration": 10,
+      "false_alarms": 0,
+      "detected_at": 5,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 6,
+      "exposure_control": 10,
+      "exposure_loop": 6,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.94672134723833,
+          "latency_ms": 11.694792448462854,
+          "sinr_avg": 18.12314959614044,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 29.715945805542155,
+          "latency_ms": 12.004700873201319,
+          "sinr_avg": 18.377813169595147,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.655672804857,
+          "latency_ms": 11.87836470110234,
+          "sinr_avg": 17.80919110390725,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 35.767199462003724,
+          "latency_ms": 11.960321509461673,
+          "sinr_avg": 18.12464794369529,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 39.13154507546312,
+          "latency_ms": 11.906295436731344,
+          "sinr_avg": 17.91935666868077,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "CONGESTION",
+      "duration": 12,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "congestion",
+      "first_action": "congestion",
+      "cleared_at": 1,
+      "exposure_control": 12,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.31031311280492,
+          "latency_ms": 12.020580035039798,
+          "sinr_avg": 18.122018156205197,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 8.013805877298314,
+          "latency_ms": 60.0842493955937,
+          "sinr_avg": 18.060514452808064,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.24940482966819,
+          "latency_ms": 12.127677818092087,
+          "sinr_avg": 18.132868024448097,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 21.917777967085755,
+          "latency_ms": 39.41759134463652,
+          "sinr_avg": 18.164443983881398,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.70383019487759,
+          "latency_ms": 14.46114956600513,
+          "sinr_avg": 18.153148637962705,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "INTERFERENCE",
+      "duration": 16,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "interference",
+      "first_action": "interference",
+      "cleared_at": 1,
+      "exposure_control": 16,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.26519091773779,
+          "latency_ms": 12.134311495312216,
+          "sinr_avg": 17.86746292061458,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 12.100910427840853,
+          "latency_ms": 12.09918023933485,
+          "sinr_avg": -1.0164528981639416,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.7555040902382,
+          "latency_ms": 12.025843100688503,
+          "sinr_avg": 18.207927055878717,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 18.787883929640103,
+          "latency_ms": 12.034698540961214,
+          "sinr_avg": 3.5575797973759724,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.52830505682549,
+          "latency_ms": 12.059103114371087,
+          "sinr_avg": 17.237754424673273,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HANDOVER_STORM",
+      "duration": 15,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "call_drop_wave",
+      "first_action": "call_drop_wave",
+      "cleared_at": 1,
+      "exposure_control": 15,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.44620160036104,
+          "latency_ms": 12.218368743742618,
+          "sinr_avg": 17.560770482485072,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 20.133691913402178,
+          "latency_ms": 35.63793233274408,
+          "sinr_avg": 17.787724533329495,
+          "handover_success_rate": 84.51536728967955
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.69955408296563,
+          "latency_ms": 12.107267915316443,
+          "sinr_avg": 17.94967571172905,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 25.544793117653974,
+          "latency_ms": 28.939633929444206,
+          "sinr_avg": 17.89151573239024,
+          "handover_success_rate": 88.79669092119968
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.59649776127255,
+          "latency_ms": 13.295331592540219,
+          "sinr_avg": 17.963385376359376,
+          "handover_success_rate": 98.73260763130891
+        }
+      }
+    },
+    {
+      "fault": "COVERAGE_HOLE",
+      "duration": 20,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 1,
+      "exposure_control": 20,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.00732784816673,
+          "latency_ms": 12.302373042339383,
+          "sinr_avg": 17.655612513444947,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 3.9626800779697846,
+          "latency_ms": 12.064583897652657,
+          "sinr_avg": -2.9032145035113124,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.33375710322347,
+          "latency_ms": 12.001358689795781,
+          "sinr_avg": 18.01204611988776,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 5.771182226788073,
+          "latency_ms": 12.095926809719026,
+          "sinr_avg": -1.907339359011868,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.575531949031024,
+          "latency_ms": 12.044653594698481,
+          "sinr_avg": 17.12013296724318,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HARDWARE_DRIFT",
+      "duration": 5,
+      "false_alarms": 0,
+      "detected_at": 3,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 4,
+      "exposure_control": 5,
+      "exposure_loop": 4,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 38.942355366989624,
+          "latency_ms": 12.004325086291999,
+          "sinr_avg": 18.677258615944307,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 30.44837796194576,
+          "latency_ms": 11.613309946553697,
+          "sinr_avg": 18.047054578700603,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.27349415633251,
+          "latency_ms": 12.027990883532997,
+          "sinr_avg": 17.83841085334854,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 37.97531759826525,
+          "latency_ms": 11.8436872552112,
+          "sinr_avg": 17.820203151593343,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.87430855123794,
+          "latency_ms": 11.88765703474789,
+          "sinr_avg": 17.852419859848986,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "CONGESTION",
+      "duration": 8,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "congestion",
+      "first_action": "congestion",
+      "cleared_at": 1,
+      "exposure_control": 8,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.35205741011934,
+          "latency_ms": 12.042629656831302,
+          "sinr_avg": 18.446539779146608,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 7.865806823813569,
+          "latency_ms": 59.37225105647177,
+          "sinr_avg": 17.886714016580015,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.708299161099006,
+          "latency_ms": 12.058827836217702,
+          "sinr_avg": 18.202108732758578,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 27.490397945791425,
+          "latency_ms": 30.098773058473203,
+          "sinr_avg": 17.992255406511976,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.106917426650625,
+          "latency_ms": 14.315840401912299,
+          "sinr_avg": 18.115071018101105,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "INTERFERENCE",
+      "duration": 16,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "interference",
+      "first_action": "interference",
+      "cleared_at": 1,
+      "exposure_control": 16,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.78551112060398,
+          "latency_ms": 11.700171311798995,
+          "sinr_avg": 17.76673351957499,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 12.063510302552306,
+          "latency_ms": 12.209875552954227,
+          "sinr_avg": -0.4230682154674033,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.578029509820844,
+          "latency_ms": 11.95787588596055,
+          "sinr_avg": 17.778786123729788,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 18.38678386425291,
+          "latency_ms": 12.1724190924773,
+          "sinr_avg": 3.9207399286130102,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.27969431366334,
+          "latency_ms": 11.95991382713423,
+          "sinr_avg": 16.81260724930455,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HANDOVER_STORM",
+      "duration": 20,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "call_drop_wave",
+      "first_action": "call_drop_wave",
+      "cleared_at": 1,
+      "exposure_control": 20,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.90042276656447,
+          "latency_ms": 12.1695938304105,
+          "sinr_avg": 18.10309899581473,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 19.626560269458388,
+          "latency_ms": 35.794049648555855,
+          "sinr_avg": 18.17747875785323,
+          "handover_success_rate": 84.86670089213034
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.07314086250629,
+          "latency_ms": 12.071736914704374,
+          "sinr_avg": 18.012675883436057,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 20.472198903529527,
+          "latency_ms": 34.63047075139965,
+          "sinr_avg": 18.14303641398686,
+          "handover_success_rate": 85.56352465917175
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 39.05236093754515,
+          "latency_ms": 13.23379957684577,
+          "sinr_avg": 18.08568031047366,
+          "handover_success_rate": 98.80062654581923
+        }
+      }
+    },
+    {
+      "fault": "COVERAGE_HOLE",
+      "duration": 17,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 1,
+      "exposure_control": 17,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.69076193629042,
+          "latency_ms": 12.289658286004785,
+          "sinr_avg": 17.811096774920248,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 3.95736366047171,
+          "latency_ms": 11.913229047415014,
+          "sinr_avg": -2.3998663493597117,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.81499499143774,
+          "latency_ms": 11.986255243138672,
+          "sinr_avg": 18.009138714652845,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 10.829893609664136,
+          "latency_ms": 11.880145980082247,
+          "sinr_avg": 1.364763933353923,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.177323681832846,
+          "latency_ms": 11.933646389978723,
+          "sinr_avg": 17.14363331497024,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HARDWARE_DRIFT",
+      "duration": 6,
+      "false_alarms": 0,
+      "detected_at": 3,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 4,
+      "exposure_control": 6,
+      "exposure_loop": 4,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 38.90665952430253,
+          "latency_ms": 12.283835848229645,
+          "sinr_avg": 18.227217781449383,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 29.683339488696124,
+          "latency_ms": 11.77319242441286,
+          "sinr_avg": 18.196784757953534,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.28564666208044,
+          "latency_ms": 12.1322148675877,
+          "sinr_avg": 18.05446142070054,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 36.58695898863401,
+          "latency_ms": 11.99934885000241,
+          "sinr_avg": 18.075811784094814,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.35836038711109,
+          "latency_ms": 12.03493702519423,
+          "sinr_avg": 18.03433945638996,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "CONGESTION",
+      "duration": 8,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "congestion",
+      "first_action": "congestion",
+      "cleared_at": 1,
+      "exposure_control": 8,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.050832876658404,
+          "latency_ms": 11.904802384293141,
+          "sinr_avg": 17.850552321353874,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 8.101712630935188,
+          "latency_ms": 59.391073326682005,
+          "sinr_avg": 17.56124525161382,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.162854190525,
+          "latency_ms": 12.072440941764874,
+          "sinr_avg": 17.982744012260603,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 27.893002812357878,
+          "latency_ms": 30.129470139125026,
+          "sinr_avg": 17.79622516621436,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.62644701116326,
+          "latency_ms": 14.427644693278767,
+          "sinr_avg": 17.97084638515136,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "INTERFERENCE",
+      "duration": 10,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "interference",
+      "first_action": "interference",
+      "cleared_at": 1,
+      "exposure_control": 10,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.93943110805371,
+          "latency_ms": 12.020380906913445,
+          "sinr_avg": 17.659382862734187,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 11.96836531996854,
+          "latency_ms": 11.984277745796174,
+          "sinr_avg": -0.6515690513136054,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.239738910839996,
+          "latency_ms": 12.019508376410984,
+          "sinr_avg": 18.071590296618602,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 26.561954560941814,
+          "latency_ms": 12.069374072807141,
+          "sinr_avg": 9.1625312084785,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.979003288624114,
+          "latency_ms": 11.992864754769874,
+          "sinr_avg": 17.17187926886628,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HANDOVER_STORM",
+      "duration": 9,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "call_drop_wave",
+      "first_action": "call_drop_wave",
+      "cleared_at": 1,
+      "exposure_control": 9,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.2970368245442,
+          "latency_ms": 12.021818956752043,
+          "sinr_avg": 17.38558894266873,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 19.506548138429515,
+          "latency_ms": 36.44381271753419,
+          "sinr_avg": 17.779953988695777,
+          "handover_success_rate": 85.84465472232797
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.91409878984145,
+          "latency_ms": 12.097041577479635,
+          "sinr_avg": 17.906468602828607,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 31.02811052561746,
+          "latency_ms": 22.557283314860992,
+          "sinr_avg": 17.939644066357424,
+          "handover_success_rate": 93.64770916671198
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.81163168481682,
+          "latency_ms": 13.28198194511925,
+          "sinr_avg": 17.855502773996687,
+          "handover_success_rate": 98.63448688817921
+        }
+      }
+    },
+    {
+      "fault": "COVERAGE_HOLE",
+      "duration": 20,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 1,
+      "exposure_control": 20,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.7368200246763,
+          "latency_ms": 11.734323233914305,
+          "sinr_avg": 17.607551682220315,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 4.019731669833348,
+          "latency_ms": 11.898688440257878,
+          "sinr_avg": -2.4835773121327014,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.27001461425722,
+          "latency_ms": 12.233636956810429,
+          "sinr_avg": 17.741741450022527,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 5.6708555637469145,
+          "latency_ms": 11.906671745163445,
+          "sinr_avg": -1.4999880741254117,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.48771655532611,
+          "latency_ms": 12.232349191003262,
+          "sinr_avg": 16.81233921919689,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HARDWARE_DRIFT",
+      "duration": 5,
+      "false_alarms": 0,
+      "detected_at": 3,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 4,
+      "exposure_control": 5,
+      "exposure_loop": 4,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.4680400368557,
+          "latency_ms": 12.148181596196116,
+          "sinr_avg": 18.49677815655379,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 30.54532768848162,
+          "latency_ms": 11.83543129238385,
+          "sinr_avg": 18.027583920897705,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.17057868291323,
+          "latency_ms": 11.7769311949909,
+          "sinr_avg": 17.906118135067015,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 38.071391656224826,
+          "latency_ms": 11.830748024546747,
+          "sinr_avg": 18.048482862771763,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.87999556910232,
+          "latency_ms": 11.78922628804882,
+          "sinr_avg": 18.002090115667258,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "CONGESTION",
+      "duration": 11,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "congestion",
+      "first_action": "congestion",
+      "cleared_at": 1,
+      "exposure_control": 11,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 38.558482346395415,
+          "latency_ms": 12.184504532731134,
+          "sinr_avg": 18.569149069921085,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 8.08758181661471,
+          "latency_ms": 59.377383800958974,
+          "sinr_avg": 18.025232242864078,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.31976911023048,
+          "latency_ms": 12.007111701151521,
+          "sinr_avg": 18.27358746392529,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 23.419555121631998,
+          "latency_ms": 36.76553342165653,
+          "sinr_avg": 18.15584561203779,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.726686004590086,
+          "latency_ms": 14.46125012471949,
+          "sinr_avg": 18.266652317921505,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "INTERFERENCE",
+      "duration": 5,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "interference",
+      "first_action": "interference",
+      "cleared_at": 1,
+      "exposure_control": 5,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.202871609253094,
+          "latency_ms": 12.279610748798357,
+          "sinr_avg": 18.274059550948753,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 12.028335926643932,
+          "latency_ms": 12.186930804161761,
+          "sinr_avg": -1.1685545709657728,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.479061998400006,
+          "latency_ms": 11.990708526477631,
+          "sinr_avg": 17.744988551100136,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 32.94435930840031,
+          "latency_ms": 12.146767155643142,
+          "sinr_avg": 13.270289464851233,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.129762062335125,
+          "latency_ms": 12.002836678058834,
+          "sinr_avg": 16.77092210333954,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HANDOVER_STORM",
+      "duration": 5,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "call_drop_wave",
+      "first_action": "call_drop_wave",
+      "cleared_at": 1,
+      "exposure_control": 5,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.73719570187663,
+          "latency_ms": 12.128181642236349,
+          "sinr_avg": 18.5779548307306,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 19.96051798495299,
+          "latency_ms": 35.27785783415284,
+          "sinr_avg": 17.992417987763428,
+          "handover_success_rate": 86.38800704607529
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.48691103321365,
+          "latency_ms": 11.994840241179567,
+          "sinr_avg": 17.768635793516882,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 34.952890118535514,
+          "latency_ms": 17.459266427173617,
+          "sinr_avg": 17.86197725073841,
+          "handover_success_rate": 96.37809691573221
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.51507577587232,
+          "latency_ms": 13.034586099859037,
+          "sinr_avg": 17.814193772159882,
+          "handover_success_rate": 98.58109084664663
+        }
+      }
+    },
+    {
+      "fault": "COVERAGE_HOLE",
+      "duration": 19,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 1,
+      "exposure_control": 19,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.210503651458346,
+          "latency_ms": 11.98054492578757,
+          "sinr_avg": 18.500041904828404,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 3.978568961326146,
+          "latency_ms": 11.874053481197228,
+          "sinr_avg": -2.6126928974471078,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.25604770441915,
+          "latency_ms": 12.030853628360267,
+          "sinr_avg": 17.850364270429356,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 7.587158500786343,
+          "latency_ms": 11.883369381948075,
+          "sinr_avg": -0.7370045731022675,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.495079911859634,
+          "latency_ms": 12.01854049224066,
+          "sinr_avg": 16.85544641481359,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HARDWARE_DRIFT",
+      "duration": 14,
+      "false_alarms": 0,
+      "detected_at": 7,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 8,
+      "exposure_control": 14,
+      "exposure_loop": 8,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 41.216276156052686,
+          "latency_ms": 12.215476604544092,
+          "sinr_avg": 17.933168439250647,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 28.422016544094735,
+          "latency_ms": 12.11556231523071,
+          "sinr_avg": 17.836298024185417,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.55754063331062,
+          "latency_ms": 12.114396236145236,
+          "sinr_avg": 17.75705827671697,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 32.61908242439178,
+          "latency_ms": 12.08789858507703,
+          "sinr_avg": 17.73432422021419,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.22554569754228,
+          "latency_ms": 12.144770841361181,
+          "sinr_avg": 17.9268398811734,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "CONGESTION",
+      "duration": 6,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "congestion",
+      "first_action": "congestion",
+      "cleared_at": 1,
+      "exposure_control": 6,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.414151399220465,
+          "latency_ms": 12.247393813250525,
+          "sinr_avg": 17.851124088954084,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 7.981319140833878,
+          "latency_ms": 62.481018874140034,
+          "sinr_avg": 18.04827714344293,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.234210430180006,
+          "latency_ms": 11.964370815139219,
+          "sinr_avg": 18.158618675922263,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 30.980018048597167,
+          "latency_ms": 26.40723534017535,
+          "sinr_avg": 18.098898728527896,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.64509054048193,
+          "latency_ms": 14.436311119300951,
+          "sinr_avg": 18.210665662168573,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "INTERFERENCE",
+      "duration": 6,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "interference",
+      "first_action": "interference",
+      "cleared_at": 1,
+      "exposure_control": 6,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.343086137696595,
+          "latency_ms": 12.129921561478803,
+          "sinr_avg": 17.63478116580255,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 11.843857188971938,
+          "latency_ms": 11.944366817489332,
+          "sinr_avg": 0.161258864118889,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.73756774154375,
+          "latency_ms": 11.944289752845833,
+          "sinr_avg": 17.960084152437474,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 31.83872924328706,
+          "latency_ms": 12.015975340472957,
+          "sinr_avg": 12.955959834862508,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.32370896323265,
+          "latency_ms": 11.980569561540811,
+          "sinr_avg": 17.171623899817444,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HANDOVER_STORM",
+      "duration": 17,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "call_drop_wave",
+      "first_action": "call_drop_wave",
+      "cleared_at": 1,
+      "exposure_control": 17,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.24379275260758,
+          "latency_ms": 11.772532269131837,
+          "sinr_avg": 17.904232877581784,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 19.990507115520217,
+          "latency_ms": 36.2476315154661,
+          "sinr_avg": 18.059789202749403,
+          "handover_success_rate": 84.68540995266437
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.58081188451324,
+          "latency_ms": 11.9948046026485,
+          "sinr_avg": 18.099966687024487,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 23.83571729262121,
+          "latency_ms": 31.565829604986487,
+          "sinr_avg": 18.03738017577996,
+          "handover_success_rate": 87.50723662834734
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 39.569753142532186,
+          "latency_ms": 13.27350411708015,
+          "sinr_avg": 18.074907110661787,
+          "handover_success_rate": 98.75558738782746
+        }
+      }
+    },
+    {
+      "fault": "COVERAGE_HOLE",
+      "duration": 11,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "coverage_hole",
+      "first_action": "interference",
+      "cleared_at": 4,
+      "exposure_control": 11,
+      "exposure_loop": 4,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.27265391885507,
+          "latency_ms": 12.228130326288635,
+          "sinr_avg": 17.627195266929263,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 3.9829221984677643,
+          "latency_ms": 12.034658451186232,
+          "sinr_avg": -3.31686294083152,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.17092009827228,
+          "latency_ms": 11.963390997658223,
+          "sinr_avg": 18.001293978696843,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 21.236961234079114,
+          "latency_ms": 11.956929029775823,
+          "sinr_avg": 6.8670893689668,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 33.343868127702436,
+          "latency_ms": 11.979759582445215,
+          "sinr_avg": 13.95048311039815,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HARDWARE_DRIFT",
+      "duration": 6,
+      "false_alarms": 0,
+      "detected_at": 3,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 4,
+      "exposure_control": 6,
+      "exposure_loop": 4,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 38.39991490808277,
+          "latency_ms": 11.740250672023386,
+          "sinr_avg": 17.826762990743017,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 30.987930973574496,
+          "latency_ms": 11.863711475539759,
+          "sinr_avg": 18.123748804312434,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.52231328380325,
+          "latency_ms": 11.962329967836332,
+          "sinr_avg": 17.939032120477133,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 37.75012994465441,
+          "latency_ms": 11.94038901409074,
+          "sinr_avg": 17.972843266761057,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 39.30965587122228,
+          "latency_ms": 11.996334883306645,
+          "sinr_avg": 18.047180478305634,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "CONGESTION",
+      "duration": 19,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "congestion",
+      "first_action": "congestion",
+      "cleared_at": 1,
+      "exposure_control": 19,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.06704131426988,
+          "latency_ms": 12.006419546428354,
+          "sinr_avg": 17.84742567359784,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 8.084944144634559,
+          "latency_ms": 60.188553753093835,
+          "sinr_avg": 18.167078478042413,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.83865521160078,
+          "latency_ms": 12.037584372637284,
+          "sinr_avg": 18.04646771318712,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 11.081357146258608,
+          "latency_ms": 55.6380516806678,
+          "sinr_avg": 18.2185332416914,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.24937051135815,
+          "latency_ms": 14.135600042337293,
+          "sinr_avg": 18.116315991890733,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "INTERFERENCE",
+      "duration": 18,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "interference",
+      "first_action": "interference",
+      "cleared_at": 1,
+      "exposure_control": 18,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.33613485205395,
+          "latency_ms": 11.8965498077215,
+          "sinr_avg": 17.509307207660743,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 11.967121286158253,
+          "latency_ms": 11.878914711214568,
+          "sinr_avg": -0.4913118334000523,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.07185373778324,
+          "latency_ms": 12.094891501652446,
+          "sinr_avg": 18.21413263910311,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 16.0607813322001,
+          "latency_ms": 11.931022548272008,
+          "sinr_avg": 2.074778583208104,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.80797182359466,
+          "latency_ms": 12.097086697235458,
+          "sinr_avg": 17.25807378839741,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HANDOVER_STORM",
+      "duration": 7,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "call_drop_wave",
+      "first_action": "call_drop_wave",
+      "cleared_at": 1,
+      "exposure_control": 7,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.581282410821494,
+          "latency_ms": 11.945756629914655,
+          "sinr_avg": 18.170905082283486,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 20.019182608812173,
+          "latency_ms": 35.567080205830315,
+          "sinr_avg": 18.51822429045665,
+          "handover_success_rate": 83.36070246920927
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.73562052301879,
+          "latency_ms": 12.187116438461755,
+          "sinr_avg": 17.449519970203852,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 33.12672681156585,
+          "latency_ms": 20.010252401798795,
+          "sinr_avg": 17.833325968724743,
+          "handover_success_rate": 94.12023415640309
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.80094780690321,
+          "latency_ms": 13.283084825824904,
+          "sinr_avg": 17.46125611227042,
+          "handover_success_rate": 98.61155616541687
+        }
+      }
+    },
+    {
+      "fault": "COVERAGE_HOLE",
+      "duration": 8,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 1,
+      "exposure_control": 8,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.59258833626713,
+          "latency_ms": 11.802302633927686,
+          "sinr_avg": 17.90432313481476,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 4.028570888489856,
+          "latency_ms": 12.281750015770001,
+          "sinr_avg": -2.934372146364584,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.68297240890162,
+          "latency_ms": 11.92766700938107,
+          "sinr_avg": 18.118656907709934,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 25.846336732522804,
+          "latency_ms": 12.030680906289192,
+          "sinr_avg": 10.03335402050998,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 37.91698205009391,
+          "latency_ms": 11.967766054643764,
+          "sinr_avg": 17.042038036920946,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HARDWARE_DRIFT",
+      "duration": 10,
+      "false_alarms": 0,
+      "detected_at": 5,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 6,
+      "exposure_control": 10,
+      "exposure_loop": 6,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.58905061779808,
+          "latency_ms": 11.839436524843727,
+          "sinr_avg": 17.52485791725372,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 29.529667832797372,
+          "latency_ms": 12.055355482176854,
+          "sinr_avg": 17.70321109855783,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.30027289916039,
+          "latency_ms": 12.039963929116277,
+          "sinr_avg": 18.042841392701554,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 34.56686246940433,
+          "latency_ms": 12.031294106034897,
+          "sinr_avg": 17.887373287160695,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 37.89632986732298,
+          "latency_ms": 11.996591396336154,
+          "sinr_avg": 18.132208286695843,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "CONGESTION",
+      "duration": 14,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "congestion",
+      "first_action": "congestion",
+      "cleared_at": 1,
+      "exposure_control": 14,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.912909621064756,
+          "latency_ms": 12.087991579250788,
+          "sinr_avg": 18.53144971356403,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 8.150602285569352,
+          "latency_ms": 60.68818881230981,
+          "sinr_avg": 18.209968450550154,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.123572747053046,
+          "latency_ms": 12.09409160983208,
+          "sinr_avg": 18.04836642025238,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 19.07940688700157,
+          "latency_ms": 44.526617581397275,
+          "sinr_avg": 18.205816569718394,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.50375312563402,
+          "latency_ms": 14.477031610918866,
+          "sinr_avg": 18.109522381102277,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "INTERFERENCE",
+      "duration": 19,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "interference",
+      "first_action": "interference",
+      "cleared_at": 1,
+      "exposure_control": 19,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.55822786745041,
+          "latency_ms": 12.027878069049939,
+          "sinr_avg": 17.958122633200237,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 12.04689588281154,
+          "latency_ms": 12.005493331783518,
+          "sinr_avg": -0.09673073205035414,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.101171023204024,
+          "latency_ms": 11.89810803703132,
+          "sinr_avg": 17.98631492272278,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 14.680912878390316,
+          "latency_ms": 11.96586651044987,
+          "sinr_avg": 1.6290778131400525,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.67112559134379,
+          "latency_ms": 11.93613807389804,
+          "sinr_avg": 17.14925457620824,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HANDOVER_STORM",
+      "duration": 12,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "call_drop_wave",
+      "first_action": "call_drop_wave",
+      "cleared_at": 1,
+      "exposure_control": 12,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.28658813519311,
+          "latency_ms": 11.835571724499372,
+          "sinr_avg": 17.499399812319492,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 19.961587474085814,
+          "latency_ms": 36.30228935635382,
+          "sinr_avg": 17.86212809447183,
+          "handover_success_rate": 86.3046579785839
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.58720102538431,
+          "latency_ms": 12.102128370469801,
+          "sinr_avg": 18.07253849387761,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 28.82665904513141,
+          "latency_ms": 25.917484220505905,
+          "sinr_avg": 17.925566208481115,
+          "handover_success_rate": 91.95980455919079
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 39.65940544320769,
+          "latency_ms": 13.295073963218712,
+          "sinr_avg": 18.1513142755547,
+          "handover_success_rate": 98.69024321843528
+        }
+      }
+    },
+    {
+      "fault": "COVERAGE_HOLE",
+      "duration": 16,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "coverage_hole",
+      "first_action": "interference",
+      "cleared_at": 2,
+      "exposure_control": 16,
+      "exposure_loop": 2,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 38.71409811220111,
+          "latency_ms": 11.963940003424234,
+          "sinr_avg": 17.637878404100782,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 4.002428053664239,
+          "latency_ms": 11.995819147953341,
+          "sinr_avg": -1.7785695183674757,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.87202586419194,
+          "latency_ms": 12.012065916531412,
+          "sinr_avg": 18.165368071003684,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 12.473134056898305,
+          "latency_ms": 11.944557363709317,
+          "sinr_avg": 3.056536039093142,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 36.64943623959515,
+          "latency_ms": 12.039388733100244,
+          "sinr_avg": 16.269856686072874,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HARDWARE_DRIFT",
+      "duration": 12,
+      "false_alarms": 0,
+      "detected_at": 6,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 7,
+      "exposure_control": 12,
+      "exposure_loop": 7,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 41.10383899675361,
+          "latency_ms": 12.149584655136039,
+          "sinr_avg": 17.81474252545156,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 28.6834381400699,
+          "latency_ms": 11.823536880800127,
+          "sinr_avg": 17.980910384752754,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.707590472075104,
+          "latency_ms": 11.980494922468178,
+          "sinr_avg": 17.93012467103362,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 33.575196688940004,
+          "latency_ms": 11.886336720092643,
+          "sinr_avg": 17.932211240567224,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 37.55883886630905,
+          "latency_ms": 11.867380825475196,
+          "sinr_avg": 18.049212597159368,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "CONGESTION",
+      "duration": 6,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "congestion",
+      "first_action": "congestion",
+      "cleared_at": 1,
+      "exposure_control": 6,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.68013215314503,
+          "latency_ms": 11.968924324780815,
+          "sinr_avg": 17.822444043018816,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 8.070997761636553,
+          "latency_ms": 60.341405242164456,
+          "sinr_avg": 18.037864339542562,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.45725637426785,
+          "latency_ms": 11.967570943099938,
+          "sinr_avg": 17.978299342950987,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 31.195597911758185,
+          "latency_ms": 25.82386994589982,
+          "sinr_avg": 17.991901055015365,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.852917559010265,
+          "latency_ms": 14.362081587567681,
+          "sinr_avg": 17.993428561426203,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "INTERFERENCE",
+      "duration": 19,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "interference",
+      "first_action": "interference",
+      "cleared_at": 1,
+      "exposure_control": 19,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 38.66370891176292,
+          "latency_ms": 11.995148533577746,
+          "sinr_avg": 18.11029548962468,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 12.077244134578995,
+          "latency_ms": 11.96357348254709,
+          "sinr_avg": -1.0230453588421362,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.561210598388094,
+          "latency_ms": 12.049537199025773,
+          "sinr_avg": 17.957590909421427,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 14.67124900448293,
+          "latency_ms": 11.976130895157448,
+          "sinr_avg": 0.7692965320616154,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.1211808780738,
+          "latency_ms": 12.065182911745683,
+          "sinr_avg": 17.127135672792885,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HANDOVER_STORM",
+      "duration": 7,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "call_drop_wave",
+      "first_action": "call_drop_wave",
+      "cleared_at": 1,
+      "exposure_control": 7,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.760756511045365,
+          "latency_ms": 11.770082976374416,
+          "sinr_avg": 17.732112519138933,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 19.092509720825035,
+          "latency_ms": 36.877942702738224,
+          "sinr_avg": 18.237003200366832,
+          "handover_success_rate": 84.05117258345251
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.28331326680796,
+          "latency_ms": 11.83754378681958,
+          "sinr_avg": 18.26040511219719,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 32.92881105212085,
+          "latency_ms": 20.195359501947504,
+          "sinr_avg": 18.16665528025085,
+          "handover_success_rate": 94.35039086115083
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 39.19384407940744,
+          "latency_ms": 13.0978915861562,
+          "sinr_avg": 18.235174680527912,
+          "handover_success_rate": 98.60903492378199
+        }
+      }
+    },
+    {
+      "fault": "COVERAGE_HOLE",
+      "duration": 13,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 1,
+      "exposure_control": 13,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.53124878932113,
+          "latency_ms": 11.846796013828701,
+          "sinr_avg": 17.798490085236764,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 3.9217680952921037,
+          "latency_ms": 12.000473276892109,
+          "sinr_avg": -2.519280329173168,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.415361977088985,
+          "latency_ms": 11.75617870858152,
+          "sinr_avg": 18.107061900713045,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 17.548046077550257,
+          "latency_ms": 11.88712148068674,
+          "sinr_avg": 5.493929480406469,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.61470163598298,
+          "latency_ms": 11.764987289275199,
+          "sinr_avg": 17.107214861903227,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HARDWARE_DRIFT",
+      "duration": 19,
+      "false_alarms": 0,
+      "detected_at": 9,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 10,
+      "exposure_control": 19,
+      "exposure_loop": 10,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 38.573659822689514,
+          "latency_ms": 12.025112122852123,
+          "sinr_avg": 18.233901202969744,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 28.676800543395913,
+          "latency_ms": 11.832007500257726,
+          "sinr_avg": 17.87861013127037,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.18355187721751,
+          "latency_ms": 12.113240516823144,
+          "sinr_avg": 17.945112353809595,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 29.687430582232032,
+          "latency_ms": 11.864990569466864,
+          "sinr_avg": 17.8955979990076,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 37.39543148615684,
+          "latency_ms": 11.942781311107296,
+          "sinr_avg": 17.72129954079129,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "CONGESTION",
+      "duration": 15,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "congestion",
+      "first_action": "congestion",
+      "cleared_at": 1,
+      "exposure_control": 15,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.34966083168628,
+          "latency_ms": 11.913439738124103,
+          "sinr_avg": 18.218617787050544,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 7.973810186167958,
+          "latency_ms": 60.049927368684365,
+          "sinr_avg": 18.136097732340886,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.812325273963495,
+          "latency_ms": 11.721358987169925,
+          "sinr_avg": 18.05189367707339,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 17.240438641658084,
+          "latency_ms": 46.262121032123524,
+          "sinr_avg": 18.21048931623366,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.262491158434635,
+          "latency_ms": 13.975126873150176,
+          "sinr_avg": 18.078000650670127,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "INTERFERENCE",
+      "duration": 6,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "interference",
+      "first_action": "interference",
+      "cleared_at": 1,
+      "exposure_control": 6,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.651795881425066,
+          "latency_ms": 12.321948757918276,
+          "sinr_avg": 17.99109438423245,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 12.124830230469636,
+          "latency_ms": 12.10090006703893,
+          "sinr_avg": -1.205296873209936,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.655021832480834,
+          "latency_ms": 11.972059414501317,
+          "sinr_avg": 17.69007997389463,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 31.768066322250103,
+          "latency_ms": 12.066698382326377,
+          "sinr_avg": 12.155430700347194,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.456783601711834,
+          "latency_ms": 12.031797734292237,
+          "sinr_avg": 16.70466596222282,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HANDOVER_STORM",
+      "duration": 9,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "call_drop_wave",
+      "first_action": "call_drop_wave",
+      "cleared_at": 1,
+      "exposure_control": 9,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.24314138567859,
+          "latency_ms": 12.00656176226268,
+          "sinr_avg": 18.087885840607523,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 19.822910109544914,
+          "latency_ms": 35.810360050219536,
+          "sinr_avg": 17.802829153165487,
+          "handover_success_rate": 84.564546882838
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.201193826794984,
+          "latency_ms": 12.061148789386577,
+          "sinr_avg": 17.954795401131367,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 31.306581219746857,
+          "latency_ms": 22.32322769737025,
+          "sinr_avg": 17.874323080952124,
+          "handover_success_rate": 93.0990915212163
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 39.32894092029318,
+          "latency_ms": 13.20446441595429,
+          "sinr_avg": 18.02451890630602,
+          "handover_success_rate": 99.0182457621274
+        }
+      }
+    },
+    {
+      "fault": "COVERAGE_HOLE",
+      "duration": 16,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "coverage_hole",
+      "first_action": "interference",
+      "cleared_at": 2,
+      "exposure_control": 16,
+      "exposure_loop": 2,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.14354641262823,
+          "latency_ms": 11.857641137011052,
+          "sinr_avg": 17.76992862577463,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 3.9588914516525966,
+          "latency_ms": 11.96901715411807,
+          "sinr_avg": -2.6991918446145533,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.02034267994398,
+          "latency_ms": 11.966094302324487,
+          "sinr_avg": 18.32558306962719,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 12.54532528385692,
+          "latency_ms": 11.966247686592705,
+          "sinr_avg": 2.3021920848955646,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 36.74525411638424,
+          "latency_ms": 11.92905848437845,
+          "sinr_avg": 16.400193290183026,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HARDWARE_DRIFT",
+      "duration": 8,
+      "false_alarms": 0,
+      "detected_at": 4,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 5,
+      "exposure_control": 8,
+      "exposure_loop": 5,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.61856529551242,
+          "latency_ms": 12.242950431871613,
+          "sinr_avg": 17.990031422686815,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 30.545571825073296,
+          "latency_ms": 12.220321358949143,
+          "sinr_avg": 18.11077913594889,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.39953542314307,
+          "latency_ms": 11.853368666621273,
+          "sinr_avg": 18.001661622299014,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 36.493017734289985,
+          "latency_ms": 11.931061934419343,
+          "sinr_avg": 17.972519089799153,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 39.20221171982111,
+          "latency_ms": 11.853197335404374,
+          "sinr_avg": 18.031703723016342,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "CONGESTION",
+      "duration": 7,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "congestion",
+      "first_action": "congestion",
+      "cleared_at": 1,
+      "exposure_control": 7,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.59644102039048,
+          "latency_ms": 12.340046113358524,
+          "sinr_avg": 17.8199478619968,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 8.14138782959993,
+          "latency_ms": 58.97072179447126,
+          "sinr_avg": 17.594561912461447,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.51917914957195,
+          "latency_ms": 11.8668865693822,
+          "sinr_avg": 18.022706782445454,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 29.164144564454254,
+          "latency_ms": 27.527110284113913,
+          "sinr_avg": 17.840324378433248,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.03828815305669,
+          "latency_ms": 14.079497107208729,
+          "sinr_avg": 18.032935264107785,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "INTERFERENCE",
+      "duration": 8,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "interference",
+      "first_action": "interference",
+      "cleared_at": 1,
+      "exposure_control": 8,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.98913057734006,
+          "latency_ms": 11.818487811294899,
+          "sinr_avg": 17.90082961106204,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 11.844482877661074,
+          "latency_ms": 12.061401299484892,
+          "sinr_avg": -0.46287265183599874,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.78887762992476,
+          "latency_ms": 11.900968176137244,
+          "sinr_avg": 17.88085234396672,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 29.303777906814986,
+          "latency_ms": 11.959398627955377,
+          "sinr_avg": 10.797507189148686,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.33238270327772,
+          "latency_ms": 11.831282736773861,
+          "sinr_avg": 16.926929562839398,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HANDOVER_STORM",
+      "duration": 10,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "call_drop_wave",
+      "first_action": "call_drop_wave",
+      "cleared_at": 1,
+      "exposure_control": 10,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.46956140962801,
+          "latency_ms": 12.236941229541907,
+          "sinr_avg": 17.876758852180167,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 19.800118020542396,
+          "latency_ms": 35.393734055563044,
+          "sinr_avg": 17.793388547692178,
+          "handover_success_rate": 83.84739638694661
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.43849271581147,
+          "latency_ms": 12.034202082099824,
+          "sinr_avg": 18.11404623718741,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 30.93971494195734,
+          "latency_ms": 23.16012736518711,
+          "sinr_avg": 17.796285847557726,
+          "handover_success_rate": 92.04637923187936
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 39.39296115090989,
+          "latency_ms": 13.282297079186026,
+          "sinr_avg": 18.147094661822194,
+          "handover_success_rate": 98.96974942502497
+        }
+      }
+    },
+    {
+      "fault": "COVERAGE_HOLE",
+      "duration": 14,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 1,
+      "exposure_control": 14,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 38.87256377842896,
+          "latency_ms": 11.955579971098892,
+          "sinr_avg": 18.426064256908614,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 4.031046667007893,
+          "latency_ms": 12.03333190493851,
+          "sinr_avg": -2.778419425948229,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.15559907541197,
+          "latency_ms": 12.006131080540246,
+          "sinr_avg": 17.817039969504293,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 15.818105573523196,
+          "latency_ms": 11.993955147882925,
+          "sinr_avg": 3.9463590793597754,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.406034814761085,
+          "latency_ms": 12.04424063282263,
+          "sinr_avg": 16.73934730212692,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HARDWARE_DRIFT",
+      "duration": 6,
+      "false_alarms": 0,
+      "detected_at": 3,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 4,
+      "exposure_control": 6,
+      "exposure_loop": 4,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 38.96036479419433,
+          "latency_ms": 11.813804200223421,
+          "sinr_avg": 18.229959993932574,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 29.51682957446262,
+          "latency_ms": 12.246607156034242,
+          "sinr_avg": 17.440987471675214,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.03245868616489,
+          "latency_ms": 11.935398833165877,
+          "sinr_avg": 17.815691115594223,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 37.0831679548981,
+          "latency_ms": 11.992527850728598,
+          "sinr_avg": 17.68117236790038,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.69619885174331,
+          "latency_ms": 11.975184839097196,
+          "sinr_avg": 17.650977270752882,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "CONGESTION",
+      "duration": 12,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "congestion",
+      "first_action": "congestion",
+      "cleared_at": 1,
+      "exposure_control": 12,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.60165916439491,
+          "latency_ms": 12.236712094340447,
+          "sinr_avg": 18.093666068529668,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 8.029437710339286,
+          "latency_ms": 60.581897632490104,
+          "sinr_avg": 18.038237995398788,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.395685410257286,
+          "latency_ms": 11.986064679075852,
+          "sinr_avg": 17.772887136738,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 22.002504513398076,
+          "latency_ms": 39.830705143293685,
+          "sinr_avg": 17.92980198840587,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.94057526282197,
+          "latency_ms": 14.341418987788948,
+          "sinr_avg": 17.830443179616786,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "INTERFERENCE",
+      "duration": 15,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "interference",
+      "first_action": "interference",
+      "cleared_at": 1,
+      "exposure_control": 15,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.13961395499274,
+          "latency_ms": 12.353398746090813,
+          "sinr_avg": 17.99168571230894,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 12.173042785226887,
+          "latency_ms": 12.099063020089913,
+          "sinr_avg": -0.09590005440359602,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.125396257808966,
+          "latency_ms": 12.231304533460113,
+          "sinr_avg": 17.98153601153188,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 20.2408008158746,
+          "latency_ms": 12.184784494253943,
+          "sinr_avg": 5.10468864503199,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.94620388474955,
+          "latency_ms": 12.25472132648433,
+          "sinr_avg": 17.084970597530326,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HANDOVER_STORM",
+      "duration": 8,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "call_drop_wave",
+      "first_action": "call_drop_wave",
+      "cleared_at": 1,
+      "exposure_control": 8,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.050685718448825,
+          "latency_ms": 12.149374738322573,
+          "sinr_avg": 18.109921859363265,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 19.869218640163986,
+          "latency_ms": 36.647970573804415,
+          "sinr_avg": 18.207390685844313,
+          "handover_success_rate": 84.26015781597985
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.86751591167674,
+          "latency_ms": 11.855193039718515,
+          "sinr_avg": 18.193996794635247,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 32.31512780205604,
+          "latency_ms": 21.36525516883827,
+          "sinr_avg": 18.16474130171342,
+          "handover_success_rate": 93.69434583465899
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.976719840352885,
+          "latency_ms": 13.1309238827717,
+          "sinr_avg": 18.146950373964653,
+          "handover_success_rate": 98.62670837137655
+        }
+      }
+    },
+    {
+      "fault": "COVERAGE_HOLE",
+      "duration": 11,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 1,
+      "exposure_control": 11,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.552464480059406,
+          "latency_ms": 12.064173931777397,
+          "sinr_avg": 17.810100620555385,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 3.972336676661664,
+          "latency_ms": 11.927468829916434,
+          "sinr_avg": -1.856657383391939,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.55015449591821,
+          "latency_ms": 11.940360124260856,
+          "sinr_avg": 18.025822530067753,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 21.209308569507964,
+          "latency_ms": 12.066681765054756,
+          "sinr_avg": 7.666509250134378,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.82232463392246,
+          "latency_ms": 11.935896598268549,
+          "sinr_avg": 17.11625447433864,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HARDWARE_DRIFT",
+      "duration": 12,
+      "false_alarms": 0,
+      "detected_at": 6,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 7,
+      "exposure_control": 12,
+      "exposure_loop": 7,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.24980715595898,
+          "latency_ms": 11.819732093423838,
+          "sinr_avg": 17.68659425552278,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 29.543077280722017,
+          "latency_ms": 11.847001359243977,
+          "sinr_avg": 17.55365881202073,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.989748328432405,
+          "latency_ms": 11.717512030759941,
+          "sinr_avg": 18.226336491494838,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 33.9875349828322,
+          "latency_ms": 11.816498905245684,
+          "sinr_avg": 17.882316746234387,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.33305259574269,
+          "latency_ms": 11.739893379690653,
+          "sinr_avg": 18.115697925536487,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "CONGESTION",
+      "duration": 8,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "congestion",
+      "first_action": "congestion",
+      "cleared_at": 1,
+      "exposure_control": 8,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.9300654788886,
+          "latency_ms": 12.20166503690295,
+          "sinr_avg": 17.534322267366843,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 7.938159843763578,
+          "latency_ms": 59.26443623241099,
+          "sinr_avg": 17.88890031915995,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.32918196807515,
+          "latency_ms": 11.865857237711525,
+          "sinr_avg": 17.972458861188265,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 28.30238896659149,
+          "latency_ms": 29.81864681353382,
+          "sinr_avg": 18.056702318039488,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.7760148241084,
+          "latency_ms": 14.249258891197071,
+          "sinr_avg": 18.060844932849744,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "INTERFERENCE",
+      "duration": 19,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "interference",
+      "first_action": "interference",
+      "cleared_at": 1,
+      "exposure_control": 19,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.60479129449486,
+          "latency_ms": 12.228050528085651,
+          "sinr_avg": 17.992067870688846,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 11.78458594981293,
+          "latency_ms": 11.94546537075315,
+          "sinr_avg": -0.08747943414900893,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.716193530689516,
+          "latency_ms": 12.138623172787444,
+          "sinr_avg": 17.95021040434091,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 14.48256320797764,
+          "latency_ms": 11.996124356183893,
+          "sinr_avg": 1.651213729703969,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.380389757530345,
+          "latency_ms": 12.144165733360328,
+          "sinr_avg": 17.15630561865572,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HANDOVER_STORM",
+      "duration": 5,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "call_drop_wave",
+      "first_action": "call_drop_wave",
+      "cleared_at": 1,
+      "exposure_control": 5,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.87538588278918,
+          "latency_ms": 11.858361927282216,
+          "sinr_avg": 18.52971955686691,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 20.150747089182765,
+          "latency_ms": 35.82889066648588,
+          "sinr_avg": 17.355523100861078,
+          "handover_success_rate": 84.21785369556707
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.354850630312434,
+          "latency_ms": 11.954095710527703,
+          "sinr_avg": 18.201583662685643,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 35.64873329182124,
+          "latency_ms": 17.57225737887652,
+          "sinr_avg": 18.034370156738603,
+          "handover_success_rate": 95.86139373703978
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 39.38485390735676,
+          "latency_ms": 12.95238847269317,
+          "sinr_avg": 18.09938154969887,
+          "handover_success_rate": 98.5784254446059
+        }
+      }
+    },
+    {
+      "fault": "COVERAGE_HOLE",
+      "duration": 18,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 1,
+      "exposure_control": 18,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.35848159838395,
+          "latency_ms": 12.26871571694049,
+          "sinr_avg": 17.980115117876213,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 3.992577220992457,
+          "latency_ms": 11.782487581872106,
+          "sinr_avg": -2.3326213285917325,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.84907987586017,
+          "latency_ms": 11.894380989350182,
+          "sinr_avg": 17.794998082506464,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 9.168442413898923,
+          "latency_ms": 11.789354449172318,
+          "sinr_avg": 0.49975234853132766,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.089103649085644,
+          "latency_ms": 11.884888714120663,
+          "sinr_avg": 16.79075838030141,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HARDWARE_DRIFT",
+      "duration": 16,
+      "false_alarms": 0,
+      "detected_at": 8,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 9,
+      "exposure_control": 16,
+      "exposure_loop": 9,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.16162015034704,
+          "latency_ms": 11.913905408780872,
+          "sinr_avg": 18.000382303896615,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 28.479419538015236,
+          "latency_ms": 12.07091108129154,
+          "sinr_avg": 17.929938161247776,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.523013682568816,
+          "latency_ms": 11.950791779505092,
+          "sinr_avg": 18.003593798863786,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 31.10218526224791,
+          "latency_ms": 12.095024325254807,
+          "sinr_avg": 17.96295726231004,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 37.01691378244553,
+          "latency_ms": 12.049462950892153,
+          "sinr_avg": 18.046345682287193,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "CONGESTION",
+      "duration": 16,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "congestion",
+      "first_action": "congestion",
+      "cleared_at": 1,
+      "exposure_control": 16,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.96760073459256,
+          "latency_ms": 12.21562307891012,
+          "sinr_avg": 18.5549147702269,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 8.010726537668493,
+          "latency_ms": 60.75585178806267,
+          "sinr_avg": 18.04093117050075,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.64001129410404,
+          "latency_ms": 11.873505209309492,
+          "sinr_avg": 17.76629716541012,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 15.459066286678189,
+          "latency_ms": 49.10966751915392,
+          "sinr_avg": 18.01063669242361,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.20881378178176,
+          "latency_ms": 14.123937567908152,
+          "sinr_avg": 17.689814163662945,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "INTERFERENCE",
+      "duration": 8,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "interference",
+      "first_action": "interference",
+      "cleared_at": 1,
+      "exposure_control": 8,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 38.691902179837705,
+          "latency_ms": 11.962649549773667,
+          "sinr_avg": 18.195910336747357,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 11.911158091442708,
+          "latency_ms": 11.841734165974549,
+          "sinr_avg": -1.6152652146077484,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.34216219549209,
+          "latency_ms": 11.95226632887045,
+          "sinr_avg": 18.338731362062976,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 29.736546561614286,
+          "latency_ms": 11.873954641747051,
+          "sinr_avg": 10.69775213919696,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 39.037489312869965,
+          "latency_ms": 11.947885177587054,
+          "sinr_avg": 17.324245180123288,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HANDOVER_STORM",
+      "duration": 20,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "call_drop_wave",
+      "first_action": "call_drop_wave",
+      "cleared_at": 1,
+      "exposure_control": 20,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.027935545756016,
+          "latency_ms": 12.439879496748924,
+          "sinr_avg": 18.17692887259121,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 19.815315646061514,
+          "latency_ms": 36.079340901134636,
+          "sinr_avg": 17.99119781804728,
+          "handover_success_rate": 84.49647025562412
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.10114785055696,
+          "latency_ms": 12.03200569208184,
+          "sinr_avg": 18.046910044421423,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 20.669809536873768,
+          "latency_ms": 34.925951726712526,
+          "sinr_avg": 17.9356707242387,
+          "handover_success_rate": 85.21092405297534
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 39.09848505375792,
+          "latency_ms": 13.263238397898322,
+          "sinr_avg": 18.054131664169194,
+          "handover_success_rate": 98.9595127775124
+        }
+      }
+    },
+    {
+      "fault": "COVERAGE_HOLE",
+      "duration": 15,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 1,
+      "exposure_control": 15,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.053332706676265,
+          "latency_ms": 11.805937934529483,
+          "sinr_avg": 17.93671861350271,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 4.095887385505446,
+          "latency_ms": 11.975257476004035,
+          "sinr_avg": -2.782252573429449,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.34140150034263,
+          "latency_ms": 11.941685297237399,
+          "sinr_avg": 17.872742747775447,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 14.651712543739036,
+          "latency_ms": 12.011227946158252,
+          "sinr_avg": 3.22207688238183,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.67088057015185,
+          "latency_ms": 11.88752416164701,
+          "sinr_avg": 16.826037175923744,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HARDWARE_DRIFT",
+      "duration": 17,
+      "false_alarms": 0,
+      "detected_at": 8,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 9,
+      "exposure_control": 17,
+      "exposure_loop": 9,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.55823254656716,
+          "latency_ms": 11.755395824746202,
+          "sinr_avg": 18.397234855895814,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 28.703651353802613,
+          "latency_ms": 11.884593416092745,
+          "sinr_avg": 17.622817441603075,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.959933335226,
+          "latency_ms": 12.19668531455291,
+          "sinr_avg": 17.899455006726328,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 30.817160394916755,
+          "latency_ms": 11.992106165309576,
+          "sinr_avg": 17.52774344177103,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 37.75365556997523,
+          "latency_ms": 12.190340429200376,
+          "sinr_avg": 17.705297223193963,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "CONGESTION",
+      "duration": 18,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "congestion",
+      "first_action": "congestion",
+      "cleared_at": 1,
+      "exposure_control": 18,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.502398099162015,
+          "latency_ms": 12.36058850037727,
+          "sinr_avg": 17.43560673213478,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 8.166550074271616,
+          "latency_ms": 59.3235984773261,
+          "sinr_avg": 18.161814800781013,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.065010659190506,
+          "latency_ms": 12.025065359612697,
+          "sinr_avg": 17.905672278124005,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 12.926261396405831,
+          "latency_ms": 52.58354971974297,
+          "sinr_avg": 18.176727874102724,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.628332553432195,
+          "latency_ms": 14.338873334837682,
+          "sinr_avg": 17.957040657812584,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "INTERFERENCE",
+      "duration": 16,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "interference",
+      "first_action": "interference",
+      "cleared_at": 1,
+      "exposure_control": 16,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.05643263483338,
+          "latency_ms": 12.081359764320077,
+          "sinr_avg": 17.84143326254215,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 11.820245817608201,
+          "latency_ms": 12.269244755390265,
+          "sinr_avg": -0.3614003972912271,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.31191860085197,
+          "latency_ms": 12.00677239589913,
+          "sinr_avg": 18.05885561068513,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 18.66954998509795,
+          "latency_ms": 12.168036181793228,
+          "sinr_avg": 4.131453096802856,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 39.04939247432916,
+          "latency_ms": 12.02264604578723,
+          "sinr_avg": 17.174169598308318,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HANDOVER_STORM",
+      "duration": 6,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "call_drop_wave",
+      "first_action": "call_drop_wave",
+      "cleared_at": 1,
+      "exposure_control": 6,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.35528019592016,
+          "latency_ms": 11.773016023889191,
+          "sinr_avg": 17.854534539847606,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 19.767848444925527,
+          "latency_ms": 35.37456276772516,
+          "sinr_avg": 17.76119742671347,
+          "handover_success_rate": 84.56322465943187
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.45768662662496,
+          "latency_ms": 12.06110977392685,
+          "sinr_avg": 18.108195655444,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 34.616599253259366,
+          "latency_ms": 18.761978618558423,
+          "sinr_avg": 17.95614595101608,
+          "handover_success_rate": 95.23234990269482
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 39.45149450937437,
+          "latency_ms": 13.106907147572972,
+          "sinr_avg": 18.03873904087133,
+          "handover_success_rate": 98.89209250272292
+        }
+      }
+    },
+    {
+      "fault": "COVERAGE_HOLE",
+      "duration": 8,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 1,
+      "exposure_control": 8,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.869872501108226,
+          "latency_ms": 12.022201680355217,
+          "sinr_avg": 17.658755692041016,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 4.039311722563728,
+          "latency_ms": 12.154474850975255,
+          "sinr_avg": -2.381622757985392,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.20690633189416,
+          "latency_ms": 12.110907402963631,
+          "sinr_avg": 18.093820370049627,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 26.433874641228037,
+          "latency_ms": 12.138159970535614,
+          "sinr_avg": 10.173989316544606,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.46642573003277,
+          "latency_ms": 12.141871866954398,
+          "sinr_avg": 17.115387552033752,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HARDWARE_DRIFT",
+      "duration": 20,
+      "false_alarms": 0,
+      "detected_at": 10,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 11,
+      "exposure_control": 20,
+      "exposure_loop": 11,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.15695601523519,
+          "latency_ms": 12.081216720848559,
+          "sinr_avg": 18.218360461723325,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 28.89236511398949,
+          "latency_ms": 12.10465373352346,
+          "sinr_avg": 18.243102882508673,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.61115933028609,
+          "latency_ms": 12.029174042214581,
+          "sinr_avg": 17.8766893027917,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 29.425356637222073,
+          "latency_ms": 12.090873028977745,
+          "sinr_avg": 18.197413641671726,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 36.92397069568339,
+          "latency_ms": 11.979161024535978,
+          "sinr_avg": 17.850213417732995,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "CONGESTION",
+      "duration": 20,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "congestion",
+      "first_action": "congestion",
+      "cleared_at": 1,
+      "exposure_control": 20,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.1289074840748,
+          "latency_ms": 11.794690650080073,
+          "sinr_avg": 17.892940385087787,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 8.044201083615722,
+          "latency_ms": 59.15027126239242,
+          "sinr_avg": 18.0404822360418,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.65984844906869,
+          "latency_ms": 12.018037493179449,
+          "sinr_avg": 18.019423992959332,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 9.56182654348137,
+          "latency_ms": 56.91433743443937,
+          "sinr_avg": 18.056184973629446,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.25089573133414,
+          "latency_ms": 14.385752697332153,
+          "sinr_avg": 17.991427241008733,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "INTERFERENCE",
+      "duration": 20,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "interference",
+      "first_action": "interference",
+      "cleared_at": 1,
+      "exposure_control": 20,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.20138825248453,
+          "latency_ms": 11.744779880098966,
+          "sinr_avg": 17.94928639335316,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 12.030446245123688,
+          "latency_ms": 11.905108029750624,
+          "sinr_avg": -0.6932870150463204,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.71178849098443,
+          "latency_ms": 11.979113214581547,
+          "sinr_avg": 18.014858551120494,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 13.38518063652766,
+          "latency_ms": 11.907229704322564,
+          "sinr_avg": 0.23334995111734985,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.350524775968815,
+          "latency_ms": 11.902002635272973,
+          "sinr_avg": 17.086549378547993,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HANDOVER_STORM",
+      "duration": 11,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "call_drop_wave",
+      "first_action": "call_drop_wave",
+      "cleared_at": 1,
+      "exposure_control": 11,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.97754900868052,
+          "latency_ms": 12.082568401620236,
+          "sinr_avg": 17.855487232898255,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 20.08317250577708,
+          "latency_ms": 36.396222485067184,
+          "sinr_avg": 18.07067723322101,
+          "handover_success_rate": 84.60149971265302
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.848085089822156,
+          "latency_ms": 11.905043135684535,
+          "sinr_avg": 17.982794522003786,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 29.45327291092869,
+          "latency_ms": 24.7657513130169,
+          "sinr_avg": 17.892960398533607,
+          "handover_success_rate": 91.69602365900872
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.73868999496912,
+          "latency_ms": 13.026763939941995,
+          "sinr_avg": 17.91907220429127,
+          "handover_success_rate": 98.66188709177327
+        }
+      }
+    },
+    {
+      "fault": "COVERAGE_HOLE",
+      "duration": 11,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 1,
+      "exposure_control": 11,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.42437258584051,
+          "latency_ms": 11.774201384587267,
+          "sinr_avg": 18.52142803499978,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 3.9578081573061628,
+          "latency_ms": 12.11059659884229,
+          "sinr_avg": -2.884181557578205,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.31982460324383,
+          "latency_ms": 12.0600414458433,
+          "sinr_avg": 18.361302141871256,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 21.45413153581628,
+          "latency_ms": 12.057616450040822,
+          "sinr_avg": 7.193449575228269,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.548845479048126,
+          "latency_ms": 11.99886784732085,
+          "sinr_avg": 17.33050720078963,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HARDWARE_DRIFT",
+      "duration": 6,
+      "false_alarms": 0,
+      "detected_at": 3,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 4,
+      "exposure_control": 6,
+      "exposure_loop": 4,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.555008663670016,
+          "latency_ms": 12.184484509281441,
+          "sinr_avg": 18.054642661225937,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 29.990151931399083,
+          "latency_ms": 11.84325863762294,
+          "sinr_avg": 17.940181708306365,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.48985875165575,
+          "latency_ms": 11.993817144002659,
+          "sinr_avg": 18.35344348804759,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 36.67703979559438,
+          "latency_ms": 11.916256021987316,
+          "sinr_avg": 18.217785937217574,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.190970174055586,
+          "latency_ms": 11.923013031794095,
+          "sinr_avg": 18.3038994092797,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "CONGESTION",
+      "duration": 14,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "congestion",
+      "first_action": "congestion",
+      "cleared_at": 1,
+      "exposure_control": 14,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.07476504332492,
+          "latency_ms": 11.98667710082568,
+          "sinr_avg": 17.628070614071618,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 8.02827074730685,
+          "latency_ms": 61.457251371484006,
+          "sinr_avg": 17.99642965438006,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.468434745968885,
+          "latency_ms": 12.001067184135115,
+          "sinr_avg": 18.20932576686992,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 18.496198466494604,
+          "latency_ms": 44.98142276456204,
+          "sinr_avg": 18.109934222698673,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.9569673763655,
+          "latency_ms": 14.348668598468908,
+          "sinr_avg": 18.168125051915194,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "INTERFERENCE",
+      "duration": 17,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "interference",
+      "first_action": "interference",
+      "cleared_at": 1,
+      "exposure_control": 17,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.13784701031144,
+          "latency_ms": 11.585686448979802,
+          "sinr_avg": 18.014577290306864,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 11.98553086304835,
+          "latency_ms": 11.991239287167804,
+          "sinr_avg": -0.786700512662738,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.75667705025738,
+          "latency_ms": 11.901108474651641,
+          "sinr_avg": 17.934241529247643,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 16.947557187415836,
+          "latency_ms": 11.948474388366927,
+          "sinr_avg": 2.639566434278094,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.416199267525315,
+          "latency_ms": 11.911905174269156,
+          "sinr_avg": 17.162554362671376,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HANDOVER_STORM",
+      "duration": 11,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "call_drop_wave",
+      "first_action": "call_drop_wave",
+      "cleared_at": 1,
+      "exposure_control": 11,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.36602626153461,
+          "latency_ms": 11.980020527580118,
+          "sinr_avg": 18.108097071427206,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 20.208686906974126,
+          "latency_ms": 36.02370833490302,
+          "sinr_avg": 17.902691386327596,
+          "handover_success_rate": 84.82864595794514
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.236232389302,
+          "latency_ms": 12.089837716363242,
+          "sinr_avg": 18.027504136778152,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 29.926825276206685,
+          "latency_ms": 24.580004739701362,
+          "sinr_avg": 17.96330528949857,
+          "handover_success_rate": 91.81500502559031
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 39.39875900706723,
+          "latency_ms": 13.147362471909146,
+          "sinr_avg": 18.023286006528043,
+          "handover_success_rate": 98.66657898817283
+        }
+      }
+    },
+    {
+      "fault": "COVERAGE_HOLE",
+      "duration": 20,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 1,
+      "exposure_control": 20,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.97193737452374,
+          "latency_ms": 11.855018078343095,
+          "sinr_avg": 17.843568447739038,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 4.019703809022749,
+          "latency_ms": 12.093117546217188,
+          "sinr_avg": -2.6218219145566954,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.43374009799677,
+          "latency_ms": 12.241643894160958,
+          "sinr_avg": 18.106416585483018,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 5.856624773568694,
+          "latency_ms": 12.103064512561591,
+          "sinr_avg": -1.6314622036644784,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.69678479799122,
+          "latency_ms": 12.21234562960709,
+          "sinr_avg": 17.095164715548407,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HARDWARE_DRIFT",
+      "duration": 15,
+      "false_alarms": 0,
+      "detected_at": 7,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 8,
+      "exposure_control": 15,
+      "exposure_loop": 8,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.142660935542445,
+          "latency_ms": 11.812744611424725,
+          "sinr_avg": 17.659749992416803,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 29.10482569105516,
+          "latency_ms": 12.120572132822304,
+          "sinr_avg": 17.743902933629286,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.80961906197448,
+          "latency_ms": 11.92476690305961,
+          "sinr_avg": 18.329967925333946,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 32.273514780094445,
+          "latency_ms": 11.99640664506397,
+          "sinr_avg": 17.92120244912887,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 37.978227717035644,
+          "latency_ms": 11.912035346047954,
+          "sinr_avg": 18.13238937028146,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "CONGESTION",
+      "duration": 19,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "congestion",
+      "first_action": "congestion",
+      "cleared_at": 1,
+      "exposure_control": 19,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 41.01936809681502,
+          "latency_ms": 11.887001874543657,
+          "sinr_avg": 18.096074932932158,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 8.010130065993394,
+          "latency_ms": 59.9119284825164,
+          "sinr_avg": 18.045271877484893,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.165898244796345,
+          "latency_ms": 11.857765196395773,
+          "sinr_avg": 17.905762340172675,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 11.17749646999508,
+          "latency_ms": 55.32717166957906,
+          "sinr_avg": 18.023016099291272,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.61089375761141,
+          "latency_ms": 14.27287968000687,
+          "sinr_avg": 17.89727658699966,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "INTERFERENCE",
+      "duration": 16,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "interference",
+      "first_action": "interference",
+      "cleared_at": 1,
+      "exposure_control": 16,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.14771778935259,
+          "latency_ms": 11.98348821284425,
+          "sinr_avg": 18.69431710298828,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 12.056051150697568,
+          "latency_ms": 12.166557474219886,
+          "sinr_avg": -1.3490525561408344,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.27469290286337,
+          "latency_ms": 12.003770207592376,
+          "sinr_avg": 18.11578516810601,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 18.69837013205008,
+          "latency_ms": 12.11326154504965,
+          "sinr_avg": 3.383849546956235,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.853185628819105,
+          "latency_ms": 12.007041746876919,
+          "sinr_avg": 17.175629716270027,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HANDOVER_STORM",
+      "duration": 20,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "call_drop_wave",
+      "first_action": "call_drop_wave",
+      "cleared_at": 1,
+      "exposure_control": 20,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.92772232542756,
+          "latency_ms": 12.218884081811508,
+          "sinr_avg": 18.03653691883324,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 20.091072851161865,
+          "latency_ms": 36.27265676467196,
+          "sinr_avg": 18.069404352052807,
+          "handover_success_rate": 85.35576804177492
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.21700569135627,
+          "latency_ms": 12.116953209203002,
+          "sinr_avg": 17.88802283927178,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 21.034886226833457,
+          "latency_ms": 35.11312834402326,
+          "sinr_avg": 18.09741479256483,
+          "handover_success_rate": 86.0293028969285
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 39.33009485071611,
+          "latency_ms": 13.349864470842917,
+          "sinr_avg": 17.960450475376625,
+          "handover_success_rate": 98.85820310369088
+        }
+      }
+    },
+    {
+      "fault": "COVERAGE_HOLE",
+      "duration": 15,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 1,
+      "exposure_control": 15,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.71530088808294,
+          "latency_ms": 12.104636850076451,
+          "sinr_avg": 18.60478441661161,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 4.032163193400834,
+          "latency_ms": 11.793056571564334,
+          "sinr_avg": -2.304825675185924,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.53597911977586,
+          "latency_ms": 11.807560509770342,
+          "sinr_avg": 18.141035428920993,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 14.42148270636637,
+          "latency_ms": 11.756056700266216,
+          "sinr_avg": 3.5188613988198836,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 37.95710691719822,
+          "latency_ms": 11.796028269725046,
+          "sinr_avg": 17.159431429670427,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HARDWARE_DRIFT",
+      "duration": 16,
+      "false_alarms": 0,
+      "detected_at": 8,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 9,
+      "exposure_control": 16,
+      "exposure_loop": 9,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.01965314046135,
+          "latency_ms": 11.753975260757054,
+          "sinr_avg": 18.334655541012783,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 28.69971533694271,
+          "latency_ms": 11.940564884094968,
+          "sinr_avg": 17.82668588126907,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.99261926349571,
+          "latency_ms": 11.991592484570727,
+          "sinr_avg": 18.113960661006683,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 31.185021742937053,
+          "latency_ms": 11.939913437367432,
+          "sinr_avg": 17.870418428785815,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 37.318740073479276,
+          "latency_ms": 11.97095094847385,
+          "sinr_avg": 18.041000254743363,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "CONGESTION",
+      "duration": 11,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "congestion",
+      "first_action": "congestion",
+      "cleared_at": 1,
+      "exposure_control": 11,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.538167736436584,
+          "latency_ms": 11.924410597930686,
+          "sinr_avg": 17.90524430616908,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 8.04200246722233,
+          "latency_ms": 60.582758260468744,
+          "sinr_avg": 18.428546522860522,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.12813346891437,
+          "latency_ms": 12.09438838172176,
+          "sinr_avg": 18.011909441550387,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 23.36483168799393,
+          "latency_ms": 37.47701955899295,
+          "sinr_avg": 18.245577906124634,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.65034716065286,
+          "latency_ms": 14.326480066935714,
+          "sinr_avg": 18.05065333822864,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "INTERFERENCE",
+      "duration": 18,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "interference",
+      "first_action": "interference",
+      "cleared_at": 1,
+      "exposure_control": 18,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 39.24970215507856,
+          "latency_ms": 12.02689647818873,
+          "sinr_avg": 17.724557467424326,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 12.04321549868308,
+          "latency_ms": 12.045083581839434,
+          "sinr_avg": -0.1025847015180818,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.34542458568459,
+          "latency_ms": 12.121654477945455,
+          "sinr_avg": 18.159769029988936,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 16.06358594442516,
+          "latency_ms": 12.090479877705418,
+          "sinr_avg": 2.4250079396910103,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 38.932671254004475,
+          "latency_ms": 12.189128562689408,
+          "sinr_avg": 17.300219275820773,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HANDOVER_STORM",
+      "duration": 8,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "call_drop_wave",
+      "first_action": "call_drop_wave",
+      "cleared_at": 1,
+      "exposure_control": 8,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.54420813540613,
+          "latency_ms": 12.014197169357372,
+          "sinr_avg": 17.668012200168402,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 20.256616640318796,
+          "latency_ms": 36.131737471045014,
+          "sinr_avg": 17.661811848575546,
+          "handover_success_rate": 84.97121763425548
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 40.13709710044082,
+          "latency_ms": 11.962814729933347,
+          "sinr_avg": 18.075838203605322,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 32.711570442148584,
+          "latency_ms": 21.17468361512018,
+          "sinr_avg": 17.845559184330828,
+          "handover_success_rate": 93.96522576543066
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 39.075264607085536,
+          "latency_ms": 13.070210015004184,
+          "sinr_avg": 18.03041191787392,
+          "handover_success_rate": 98.821961081809
+        }
+      }
+    },
+    {
+      "fault": "COVERAGE_HOLE",
+      "duration": 10,
+      "false_alarms": 0,
+      "detected_at": 0,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 1,
+      "exposure_control": 10,
+      "exposure_loop": 1,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 40.576802665250234,
+          "latency_ms": 11.821386123735392,
+          "sinr_avg": 18.159390260104477,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 3.9237252581352537,
+          "latency_ms": 12.315455576537113,
+          "sinr_avg": -2.0316934068536554,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.81546306817938,
+          "latency_ms": 12.081436722124723,
+          "sinr_avg": 18.461374550755654,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 22.730574653709,
+          "latency_ms": 12.268237811578098,
+          "sinr_avg": 8.728326734035026,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 37.99558506158155,
+          "latency_ms": 12.092249773926998,
+          "sinr_avg": 17.445904637720254,
+          "handover_success_rate": 99.5
+        }
+      }
+    },
+    {
+      "fault": "HARDWARE_DRIFT",
+      "duration": 17,
+      "false_alarms": 0,
+      "detected_at": 8,
+      "action": "coverage_hole",
+      "first_action": "coverage_hole",
+      "cleared_at": 9,
+      "exposure_control": 17,
+      "exposure_loop": 9,
+      "kpis": {
+        "before": {
+          "dl_throughput_mbps": 41.047227571165,
+          "latency_ms": 12.09154508988132,
+          "sinr_avg": 17.58446195523133,
+          "handover_success_rate": 99.5
+        },
+        "during_fault": {
+          "dl_throughput_mbps": 28.123882842311076,
+          "latency_ms": 11.848399701197534,
+          "sinr_avg": 18.240809913626407,
+          "handover_success_rate": 99.5
+        },
+        "after_fault": {
+          "dl_throughput_mbps": 39.231355280436134,
+          "latency_ms": 11.846009698147924,
+          "sinr_avg": 18.02402787625064,
+          "handover_success_rate": 99.5
+        },
+        "window_control": {
+          "dl_throughput_mbps": 30.465876677025243,
+          "latency_ms": 11.824261608477908,
+          "sinr_avg": 18.204916538805385,
+          "handover_success_rate": 99.5
+        },
+        "window_loop": {
+          "dl_throughput_mbps": 36.72057137528243,
+          "latency_ms": 11.746227464179519,
+          "sinr_avg": 18.19477773978355,
+          "handover_success_rate": 99.5
+        }
+      }
+    }
+  ]
+}

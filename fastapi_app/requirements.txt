@@ -1,0 +1,17 @@
+# Upper bounds keep a `pip install` months from now from pulling a major
+# release that breaks the stack. numpy is the critical one: 2.x changes the C
+# ABI and breaks mlflow 2.19 / evidently and the compiled tree libraries.
+fastapi>=0.110.0,<1.0
+uvicorn>=0.27.0,<1.0
+websockets>=12.0,<14.0
+mlflow==2.19.0
+pydantic>=2.6.0,<3.0
+numpy>=1.26,<2.0
+pandas>=2.1.0,<3.0
+scikit-learn>=1.4.0,<2.0
+xgboost>=2.0.0,<3.0
+lightgbm>=4.0.0,<5.0
+catboost>=1.2.0,<2.0
+shap>=0.43.0,<0.47
+psutil>=5.9.0,<7.0
+python-multipart>=0.0.6,<0.1

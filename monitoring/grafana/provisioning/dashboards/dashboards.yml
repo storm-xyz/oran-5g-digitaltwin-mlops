@@ -1,0 +1,11 @@
+apiVersion: 1
+providers:
+  - name: 'O-RAN 5G Dashboards'
+    orgId: 1
+    folder: '5G Digital Twin'
+    type: file
+    disableDeletion: false
+    editable: true
+    options:
+      path: /var/lib/grafana/dashboards
+      foldersFromFilesStructure: false

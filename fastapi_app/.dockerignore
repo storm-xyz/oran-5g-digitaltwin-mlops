@@ -1,0 +1,35 @@
+# Python bytecode / caches
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets and local config
+.env
+.env.*
+*.pem
+*.key
+
+# Data files — never bake datasets into the image
+*.csv
+*.parquet
+uploaded_data/
+
+# VCS and editor noise
+.git/
+.gitignore
+.vscode/
+.idea/
+*.swp
+
+# Tests and local artifacts
+tests/
+test_*.py
+*_test.py
+*.log
+venv/
+.venv/

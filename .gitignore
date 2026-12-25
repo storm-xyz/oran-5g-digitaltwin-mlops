@@ -1,0 +1,47 @@
+# ---------------- Secrets ----------------
+# Real credentials live in .env — never commit it. Use .env.example instead.
+.env
+.env.bak*
+.env.local
+.env.*.local
+# Maps env-var NAMES to services (no values), but keep it out of the repo too.
+CREDENTIALS.md
+
+# ---------------- Python ----------------
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+venv/
+.venv/
+*.egg-info/
+
+# ---------------- Node / UI ----------------
+node_modules/
+dist/
+build/
+
+# ---------------- ML artifacts ----------------
+mlruns/
+mlartifacts/
+
+# ---------------- Logs ----------------
+*.log
+
+# ---------------- Large datasets, slides & recordings ----------------
+# Regenerate with data_preprocessing.py / seed_data/generate_seed.py
+*.csv
+*.mp4
+*.pptx
+
+# ---------------- Editor / OS & local scratch ----------------
+.~lock.*#
+.DS_Store
+# Exports real credentials into the shell; mode 750 on purpose. Never commit.
+credentials.sh
+.pytest_cache/
+docs/archive/
+
+# Login of the temporary public link
+deploy/tunnel/access.local.txt

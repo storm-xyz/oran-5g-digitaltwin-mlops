@@ -1,0 +1,47 @@
+# Combined edge-proxy + UI image (alternative to the separate `ui` and `nginx`
+# services). NOTE: this Dockerfile expects the PROJECT ROOT as its build
+# context, not ./ui, because it reads both ui/ and nginx/:
+#   docker build -f ui/Dockerfile.nginx -t oran-ui-nginx .
+# For a UI-only image built with `context: ./ui`, use ui/Dockerfile instead.
+
+# Build React UI
+FROM node:18-alpine AS ui-build
+WORKDIR /app/ui
+COPY ui/package*.json ./
+RUN npm ci
+COPY ui .
+
+# Vite inlines VITE_* at build time, so it must be a build arg (a runtime env
+# var would be ignored). Empty default = same-origin relative paths, which is
+# correct here since this image proxies the API on the same port as the UI.
+ARG VITE_API_URL=""
+ARG VITE_WS_URL=""
+ENV VITE_API_URL=$VITE_API_URL
+ENV VITE_WS_URL=$VITE_WS_URL
+
+RUN npm run build
+
+# NGINX reverse proxy
+FROM nginx:alpine
+
+# Copy custom nginx config
+COPY nginx/nginx.conf /etc/nginx/nginx.conf
+
+# Copy built UI (vite.config.js sets build.outDir = "build")
+COPY --from=ui-build /app/ui/build /usr/share/nginx/html
+
+# No user is created here: nginx:alpine already ships an `nginx` user and group,
+# so `addgroup -g 1001 nginx` failed with "group 'nginx' in use" and aborted the
+# build. The master process stays root (required to bind :80 and to apply the
+# `user nginx;` directive in nginx.conf); workers drop to the nginx user, which
+# is what nginx.conf asks for. Make sure everything a worker writes is theirs.
+RUN chown -R nginx:nginx /usr/share/nginx/html /var/cache/nginx
+
+# Health check (wget without --spider for busybox compatibility)
+HEALTHCHECK --interval=10s --timeout=5s --retries=3 \
+  CMD wget -qO- http://127.0.0.1:80/nginx-health > /dev/null 2>&1 || exit 1
+
+# Expose port
+EXPOSE 80
+
+CMD ["nginx", "-g", "daemon off;"]

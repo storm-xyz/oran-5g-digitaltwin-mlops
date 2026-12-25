@@ -1,0 +1,11 @@
+# Certificate is obtained and renewed automatically (Let's Encrypt).
+{$SITE_HOST} {
+	basic_auth {
+		{$SITE_USER} {$SITE_PASSWORD_HASH}
+	}
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy nginx:80 {
+		# The site login is not the API's business.
+		header_up -Authorization
+	}
+}

@@ -1,0 +1,1106 @@
+{
+  "T0_circular": {
+    "n_features": 32,
+    "features": [
+      "kpi_rrc_sr",
+      "kpi_dcr",
+      "kpi_erab_sr",
+      "dl_throughput_mbps",
+      "ul_throughput_mbps",
+      "handover_success_rate",
+      "kpi_hosr_inter_freq",
+      "kpi_hosr_inter_rat",
+      "cell_availability",
+      "csfb_sr",
+      "kpi_rrc_sr_roll5",
+      "kpi_rrc_sr_lag1",
+      "kpi_dcr_roll5",
+      "kpi_dcr_lag1",
+      "kpi_erab_sr_roll5",
+      "kpi_erab_sr_lag1",
+      "dl_throughput_mbps_roll5",
+      "dl_throughput_mbps_lag1",
+      "ul_throughput_mbps_roll5",
+      "ul_throughput_mbps_lag1",
+      "handover_success_rate_roll5",
+      "handover_success_rate_lag1",
+      "kpi_hosr_inter_freq_roll5",
+      "kpi_hosr_inter_freq_lag1",
+      "kpi_hosr_inter_rat_roll5",
+      "kpi_hosr_inter_rat_lag1",
+      "cell_availability_roll5",
+      "cell_availability_lag1",
+      "csfb_sr_roll5",
+      "csfb_sr_lag1",
+      "hour_sin",
+      "hour_cos"
+    ],
+    "target": "y_now",
+    "temporal": {
+      "split_info": {
+        "cutoff": "2025-06-04 11:00:00"
+      },
+      "train_rows": 152888,
+      "test_rows": 40569,
+      "baseline_rule_at_t": {
+        "n": 40569,
+        "positives": 7675,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "baseline_always_normal": {
+        "n": 40569,
+        "positives": 7675,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "xgboost": {
+        "n": 40569,
+        "positives": 7675,
+        "f1": 0.9972047064941819,
+        "precision": 0.9950700570835496,
+        "recall": 0.9993485342019544,
+        "roc_auc": 0.9999951556960478,
+        "pr_auc": 0.9999792484527117
+      },
+      "f1_gain_over_rule": {
+        "gain": -0.002795293505818086,
+        "ci95": [
+          -0.00372372720871732,
+          -0.001937189886390589
+        ],
+        "cells": 1996
+      },
+      "top_features": [
+        [
+          "cell_availability_lag1",
+          0.2802015244960785
+        ],
+        [
+          "cell_availability",
+          0.19696643948554993
+        ],
+        [
+          "cell_availability_roll5",
+          0.15289640426635742
+        ],
+        [
+          "kpi_dcr",
+          0.136932373046875
+        ],
+        [
+          "handover_success_rate",
+          0.07857941836118698
+        ],
+        [
+          "kpi_rrc_sr",
+          0.05939532443881035
+        ],
+        [
+          "handover_success_rate_roll5",
+          0.02915969304740429
+        ],
+        [
+          "kpi_rrc_sr_roll5",
+          0.025217648595571518
+        ]
+      ]
+    },
+    "unseen_cell": {
+      "split_info": {
+        "cutoff": "2025-06-04 11:00:00",
+        "n_test_cells": 399
+      },
+      "train_rows": 122311,
+      "test_rows": 8081,
+      "baseline_rule_at_t": {
+        "n": 8081,
+        "positives": 1457,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "baseline_always_normal": {
+        "n": 8081,
+        "positives": 1457,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "xgboost": {
+        "n": 8081,
+        "positives": 1457,
+        "f1": 0.9976019184652278,
+        "precision": 0.9958960328317373,
+        "recall": 0.9993136582017845,
+        "roc_auc": 0.9999973060255505,
+        "pr_auc": 0.9999877567143414
+      },
+      "f1_gain_over_rule": {
+        "gain": -0.0023980815347721673,
+        "ci95": [
+          -0.004807914968506838,
+          -0.0006720317272905063
+        ],
+        "cells": 397
+      },
+      "top_features": [
+        [
+          "cell_availability_lag1",
+          0.2674206793308258
+        ],
+        [
+          "cell_availability",
+          0.18411274254322052
+        ],
+        [
+          "kpi_dcr",
+          0.1609296053647995
+        ],
+        [
+          "cell_availability_roll5",
+          0.13634717464447021
+        ],
+        [
+          "handover_success_rate",
+          0.08587940037250519
+        ],
+        [
+          "kpi_rrc_sr",
+          0.056096527725458145
+        ],
+        [
+          "handover_success_rate_roll5",
+          0.04267599433660507
+        ],
+        [
+          "kpi_dcr_roll5",
+          0.025914857164025307
+        ]
+      ]
+    }
+  },
+  "T1_leakage_free": {
+    "n_features": 20,
+    "features": [
+      "kpi_erab_sr",
+      "dl_throughput_mbps",
+      "ul_throughput_mbps",
+      "kpi_hosr_inter_freq",
+      "kpi_hosr_inter_rat",
+      "csfb_sr",
+      "kpi_erab_sr_roll5",
+      "kpi_erab_sr_lag1",
+      "dl_throughput_mbps_roll5",
+      "dl_throughput_mbps_lag1",
+      "ul_throughput_mbps_roll5",
+      "ul_throughput_mbps_lag1",
+      "kpi_hosr_inter_freq_roll5",
+      "kpi_hosr_inter_freq_lag1",
+      "kpi_hosr_inter_rat_roll5",
+      "kpi_hosr_inter_rat_lag1",
+      "csfb_sr_roll5",
+      "csfb_sr_lag1",
+      "hour_sin",
+      "hour_cos"
+    ],
+    "target": "y_now",
+    "temporal": {
+      "split_info": {
+        "cutoff": "2025-06-04 11:00:00"
+      },
+      "train_rows": 152888,
+      "test_rows": 40569,
+      "baseline_rule_at_t": {
+        "n": 40569,
+        "positives": 7675,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "baseline_always_normal": {
+        "n": 40569,
+        "positives": 7675,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "xgboost": {
+        "n": 40569,
+        "positives": 7675,
+        "f1": 0.5190358962615217,
+        "precision": 0.46292892156862747,
+        "recall": 0.5906188925081434,
+        "roc_auc": 0.7968663829665876,
+        "pr_auc": 0.6289105997198456
+      },
+      "f1_gain_over_rule": {
+        "gain": -0.4809641037384783,
+        "ci95": [
+          -0.5116152945977643,
+          -0.4512055057256234
+        ],
+        "cells": 1996
+      },
+      "top_features": [
+        [
+          "ul_throughput_mbps",
+          0.43028855323791504
+        ],
+        [
+          "ul_throughput_mbps_lag1",
+          0.15824444591999054
+        ],
+        [
+          "kpi_erab_sr",
+          0.047865044325590134
+        ],
+        [
+          "ul_throughput_mbps_roll5",
+          0.04117811843752861
+        ],
+        [
+          "kpi_erab_sr_roll5",
+          0.0387611910700798
+        ],
+        [
+          "dl_throughput_mbps_roll5",
+          0.033607546240091324
+        ],
+        [
+          "dl_throughput_mbps",
+          0.026297738775610924
+        ],
+        [
+          "kpi_erab_sr_lag1",
+          0.025791289284825325
+        ]
+      ],
+      "isolation_forest": {
+        "n": 40569,
+        "positives": 7675,
+        "f1": 0.2770020662450692,
+        "precision": 0.2666345226615236,
+        "recall": 0.2882084690553746,
+        "roc_auc": 0.6451642617120357,
+        "pr_auc": 0.26052072727952863
+      }
+    },
+    "unseen_cell": {
+      "split_info": {
+        "cutoff": "2025-06-04 11:00:00",
+        "n_test_cells": 399
+      },
+      "train_rows": 122311,
+      "test_rows": 8081,
+      "baseline_rule_at_t": {
+        "n": 8081,
+        "positives": 1457,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "baseline_always_normal": {
+        "n": 8081,
+        "positives": 1457,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "xgboost": {
+        "n": 8081,
+        "positives": 1457,
+        "f1": 0.49850177063470447,
+        "precision": 0.4132791327913279,
+        "recall": 0.6280027453671929,
+        "roc_auc": 0.7990803289301357,
+        "pr_auc": 0.6417372673676813
+      },
+      "f1_gain_over_rule": {
+        "gain": -0.5014982293652955,
+        "ci95": [
+          -0.56401570475444,
+          -0.4399541685958652
+        ],
+        "cells": 397
+      },
+      "top_features": [
+        [
+          "ul_throughput_mbps",
+          0.43248745799064636
+        ],
+        [
+          "ul_throughput_mbps_lag1",
+          0.1334044635295868
+        ],
+        [
+          "kpi_erab_sr",
+          0.04668832942843437
+        ],
+        [
+          "ul_throughput_mbps_roll5",
+          0.04528501257300377
+        ],
+        [
+          "dl_throughput_mbps_roll5",
+          0.04074693098664284
+        ],
+        [
+          "kpi_erab_sr_roll5",
+          0.04044361039996147
+        ],
+        [
+          "dl_throughput_mbps",
+          0.02908422239124775
+        ],
+        [
+          "kpi_erab_sr_lag1",
+          0.02809239737689495
+        ]
+      ],
+      "isolation_forest": {
+        "n": 8081,
+        "positives": 1457,
+        "f1": 0.2880921895006402,
+        "precision": 0.2699460107978404,
+        "recall": 0.3088538091969801,
+        "roc_auc": 0.6595637958017102,
+        "pr_auc": 0.250106095512328
+      }
+    }
+  },
+  "T1b_leakage_free_strict": {
+    "n_features": 14,
+    "features": [
+      "kpi_erab_sr",
+      "dl_throughput_mbps",
+      "ul_throughput_mbps",
+      "csfb_sr",
+      "kpi_erab_sr_roll5",
+      "kpi_erab_sr_lag1",
+      "dl_throughput_mbps_roll5",
+      "dl_throughput_mbps_lag1",
+      "ul_throughput_mbps_roll5",
+      "ul_throughput_mbps_lag1",
+      "csfb_sr_roll5",
+      "csfb_sr_lag1",
+      "hour_sin",
+      "hour_cos"
+    ],
+    "target": "y_now",
+    "temporal": {
+      "split_info": {
+        "cutoff": "2025-06-04 11:00:00"
+      },
+      "train_rows": 152888,
+      "test_rows": 40569,
+      "baseline_rule_at_t": {
+        "n": 40569,
+        "positives": 7675,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "baseline_always_normal": {
+        "n": 40569,
+        "positives": 7675,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "xgboost": {
+        "n": 40569,
+        "positives": 7675,
+        "f1": 0.5190307463710139,
+        "precision": 0.4622823984526112,
+        "recall": 0.5916612377850163,
+        "roc_auc": 0.7931373146276393,
+        "pr_auc": 0.6238457069815465
+      },
+      "f1_gain_over_rule": {
+        "gain": -0.4809692536289861,
+        "ci95": [
+          -0.5122038083356167,
+          -0.45016381368690983
+        ],
+        "cells": 1996
+      },
+      "top_features": [
+        [
+          "ul_throughput_mbps",
+          0.4318806231021881
+        ],
+        [
+          "ul_throughput_mbps_lag1",
+          0.12576861679553986
+        ],
+        [
+          "dl_throughput_mbps",
+          0.10603711009025574
+        ],
+        [
+          "kpi_erab_sr",
+          0.05239696055650711
+        ],
+        [
+          "kpi_erab_sr_roll5",
+          0.04836542531847954
+        ],
+        [
+          "ul_throughput_mbps_roll5",
+          0.04825475439429283
+        ],
+        [
+          "dl_throughput_mbps_roll5",
+          0.03807174041867256
+        ],
+        [
+          "kpi_erab_sr_lag1",
+          0.030082080513238907
+        ]
+      ],
+      "isolation_forest": {
+        "n": 40569,
+        "positives": 7675,
+        "f1": 0.33166957823808335,
+        "precision": 0.3182090266969951,
+        "recall": 0.34631921824104234,
+        "roc_auc": 0.6516379114514315,
+        "pr_auc": 0.2707051010201442
+      }
+    },
+    "unseen_cell": {
+      "split_info": {
+        "cutoff": "2025-06-04 11:00:00",
+        "n_test_cells": 399
+      },
+      "train_rows": 122311,
+      "test_rows": 8081,
+      "baseline_rule_at_t": {
+        "n": 8081,
+        "positives": 1457,
+        "f1": 1.0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "baseline_always_normal": {
+        "n": 8081,
+        "positives": 1457,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "xgboost": {
+        "n": 8081,
+        "positives": 1457,
+        "f1": 0.5016519823788547,
+        "precision": 0.4188505747126437,
+        "recall": 0.6252573781743308,
+        "roc_auc": 0.7978953946299556,
+        "pr_auc": 0.6446292167517221
+      },
+      "f1_gain_over_rule": {
+        "gain": -0.49834801762114533,
+        "ci95": [
+          -0.5625118073047859,
+          -0.4348821779201526
+        ],
+        "cells": 397
+      },
+      "top_features": [
+        [
+          "ul_throughput_mbps",
+          0.40303459763526917
+        ],
+        [
+          "ul_throughput_mbps_lag1",
+          0.12322181463241577
+        ],
+        [
+          "dl_throughput_mbps",
+          0.08863669633865356
+        ],
+        [
+          "ul_throughput_mbps_roll5",
+          0.0631273090839386
+        ],
+        [
+          "kpi_erab_sr",
+          0.05691801756620407
+        ],
+        [
+          "kpi_erab_sr_roll5",
+          0.05187876150012016
+        ],
+        [
+          "dl_throughput_mbps_roll5",
+          0.04743736982345581
+        ],
+        [
+          "kpi_erab_sr_lag1",
+          0.034163326025009155
+        ]
+      ],
+      "isolation_forest": {
+        "n": 8081,
+        "positives": 1457,
+        "f1": 0.3875195007800312,
+        "precision": 0.35526315789473684,
+        "recall": 0.42621825669183255,
+        "roc_auc": 0.6859149068796648,
+        "pr_auc": 0.2803769146853491
+      }
+    }
+  },
+  "T2_early_warning": {
+    "n_features": 32,
+    "features": [
+      "kpi_rrc_sr",
+      "kpi_dcr",
+      "kpi_erab_sr",
+      "dl_throughput_mbps",
+      "ul_throughput_mbps",
+      "handover_success_rate",
+      "kpi_hosr_inter_freq",
+      "kpi_hosr_inter_rat",
+      "cell_availability",
+      "csfb_sr",
+      "kpi_rrc_sr_roll5",
+      "kpi_rrc_sr_lag1",
+      "kpi_dcr_roll5",
+      "kpi_dcr_lag1",
+      "kpi_erab_sr_roll5",
+      "kpi_erab_sr_lag1",
+      "dl_throughput_mbps_roll5",
+      "dl_throughput_mbps_lag1",
+      "ul_throughput_mbps_roll5",
+      "ul_throughput_mbps_lag1",
+      "handover_success_rate_roll5",
+      "handover_success_rate_lag1",
+      "kpi_hosr_inter_freq_roll5",
+      "kpi_hosr_inter_freq_lag1",
+      "kpi_hosr_inter_rat_roll5",
+      "kpi_hosr_inter_rat_lag1",
+      "cell_availability_roll5",
+      "cell_availability_lag1",
+      "csfb_sr_roll5",
+      "csfb_sr_lag1",
+      "hour_sin",
+      "hour_cos"
+    ],
+    "target": "y_next",
+    "temporal": {
+      "split_info": {
+        "cutoff": "2025-06-04 11:00:00"
+      },
+      "train_rows": 144880,
+      "test_rows": 36573,
+      "baseline_rule_at_t": {
+        "n": 36573,
+        "positives": 6903,
+        "f1": 0.7022215789854548,
+        "precision": 0.7015615962984384,
+        "recall": 0.7028828045777198
+      },
+      "baseline_always_normal": {
+        "n": 36573,
+        "positives": 6903,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "xgboost": {
+        "n": 36573,
+        "positives": 6903,
+        "f1": 0.7058211382113821,
+        "precision": 0.640462700661001,
+        "recall": 0.7860350572214979,
+        "roc_auc": 0.9210267845132714,
+        "pr_auc": 0.8305137934468734
+      },
+      "f1_gain_over_rule": {
+        "gain": 0.0035995592259273623,
+        "ci95": [
+          -0.0032107405201022812,
+          0.010839116551472176
+        ],
+        "cells": 1996
+      },
+      "top_features": [
+        [
+          "cell_availability",
+          0.3337453603744507
+        ],
+        [
+          "cell_availability_lag1",
+          0.3148447275161743
+        ],
+        [
+          "kpi_dcr_roll5",
+          0.06376222521066666
+        ],
+        [
+          "handover_success_rate_roll5",
+          0.0490640290081501
+        ],
+        [
+          "kpi_dcr",
+          0.03569110482931137
+        ],
+        [
+          "handover_success_rate",
+          0.03263472765684128
+        ],
+        [
+          "kpi_rrc_sr_roll5",
+          0.023144477978348732
+        ],
+        [
+          "kpi_rrc_sr",
+          0.019355081021785736
+        ]
+      ]
+    },
+    "unseen_cell": {
+      "split_info": {
+        "cutoff": "2025-06-04 11:00:00",
+        "n_test_cells": 399
+      },
+      "train_rows": 115901,
+      "test_rows": 7285,
+      "baseline_rule_at_t": {
+        "n": 7285,
+        "positives": 1316,
+        "f1": 0.6884250474383302,
+        "precision": 0.6876421531463229,
+        "recall": 0.689209726443769
+      },
+      "baseline_always_normal": {
+        "n": 7285,
+        "positives": 1316,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "xgboost": {
+        "n": 7285,
+        "positives": 1316,
+        "f1": 0.6880984952120383,
+        "precision": 0.6256218905472637,
+        "recall": 0.7644376899696048,
+        "roc_auc": 0.9145095404269578,
+        "pr_auc": 0.817027123003833
+      },
+      "f1_gain_over_rule": {
+        "gain": -0.0003265522262919651,
+        "ci95": [
+          -0.015430498036559697,
+          0.015688275661409387
+        ],
+        "cells": 397
+      },
+      "top_features": [
+        [
+          "cell_availability",
+          0.37604328989982605
+        ],
+        [
+          "cell_availability_lag1",
+          0.214751198887825
+        ],
+        [
+          "kpi_dcr_roll5",
+          0.07071415334939957
+        ],
+        [
+          "handover_success_rate_roll5",
+          0.05647386237978935
+        ],
+        [
+          "kpi_dcr",
+          0.04264940693974495
+        ],
+        [
+          "cell_availability_roll5",
+          0.04096973314881325
+        ],
+        [
+          "handover_success_rate",
+          0.03567744046449661
+        ],
+        [
+          "kpi_rrc_sr_roll5",
+          0.024109987542033195
+        ]
+      ]
+    }
+  },
+  "T3_early_warning_3h": {
+    "n_features": 32,
+    "features": [
+      "kpi_rrc_sr",
+      "kpi_dcr",
+      "kpi_erab_sr",
+      "dl_throughput_mbps",
+      "ul_throughput_mbps",
+      "handover_success_rate",
+      "kpi_hosr_inter_freq",
+      "kpi_hosr_inter_rat",
+      "cell_availability",
+      "csfb_sr",
+      "kpi_rrc_sr_roll5",
+      "kpi_rrc_sr_lag1",
+      "kpi_dcr_roll5",
+      "kpi_dcr_lag1",
+      "kpi_erab_sr_roll5",
+      "kpi_erab_sr_lag1",
+      "dl_throughput_mbps_roll5",
+      "dl_throughput_mbps_lag1",
+      "ul_throughput_mbps_roll5",
+      "ul_throughput_mbps_lag1",
+      "handover_success_rate_roll5",
+      "handover_success_rate_lag1",
+      "kpi_hosr_inter_freq_roll5",
+      "kpi_hosr_inter_freq_lag1",
+      "kpi_hosr_inter_rat_roll5",
+      "kpi_hosr_inter_rat_lag1",
+      "cell_availability_roll5",
+      "cell_availability_lag1",
+      "csfb_sr_roll5",
+      "csfb_sr_lag1",
+      "hour_sin",
+      "hour_cos"
+    ],
+    "target": "y_next_3h",
+    "temporal": {
+      "split_info": {
+        "cutoff": "2025-06-04 11:00:00"
+      },
+      "train_rows": 128894,
+      "test_rows": 28586,
+      "baseline_rule_at_t": {
+        "n": 28586,
+        "positives": 5440,
+        "f1": 0.6308171491388788,
+        "precision": 0.6287436084733382,
+        "recall": 0.6329044117647059
+      },
+      "baseline_always_normal": {
+        "n": 28586,
+        "positives": 5440,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "xgboost": {
+        "n": 28586,
+        "positives": 5440,
+        "f1": 0.6551530243393043,
+        "precision": 0.5818233699529177,
+        "recall": 0.7496323529411765,
+        "roc_auc": 0.8988061675947057,
+        "pr_auc": 0.7868619609184978
+      },
+      "f1_gain_over_rule": {
+        "gain": 0.024335875200425572,
+        "ci95": [
+          0.01477549373670338,
+          0.03408555919636674
+        ],
+        "cells": 1995
+      },
+      "top_features": [
+        [
+          "cell_availability_lag1",
+          0.27513906359672546
+        ],
+        [
+          "cell_availability",
+          0.22508884966373444
+        ],
+        [
+          "cell_availability_roll5",
+          0.1836463212966919
+        ],
+        [
+          "kpi_dcr_roll5",
+          0.0688699260354042
+        ],
+        [
+          "handover_success_rate_roll5",
+          0.04451363906264305
+        ],
+        [
+          "kpi_dcr",
+          0.027450894936919212
+        ],
+        [
+          "kpi_dcr_lag1",
+          0.02208929881453514
+        ],
+        [
+          "kpi_rrc_sr_roll5",
+          0.018165869638323784
+        ]
+      ]
+    },
+    "unseen_cell": {
+      "split_info": {
+        "cutoff": "2025-06-04 11:00:00",
+        "n_test_cells": 399
+      },
+      "train_rows": 103109,
+      "test_rows": 5695,
+      "baseline_rule_at_t": {
+        "n": 5695,
+        "positives": 1036,
+        "f1": 0.6387686387686388,
+        "precision": 0.6366251198465963,
+        "recall": 0.640926640926641
+      },
+      "baseline_always_normal": {
+        "n": 5695,
+        "positives": 1036,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "xgboost": {
+        "n": 5695,
+        "positives": 1036,
+        "f1": 0.6348943224202238,
+        "precision": 0.5562817719680465,
+        "recall": 0.7393822393822393,
+        "roc_auc": 0.8978541138875974,
+        "pr_auc": 0.7817090947582946
+      },
+      "f1_gain_over_rule": {
+        "gain": -0.0038743163484149523,
+        "ci95": [
+          -0.026202584575877767,
+          0.021936999313309936
+        ],
+        "cells": 397
+      },
+      "top_features": [
+        [
+          "cell_availability",
+          0.2676807641983032
+        ],
+        [
+          "cell_availability_roll5",
+          0.22988907992839813
+        ],
+        [
+          "cell_availability_lag1",
+          0.1395374834537506
+        ],
+        [
+          "kpi_dcr_roll5",
+          0.06913288682699203
+        ],
+        [
+          "handover_success_rate_roll5",
+          0.05487510561943054
+        ],
+        [
+          "kpi_dcr",
+          0.039248764514923096
+        ],
+        [
+          "handover_success_rate",
+          0.020548274740576744
+        ],
+        [
+          "kpi_rrc_sr_roll5",
+          0.019735373556613922
+        ]
+      ]
+    }
+  },
+  "T6_early_warning_6h": {
+    "n_features": 32,
+    "features": [
+      "kpi_rrc_sr",
+      "kpi_dcr",
+      "kpi_erab_sr",
+      "dl_throughput_mbps",
+      "ul_throughput_mbps",
+      "handover_success_rate",
+      "kpi_hosr_inter_freq",
+      "kpi_hosr_inter_rat",
+      "cell_availability",
+      "csfb_sr",
+      "kpi_rrc_sr_roll5",
+      "kpi_rrc_sr_lag1",
+      "kpi_dcr_roll5",
+      "kpi_dcr_lag1",
+      "kpi_erab_sr_roll5",
+      "kpi_erab_sr_lag1",
+      "dl_throughput_mbps_roll5",
+      "dl_throughput_mbps_lag1",
+      "ul_throughput_mbps_roll5",
+      "ul_throughput_mbps_lag1",
+      "handover_success_rate_roll5",
+      "handover_success_rate_lag1",
+      "kpi_hosr_inter_freq_roll5",
+      "kpi_hosr_inter_freq_lag1",
+      "kpi_hosr_inter_rat_roll5",
+      "kpi_hosr_inter_rat_lag1",
+      "cell_availability_roll5",
+      "cell_availability_lag1",
+      "csfb_sr_roll5",
+      "csfb_sr_lag1",
+      "hour_sin",
+      "hour_cos"
+    ],
+    "target": "y_next_6h",
+    "temporal": {
+      "split_info": {
+        "cutoff": "2025-06-04 11:00:00"
+      },
+      "train_rows": 104953,
+      "test_rows": 16635,
+      "baseline_rule_at_t": {
+        "n": 16635,
+        "positives": 3020,
+        "f1": 0.6453298497713913,
+        "precision": 0.6365979381443299,
+        "recall": 0.6543046357615894
+      },
+      "baseline_always_normal": {
+        "n": 16635,
+        "positives": 3020,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "xgboost": {
+        "n": 16635,
+        "positives": 3020,
+        "f1": 0.6780292179891149,
+        "precision": 0.5974255426552246,
+        "recall": 0.7837748344370861,
+        "roc_auc": 0.9139605591806853,
+        "pr_auc": 0.8080858876387461
+      },
+      "f1_gain_over_rule": {
+        "gain": 0.03269936821772357,
+        "ci95": [
+          0.01960316942392472,
+          0.047098712442716434
+        ],
+        "cells": 1989
+      },
+      "top_features": [
+        [
+          "cell_availability",
+          0.2618168592453003
+        ],
+        [
+          "cell_availability_roll5",
+          0.23037369549274445
+        ],
+        [
+          "cell_availability_lag1",
+          0.16791479289531708
+        ],
+        [
+          "kpi_dcr_roll5",
+          0.08037193864583969
+        ],
+        [
+          "handover_success_rate_roll5",
+          0.047720685601234436
+        ],
+        [
+          "kpi_dcr",
+          0.03703942522406578
+        ],
+        [
+          "kpi_rrc_sr_roll5",
+          0.01666656695306301
+        ],
+        [
+          "handover_success_rate",
+          0.016546793282032013
+        ]
+      ]
+    },
+    "unseen_cell": {
+      "split_info": {
+        "cutoff": "2025-06-04 11:00:00",
+        "n_test_cells": 399
+      },
+      "train_rows": 83951,
+      "test_rows": 3314,
+      "baseline_rule_at_t": {
+        "n": 3314,
+        "positives": 574,
+        "f1": 0.6518010291595198,
+        "precision": 0.6418918918918919,
+        "recall": 0.662020905923345
+      },
+      "baseline_always_normal": {
+        "n": 3314,
+        "positives": 574,
+        "f1": 0.0,
+        "precision": 0.0,
+        "recall": 0.0
+      },
+      "xgboost": {
+        "n": 3314,
+        "positives": 574,
+        "f1": 0.6806912096168295,
+        "precision": 0.5984147952443857,
+        "recall": 0.789198606271777,
+        "roc_auc": 0.9196024822604848,
+        "pr_auc": 0.818610975969646
+      },
+      "f1_gain_over_rule": {
+        "gain": 0.028890180457309733,
+        "ci95": [
+          -0.00018140182102050696,
+          0.06240219192892733
+        ],
+        "cells": 397
+      },
+      "top_features": [
+        [
+          "cell_availability",
+          0.25666800141334534
+        ],
+        [
+          "cell_availability_roll5",
+          0.2151613086462021
+        ],
+        [
+          "cell_availability_lag1",
+          0.1740308254957199
+        ],
+        [
+          "kpi_dcr_roll5",
+          0.07893002778291702
+        ],
+        [
+          "handover_success_rate_roll5",
+          0.05680278316140175
+        ],
+        [
+          "kpi_dcr",
+          0.0334637351334095
+        ],
+        [
+          "handover_success_rate",
+          0.01621365360915661
+        ],
+        [
+          "kpi_rrc_sr_roll5",
+          0.01604127511382103
+        ]
+      ]
+    }
+  }
+}

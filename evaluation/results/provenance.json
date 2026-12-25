@@ -1,0 +1,65 @@
+{
+  "file": "Dataset_Clean_ML.csv",
+  "file_bytes": 334568788,
+  "rows_profiled": 1959516,
+  "n_enodeb": 2434,
+  "n_cells": 20250,
+  "time_min": "2025-06-01 00:00:00",
+  "time_max": "2025-06-05 09:00:00",
+  "unparseable_timestamps": 0,
+  "sampling_step_mode": "0 days 01:00:00",
+  "sampling_step_share_of_mode": 0.9580753749098886,
+  "duplicate_cell_timestamp_rows": 0,
+  "function_name_suffixes": {
+    "L": 1889843,
+    "T": 67524,
+    "N": 1075,
+    "GUL": 879,
+    "PS01": 98,
+    "SC01": 97
+  },
+  "rat_evidence": "Columns named eNodeB_*, KPIs RRC/E-RAB/CSFB/InterRAT-HO and function suffix '_L' are LTE (4G) counters, not 5G NR (no gNB, no NG/Xn KPIs).",
+  "missing_share_per_kpi": {
+    "kpi_rrc_sr": 0.0,
+    "kpi_dcr": 0.0,
+    "kpi_erab_sr": 0.0,
+    "dl_throughput_mbps": 0.0,
+    "ul_throughput_mbps": 0.0,
+    "handover_success_rate": 0.0,
+    "kpi_hosr_inter_freq": 0.0,
+    "kpi_hosr_inter_rat": 0.0,
+    "cell_availability": 0.0,
+    "csfb_sr": 0.0
+  },
+  "measured_columns": [
+    "kpi_rrc_sr",
+    "kpi_dcr",
+    "kpi_erab_sr",
+    "dl_throughput_mbps",
+    "ul_throughput_mbps",
+    "handover_success_rate",
+    "kpi_hosr_inter_freq",
+    "kpi_hosr_inter_rat",
+    "cell_availability",
+    "csfb_sr"
+  ],
+  "not_in_dataset_synthesised_by_train_py": [
+    "prb_util_dl",
+    "prb_util_ul",
+    "cqi_avg",
+    "rsrp_avg",
+    "rsrq_avg",
+    "sinr_avg",
+    "connected_ues",
+    "latency_ms",
+    "packet_loss_rate"
+  ],
+  "label_rule": "is_anomaly = DCR>0.05 | RRC_SR<99 | Availability<99 | HOSR<95 (threshold rule, not ground truth)",
+  "rule_positive_rate": 0.18696402581045524,
+  "evaluated_subset": {
+    "max_cells_arg": 2000,
+    "seed": 42,
+    "cells": 2000,
+    "rows": 193457
+  }
+}

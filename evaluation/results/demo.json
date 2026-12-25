@@ -1,0 +1,125 @@
+{
+  "generated_at": "2026-12-23T21:59:22.712117+00:00",
+  "checks": [
+    {
+      "check": "interference: fault detected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "interference: root cause",
+      "passed": true,
+      "detail": "got interference"
+    },
+    {
+      "check": "interference: event reached WebSocket",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "interference: remediation (simulated) restores state",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "congestion: fault detected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "congestion: root cause",
+      "passed": true,
+      "detail": "got congestion"
+    },
+    {
+      "check": "congestion: event reached WebSocket",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "congestion: remediation (simulated) restores state",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "coverage_hole: fault detected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "coverage_hole: root cause",
+      "passed": true,
+      "detail": "got coverage_hole"
+    },
+    {
+      "check": "coverage_hole: event reached WebSocket",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "coverage_hole: remediation (simulated) restores state",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "latency_storm: fault detected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "latency_storm: root cause",
+      "passed": true,
+      "detail": "got latency_storm"
+    },
+    {
+      "check": "latency_storm: event reached WebSocket",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "latency_storm: remediation (simulated) restores state",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "call_drop_wave: fault detected",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "call_drop_wave: root cause",
+      "passed": true,
+      "detail": "got call_drop_wave"
+    },
+    {
+      "check": "call_drop_wave: event reached WebSocket",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "call_drop_wave: remediation (simulated) restores state",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "CSV upload trains in background",
+      "passed": true,
+      "detail": "Training complete! Accuracy: 100.0%, F1: 100.0%, Precision: 100.0%, Recall: 100."
+    },
+    {
+      "check": "custom-schema upload leaves the champion alone",
+      "passed": true,
+      "detail": "v15"
+    },
+    {
+      "check": "forecast served",
+      "passed": true,
+      "detail": "KEUR_ASS02_e1"
+    },
+    {
+      "check": "incident report",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Files are copied into Linux containers: CRLF breaks the entrypoint scripts
+# ("exec: no such file or directory") on a Windows clone.
+* text=auto eol=lf
+*.pptx binary
+*.png binary
+*.jpg binary
+*.ico binary

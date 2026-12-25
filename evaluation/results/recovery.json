@@ -1,0 +1,50 @@
+{
+  "generated_at": "2026-12-21T21:52:35.858600+00:00",
+  "checks": [
+    {
+      "check": "ingestion running before the test",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "oran-mlflow down: /predict keeps serving v34",
+      "passed": true,
+      "detail": "20/20"
+    },
+    {
+      "check": "reload with MLflow down keeps the old model",
+      "passed": true,
+      "detail": "reload=503"
+    },
+    {
+      "check": "oran-mlflow back: telemetry is stored again",
+      "passed": true,
+      "detail": "after ~12s"
+    },
+    {
+      "check": "oran-influxdb down: /predict keeps serving v34",
+      "passed": true,
+      "detail": "20/20"
+    },
+    {
+      "check": "oran-influxdb back: telemetry is stored again",
+      "passed": true,
+      "detail": "after ~12s"
+    },
+    {
+      "check": "oran-kafka down: /predict keeps serving v34",
+      "passed": true,
+      "detail": "20/20"
+    },
+    {
+      "check": "oran-kafka back: telemetry is stored again",
+      "passed": true,
+      "detail": "after ~60s"
+    },
+    {
+      "check": "reload works after MLflow returned",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

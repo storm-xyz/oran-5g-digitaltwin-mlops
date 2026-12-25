@@ -1,0 +1,39 @@
+# Cloud overlay: HTTPS and a login in front of everything.
+#
+#   docker compose -f docker-compose.yaml -f docker-compose.cloud.yaml up -d --build
+#
+# Needs in .env: SITE_HOST, SITE_USER, SITE_PASSWORD_HASH (written by deploy/azure/setup-vm.sh).
+# Only ports 80 and 443 are public; MLflow, Grafana, InfluxDB and Kafka stay on
+# 127.0.0.1 of the VM and are reached through an SSH tunnel.
+
+volumes:
+  caddy_data:
+
+services:
+  nginx:
+    ports: !override
+      - "127.0.0.1:8080:80"
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: oran-caddy
+    networks:
+      - oran-net
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SITE_HOST: ${SITE_HOST:?SITE_HOST must be set}
+      SITE_USER: ${SITE_USER:?SITE_USER must be set}
+      SITE_PASSWORD_HASH: ${SITE_PASSWORD_HASH:?SITE_PASSWORD_HASH must be set}
+    volumes:
+      - ./deploy/azure/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on:
+      - nginx
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    restart: unless-stopped

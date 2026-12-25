@@ -1,0 +1,469 @@
+{
+  "generated_at": "2026-12-22T22:02:16.214192+00:00",
+  "cells": 2000,
+  "train_hours": 36,
+  "block_hours": 12,
+  "ks_statistic_threshold": 0.1,
+  "natural_4day_sensitivity": [
+    {
+      "policy": "static",
+      "share_threshold": null,
+      "f1_overall": 0.7075,
+      "trainings": 1,
+      "rows_scored": 118041,
+      "blocks": [
+        {
+          "start": "2025-06-02 12:00:00",
+          "f1": 0.7112,
+          "drift_share": null,
+          "retrained": true
+        },
+        {
+          "start": "2025-06-03 00:00:00",
+          "f1": 0.7074,
+          "drift_share": 0.3,
+          "retrained": false
+        },
+        {
+          "start": "2025-06-03 12:00:00",
+          "f1": 0.7062,
+          "drift_share": 0.0,
+          "retrained": false
+        },
+        {
+          "start": "2025-06-04 00:00:00",
+          "f1": 0.7065,
+          "drift_share": 0.2,
+          "retrained": false
+        },
+        {
+          "start": "2025-06-04 12:00:00",
+          "f1": 0.7058,
+          "drift_share": 0.0,
+          "retrained": false
+        },
+        {
+          "start": "2025-06-05 00:00:00",
+          "f1": 0.7084,
+          "drift_share": 0.2,
+          "retrained": false
+        }
+      ]
+    },
+    {
+      "policy": "periodic",
+      "share_threshold": null,
+      "f1_overall": 0.7058,
+      "trainings": 6,
+      "rows_scored": 118041,
+      "blocks": [
+        {
+          "start": "2025-06-02 12:00:00",
+          "f1": 0.7112,
+          "drift_share": null,
+          "retrained": true
+        },
+        {
+          "start": "2025-06-03 00:00:00",
+          "f1": 0.7038,
+          "drift_share": 0.3,
+          "retrained": true
+        },
+        {
+          "start": "2025-06-03 12:00:00",
+          "f1": 0.7078,
+          "drift_share": 0.2,
+          "retrained": true
+        },
+        {
+          "start": "2025-06-04 00:00:00",
+          "f1": 0.7018,
+          "drift_share": 0.2,
+          "retrained": true
+        },
+        {
+          "start": "2025-06-04 12:00:00",
+          "f1": 0.7119,
+          "drift_share": 0.2,
+          "retrained": true
+        },
+        {
+          "start": "2025-06-05 00:00:00",
+          "f1": 0.6987,
+          "drift_share": 0.2,
+          "retrained": true
+        }
+      ]
+    },
+    {
+      "policy": "drift",
+      "share_threshold": 0.05,
+      "f1_overall": 0.7058,
+      "trainings": 6,
+      "rows_scored": 118041,
+      "blocks": [
+        {
+          "start": "2025-06-02 12:00:00",
+          "f1": 0.7112,
+          "drift_share": null,
+          "retrained": true
+        },
+        {
+          "start": "2025-06-03 00:00:00",
+          "f1": 0.7038,
+          "drift_share": 0.3,
+          "retrained": true
+        },
+        {
+          "start": "2025-06-03 12:00:00",
+          "f1": 0.7078,
+          "drift_share": 0.2,
+          "retrained": true
+        },
+        {
+          "start": "2025-06-04 00:00:00",
+          "f1": 0.7018,
+          "drift_share": 0.2,
+          "retrained": true
+        },
+        {
+          "start": "2025-06-04 12:00:00",
+          "f1": 0.7119,
+          "drift_share": 0.2,
+          "retrained": true
+        },
+        {
+          "start": "2025-06-05 00:00:00",
+          "f1": 0.6987,
+          "drift_share": 0.2,
+          "retrained": true
+        }
+      ]
+    },
+    {
+      "policy": "drift",
+      "share_threshold": 0.1,
+      "f1_overall": 0.7058,
+      "trainings": 6,
+      "rows_scored": 118041,
+      "blocks": [
+        {
+          "start": "2025-06-02 12:00:00",
+          "f1": 0.7112,
+          "drift_share": null,
+          "retrained": true
+        },
+        {
+          "start": "2025-06-03 00:00:00",
+          "f1": 0.7038,
+          "drift_share": 0.3,
+          "retrained": true
+        },
+        {
+          "start": "2025-06-03 12:00:00",
+          "f1": 0.7078,
+          "drift_share": 0.2,
+          "retrained": true
+        },
+        {
+          "start": "2025-06-04 00:00:00",
+          "f1": 0.7018,
+          "drift_share": 0.2,
+          "retrained": true
+        },
+        {
+          "start": "2025-06-04 12:00:00",
+          "f1": 0.7119,
+          "drift_share": 0.2,
+          "retrained": true
+        },
+        {
+          "start": "2025-06-05 00:00:00",
+          "f1": 0.6987,
+          "drift_share": 0.2,
+          "retrained": true
+        }
+      ]
+    },
+    {
+      "policy": "drift",
+      "share_threshold": 0.15,
+      "f1_overall": 0.7058,
+      "trainings": 6,
+      "rows_scored": 118041,
+      "blocks": [
+        {
+          "start": "2025-06-02 12:00:00",
+          "f1": 0.7112,
+          "drift_share": null,
+          "retrained": true
+        },
+        {
+          "start": "2025-06-03 00:00:00",
+          "f1": 0.7038,
+          "drift_share": 0.3,
+          "retrained": true
+        },
+        {
+          "start": "2025-06-03 12:00:00",
+          "f1": 0.7078,
+          "drift_share": 0.2,
+          "retrained": true
+        },
+        {
+          "start": "2025-06-04 00:00:00",
+          "f1": 0.7018,
+          "drift_share": 0.2,
+          "retrained": true
+        },
+        {
+          "start": "2025-06-04 12:00:00",
+          "f1": 0.7119,
+          "drift_share": 0.2,
+          "retrained": true
+        },
+        {
+          "start": "2025-06-05 00:00:00",
+          "f1": 0.6987,
+          "drift_share": 0.2,
+          "retrained": true
+        }
+      ]
+    },
+    {
+      "policy": "drift",
+      "share_threshold": 0.2,
+      "f1_overall": 0.7066,
+      "trainings": 2,
+      "rows_scored": 118041,
+      "blocks": [
+        {
+          "start": "2025-06-02 12:00:00",
+          "f1": 0.7112,
+          "drift_share": null,
+          "retrained": true
+        },
+        {
+          "start": "2025-06-03 00:00:00",
+          "f1": 0.7038,
+          "drift_share": 0.3,
+          "retrained": true
+        },
+        {
+          "start": "2025-06-03 12:00:00",
+          "f1": 0.7059,
+          "drift_share": 0.2,
+          "retrained": false
+        },
+        {
+          "start": "2025-06-04 00:00:00",
+          "f1": 0.7045,
+          "drift_share": 0.0,
+          "retrained": false
+        },
+        {
+          "start": "2025-06-04 12:00:00",
+          "f1": 0.7103,
+          "drift_share": 0.2,
+          "retrained": false
+        },
+        {
+          "start": "2025-06-05 00:00:00",
+          "f1": 0.7045,
+          "drift_share": 0.0,
+          "retrained": false
+        }
+      ]
+    },
+    {
+      "policy": "drift",
+      "share_threshold": 0.3,
+      "f1_overall": 0.7075,
+      "trainings": 1,
+      "rows_scored": 118041,
+      "blocks": [
+        {
+          "start": "2025-06-02 12:00:00",
+          "f1": 0.7112,
+          "drift_share": null,
+          "retrained": true
+        },
+        {
+          "start": "2025-06-03 00:00:00",
+          "f1": 0.7074,
+          "drift_share": 0.3,
+          "retrained": false
+        },
+        {
+          "start": "2025-06-03 12:00:00",
+          "f1": 0.7062,
+          "drift_share": 0.0,
+          "retrained": false
+        },
+        {
+          "start": "2025-06-04 00:00:00",
+          "f1": 0.7065,
+          "drift_share": 0.2,
+          "retrained": false
+        },
+        {
+          "start": "2025-06-04 12:00:00",
+          "f1": 0.7058,
+          "drift_share": 0.0,
+          "retrained": false
+        },
+        {
+          "start": "2025-06-05 00:00:00",
+          "f1": 0.7084,
+          "drift_share": 0.2,
+          "retrained": false
+        }
+      ]
+    }
+  ],
+  "controlled_synthetic_shift": {
+    "simulated_shift": true,
+    "shift_after_block": 2,
+    "description": "Synthetic covariate shift applied at block >= 2 (DL/UL x0.65, DCR x1.8+0.015, RRC SR -0.5pp, HOSR -1.5pp) to verify drift trigger responsiveness while keeping both classes.",
+    "results": [
+      {
+        "policy": "static",
+        "share_threshold": null,
+        "f1_overall": 0.6942,
+        "trainings": 1,
+        "rows_scored": 116044,
+        "blocks": [
+          {
+            "start": "2025-06-02 12:00:00",
+            "f1": 0.7093,
+            "drift_share": null,
+            "retrained": true
+          },
+          {
+            "start": "2025-06-03 00:00:00",
+            "f1": 0.7,
+            "drift_share": 0.3,
+            "retrained": false
+          },
+          {
+            "start": "2025-06-03 12:00:00",
+            "f1": 0.7023,
+            "drift_share": 0.0,
+            "retrained": false
+          },
+          {
+            "start": "2025-06-04 00:00:00",
+            "f1": 0.6818,
+            "drift_share": 0.6,
+            "retrained": false
+          },
+          {
+            "start": "2025-06-04 12:00:00",
+            "f1": 0.697,
+            "drift_share": 0.5,
+            "retrained": false
+          },
+          {
+            "start": "2025-06-05 00:00:00",
+            "f1": 0.6758,
+            "drift_share": 0.6,
+            "retrained": false
+          }
+        ],
+        "f1_post_shift": 0.6899
+      },
+      {
+        "policy": "periodic",
+        "share_threshold": null,
+        "f1_overall": 0.6919,
+        "trainings": 6,
+        "rows_scored": 116044,
+        "blocks": [
+          {
+            "start": "2025-06-02 12:00:00",
+            "f1": 0.7093,
+            "drift_share": null,
+            "retrained": true
+          },
+          {
+            "start": "2025-06-03 00:00:00",
+            "f1": 0.7013,
+            "drift_share": 0.3,
+            "retrained": true
+          },
+          {
+            "start": "2025-06-03 12:00:00",
+            "f1": 0.7066,
+            "drift_share": 0.2,
+            "retrained": true
+          },
+          {
+            "start": "2025-06-04 00:00:00",
+            "f1": 0.6692,
+            "drift_share": 0.6,
+            "retrained": true
+          },
+          {
+            "start": "2025-06-04 12:00:00",
+            "f1": 0.6916,
+            "drift_share": 0.6,
+            "retrained": true
+          },
+          {
+            "start": "2025-06-05 00:00:00",
+            "f1": 0.6826,
+            "drift_share": 0.5,
+            "retrained": true
+          }
+        ],
+        "f1_post_shift": 0.6865
+      },
+      {
+        "policy": "drift",
+        "share_threshold": 0.3,
+        "f1_overall": 0.691,
+        "trainings": 4,
+        "rows_scored": 116044,
+        "blocks": [
+          {
+            "start": "2025-06-02 12:00:00",
+            "f1": 0.7093,
+            "drift_share": null,
+            "retrained": true
+          },
+          {
+            "start": "2025-06-03 00:00:00",
+            "f1": 0.7,
+            "drift_share": 0.3,
+            "retrained": false
+          },
+          {
+            "start": "2025-06-03 12:00:00",
+            "f1": 0.7023,
+            "drift_share": 0.0,
+            "retrained": false
+          },
+          {
+            "start": "2025-06-04 00:00:00",
+            "f1": 0.6692,
+            "drift_share": 0.6,
+            "retrained": true
+          },
+          {
+            "start": "2025-06-04 12:00:00",
+            "f1": 0.6916,
+            "drift_share": 0.6,
+            "retrained": true
+          },
+          {
+            "start": "2025-06-05 00:00:00",
+            "f1": 0.6826,
+            "drift_share": 0.5,
+            "retrained": true
+          }
+        ],
+        "f1_post_shift": 0.6856
+      }
+    ]
+  }
+}
