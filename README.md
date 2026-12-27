@@ -10,6 +10,24 @@
   <strong>Real-time 5G Network Simulation • Anomaly Detection • Automated Retraining</strong>
 </p>
 
+<p align="center">
+  <a href="https://github.com/storm-xyz/oran-5g-digitaltwin-mlops/actions/workflows/ci.yml">
+    <img src="https://github.com/storm-xyz/oran-5g-digitaltwin-mlops/actions/workflows/ci.yml/badge.svg" alt="MLOps CI" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/storm-xyz/oran-5g-digitaltwin-mlops/releases/download/v1.0.0/oran_5g_demo_1min_2x.mp4">
+    <img src="https://img.shields.io/badge/%F0%9F%8E%AC_Watch_Full--HD_1080p_Demo-60s_2x_MP4-0F766E?style=flat" alt="Watch Full-HD 1080p Demo (MP4)" />
+  </a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/storm-xyz/oran-5g-digitaltwin-mlops/releases/download/v1.0.0/oran_5g_demo_1min_2x.mp4">
+    <img src="https://github.com/storm-xyz/oran-5g-digitaltwin-mlops/releases/download/v1.0.0/oran_5g_showcase.gif" alt="O-RAN 5G Digital Twin & Autonomous MLOps Live 2x Showcase" width="100%" />
+  </a>
+  <br />
+  <sub><em>⚡ Live 2x end-to-end platform run (11 Docker containers → React Cockpit → Chaos Injection → SHAP/RCA → Closed-Loop RIC Self-Healing → AutoML &amp; MLflow → Grafana NOC). Click the preview above to play/download the Full-HD 1080p MP4.</em></sub>
+</p>
+
 ---
 
 ## 📋 Overview
