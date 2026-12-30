@@ -1,50 +1,50 @@
 {
-  "generated_at": "2026-12-22T22:02:16.214192+00:00",
+  "generated_at": "2026-12-30T22:58:51.553367+00:00",
   "cells": 2000,
   "train_hours": 36,
   "block_hours": 12,
   "ks_statistic_threshold": 0.1,
-  "natural_4day_sensitivity": [
+  "regime_a_natural_4day": [
     {
       "policy": "static",
       "share_threshold": null,
-      "f1_overall": 0.7075,
+      "f1_overall": 0.7077,
       "trainings": 1,
       "rows_scored": 118041,
       "blocks": [
         {
           "start": "2025-06-02 12:00:00",
-          "f1": 0.7112,
+          "f1": 0.715,
           "drift_share": null,
           "retrained": true
         },
         {
           "start": "2025-06-03 00:00:00",
-          "f1": 0.7074,
+          "f1": 0.7041,
           "drift_share": 0.3,
           "retrained": false
         },
         {
           "start": "2025-06-03 12:00:00",
-          "f1": 0.7062,
+          "f1": 0.7085,
           "drift_share": 0.0,
           "retrained": false
         },
         {
           "start": "2025-06-04 00:00:00",
-          "f1": 0.7065,
+          "f1": 0.7056,
           "drift_share": 0.2,
           "retrained": false
         },
         {
           "start": "2025-06-04 12:00:00",
-          "f1": 0.7058,
+          "f1": 0.7077,
           "drift_share": 0.0,
           "retrained": false
         },
         {
           "start": "2025-06-05 00:00:00",
-          "f1": 0.7084,
+          "f1": 0.706,
           "drift_share": 0.2,
           "retrained": false
         }
@@ -53,43 +53,43 @@
     {
       "policy": "periodic",
       "share_threshold": null,
-      "f1_overall": 0.7058,
+      "f1_overall": 0.7054,
       "trainings": 6,
       "rows_scored": 118041,
       "blocks": [
         {
           "start": "2025-06-02 12:00:00",
-          "f1": 0.7112,
+          "f1": 0.715,
           "drift_share": null,
           "retrained": true
         },
         {
           "start": "2025-06-03 00:00:00",
-          "f1": 0.7038,
+          "f1": 0.7026,
           "drift_share": 0.3,
           "retrained": true
         },
         {
           "start": "2025-06-03 12:00:00",
-          "f1": 0.7078,
+          "f1": 0.7073,
           "drift_share": 0.2,
           "retrained": true
         },
         {
           "start": "2025-06-04 00:00:00",
-          "f1": 0.7018,
+          "f1": 0.6984,
           "drift_share": 0.2,
           "retrained": true
         },
         {
           "start": "2025-06-04 12:00:00",
-          "f1": 0.7119,
+          "f1": 0.7122,
           "drift_share": 0.2,
           "retrained": true
         },
         {
           "start": "2025-06-05 00:00:00",
-          "f1": 0.6987,
+          "f1": 0.6981,
           "drift_share": 0.2,
           "retrained": true
         }
@@ -98,43 +98,43 @@
     {
       "policy": "drift",
       "share_threshold": 0.05,
-      "f1_overall": 0.7058,
+      "f1_overall": 0.7054,
       "trainings": 6,
       "rows_scored": 118041,
       "blocks": [
         {
           "start": "2025-06-02 12:00:00",
-          "f1": 0.7112,
+          "f1": 0.715,
           "drift_share": null,
           "retrained": true
         },
         {
           "start": "2025-06-03 00:00:00",
-          "f1": 0.7038,
+          "f1": 0.7026,
           "drift_share": 0.3,
           "retrained": true
         },
         {
           "start": "2025-06-03 12:00:00",
-          "f1": 0.7078,
+          "f1": 0.7073,
           "drift_share": 0.2,
           "retrained": true
         },
         {
           "start": "2025-06-04 00:00:00",
-          "f1": 0.7018,
+          "f1": 0.6984,
           "drift_share": 0.2,
           "retrained": true
         },
         {
           "start": "2025-06-04 12:00:00",
-          "f1": 0.7119,
+          "f1": 0.7122,
           "drift_share": 0.2,
           "retrained": true
         },
         {
           "start": "2025-06-05 00:00:00",
-          "f1": 0.6987,
+          "f1": 0.6981,
           "drift_share": 0.2,
           "retrained": true
         }
@@ -143,43 +143,43 @@
     {
       "policy": "drift",
       "share_threshold": 0.1,
-      "f1_overall": 0.7058,
+      "f1_overall": 0.7054,
       "trainings": 6,
       "rows_scored": 118041,
       "blocks": [
         {
           "start": "2025-06-02 12:00:00",
-          "f1": 0.7112,
+          "f1": 0.715,
           "drift_share": null,
           "retrained": true
         },
         {
           "start": "2025-06-03 00:00:00",
-          "f1": 0.7038,
+          "f1": 0.7026,
           "drift_share": 0.3,
           "retrained": true
         },
         {
           "start": "2025-06-03 12:00:00",
-          "f1": 0.7078,
+          "f1": 0.7073,
           "drift_share": 0.2,
           "retrained": true
         },
         {
           "start": "2025-06-04 00:00:00",
-          "f1": 0.7018,
+          "f1": 0.6984,
           "drift_share": 0.2,
           "retrained": true
         },
         {
           "start": "2025-06-04 12:00:00",
-          "f1": 0.7119,
+          "f1": 0.7122,
           "drift_share": 0.2,
           "retrained": true
         },
         {
           "start": "2025-06-05 00:00:00",
-          "f1": 0.6987,
+          "f1": 0.6981,
           "drift_share": 0.2,
           "retrained": true
         }
@@ -188,43 +188,43 @@
     {
       "policy": "drift",
       "share_threshold": 0.15,
-      "f1_overall": 0.7058,
+      "f1_overall": 0.7054,
       "trainings": 6,
       "rows_scored": 118041,
       "blocks": [
         {
           "start": "2025-06-02 12:00:00",
-          "f1": 0.7112,
+          "f1": 0.715,
           "drift_share": null,
           "retrained": true
         },
         {
           "start": "2025-06-03 00:00:00",
-          "f1": 0.7038,
+          "f1": 0.7026,
           "drift_share": 0.3,
           "retrained": true
         },
         {
           "start": "2025-06-03 12:00:00",
-          "f1": 0.7078,
+          "f1": 0.7073,
           "drift_share": 0.2,
           "retrained": true
         },
         {
           "start": "2025-06-04 00:00:00",
-          "f1": 0.7018,
+          "f1": 0.6984,
           "drift_share": 0.2,
           "retrained": true
         },
         {
           "start": "2025-06-04 12:00:00",
-          "f1": 0.7119,
+          "f1": 0.7122,
           "drift_share": 0.2,
           "retrained": true
         },
         {
           "start": "2025-06-05 00:00:00",
-          "f1": 0.6987,
+          "f1": 0.6981,
           "drift_share": 0.2,
           "retrained": true
         }
@@ -233,43 +233,43 @@
     {
       "policy": "drift",
       "share_threshold": 0.2,
-      "f1_overall": 0.7066,
+      "f1_overall": 0.7078,
       "trainings": 2,
       "rows_scored": 118041,
       "blocks": [
         {
           "start": "2025-06-02 12:00:00",
-          "f1": 0.7112,
+          "f1": 0.715,
           "drift_share": null,
           "retrained": true
         },
         {
           "start": "2025-06-03 00:00:00",
-          "f1": 0.7038,
+          "f1": 0.7026,
           "drift_share": 0.3,
           "retrained": true
         },
         {
           "start": "2025-06-03 12:00:00",
-          "f1": 0.7059,
+          "f1": 0.708,
           "drift_share": 0.2,
           "retrained": false
         },
         {
           "start": "2025-06-04 00:00:00",
-          "f1": 0.7045,
+          "f1": 0.7066,
           "drift_share": 0.0,
           "retrained": false
         },
         {
           "start": "2025-06-04 12:00:00",
-          "f1": 0.7103,
+          "f1": 0.711,
           "drift_share": 0.2,
           "retrained": false
         },
         {
           "start": "2025-06-05 00:00:00",
-          "f1": 0.7045,
+          "f1": 0.7038,
           "drift_share": 0.0,
           "retrained": false
         }
@@ -278,88 +278,88 @@
     {
       "policy": "drift",
       "share_threshold": 0.3,
-      "f1_overall": 0.7075,
+      "f1_overall": 0.7077,
       "trainings": 1,
       "rows_scored": 118041,
       "blocks": [
         {
           "start": "2025-06-02 12:00:00",
-          "f1": 0.7112,
+          "f1": 0.715,
           "drift_share": null,
           "retrained": true
         },
         {
           "start": "2025-06-03 00:00:00",
-          "f1": 0.7074,
+          "f1": 0.7041,
           "drift_share": 0.3,
           "retrained": false
         },
         {
           "start": "2025-06-03 12:00:00",
-          "f1": 0.7062,
+          "f1": 0.7085,
           "drift_share": 0.0,
           "retrained": false
         },
         {
           "start": "2025-06-04 00:00:00",
-          "f1": 0.7065,
+          "f1": 0.7056,
           "drift_share": 0.2,
           "retrained": false
         },
         {
           "start": "2025-06-04 12:00:00",
-          "f1": 0.7058,
+          "f1": 0.7077,
           "drift_share": 0.0,
           "retrained": false
         },
         {
           "start": "2025-06-05 00:00:00",
-          "f1": 0.7084,
+          "f1": 0.706,
           "drift_share": 0.2,
           "retrained": false
         }
       ]
     }
   ],
-  "controlled_synthetic_shift": {
+  "regime_b_pure_covariate_shift": {
     "simulated_shift": true,
     "shift_after_block": 2,
-    "description": "Synthetic covariate shift applied at block >= 2 (DL/UL x0.65, DCR x1.8+0.015, RRC SR -0.5pp, HOSR -1.5pp) to verify drift trigger responsiveness while keeping both classes.",
+    "description": "P(X) shifts (DL/UL x0.65, DCR x1.8+0.015, RRC -0.5pp, HOSR -1.5pp), but label rule P(y|X) is unchanged.",
     "results": [
       {
         "policy": "static",
         "share_threshold": null,
-        "f1_overall": 0.6942,
+        "f1_overall": 0.6952,
         "trainings": 1,
-        "rows_scored": 116044,
+        "rows_scored": 110053,
         "blocks": [
           {
             "start": "2025-06-02 12:00:00",
-            "f1": 0.7093,
+            "f1": 0.7134,
             "drift_share": null,
             "retrained": true
           },
           {
             "start": "2025-06-03 00:00:00",
-            "f1": 0.7,
+            "f1": 0.7022,
             "drift_share": 0.3,
             "retrained": false
           },
           {
             "start": "2025-06-03 12:00:00",
-            "f1": 0.7023,
+            "f1": 0.705,
             "drift_share": 0.0,
             "retrained": false
           },
           {
             "start": "2025-06-04 00:00:00",
-            "f1": 0.6818,
+            "f1": 0.6804,
             "drift_share": 0.6,
             "retrained": false
           },
           {
             "start": "2025-06-04 12:00:00",
-            "f1": 0.697,
+            "f1": 0.6997,
             "drift_share": 0.5,
             "retrained": false
           },
@@ -370,99 +370,250 @@
             "retrained": false
           }
         ],
-        "f1_post_shift": 0.6899
+        "f1_post_shift": 0.6902,
+        "f1_post_adaptation": 0.6854
       },
       {
         "policy": "periodic",
         "share_threshold": null,
-        "f1_overall": 0.6919,
+        "f1_overall": 0.6931,
         "trainings": 6,
-        "rows_scored": 116044,
+        "rows_scored": 110053,
         "blocks": [
           {
             "start": "2025-06-02 12:00:00",
-            "f1": 0.7093,
+            "f1": 0.7134,
             "drift_share": null,
             "retrained": true
           },
           {
             "start": "2025-06-03 00:00:00",
-            "f1": 0.7013,
+            "f1": 0.7005,
             "drift_share": 0.3,
             "retrained": true
           },
           {
             "start": "2025-06-03 12:00:00",
-            "f1": 0.7066,
-            "drift_share": 0.2,
+            "f1": 0.7115,
+            "drift_share": 0.1,
             "retrained": true
           },
           {
             "start": "2025-06-04 00:00:00",
-            "f1": 0.6692,
+            "f1": 0.67,
             "drift_share": 0.6,
             "retrained": true
           },
           {
             "start": "2025-06-04 12:00:00",
-            "f1": 0.6916,
-            "drift_share": 0.6,
+            "f1": 0.6963,
+            "drift_share": 0.5,
             "retrained": true
           },
           {
             "start": "2025-06-05 00:00:00",
-            "f1": 0.6826,
+            "f1": 0.68,
             "drift_share": 0.5,
             "retrained": true
           }
         ],
-        "f1_post_shift": 0.6865
+        "f1_post_shift": 0.6878,
+        "f1_post_adaptation": 0.6809
       },
       {
         "policy": "drift",
         "share_threshold": 0.3,
-        "f1_overall": 0.691,
+        "f1_overall": 0.6925,
         "trainings": 4,
-        "rows_scored": 116044,
+        "rows_scored": 110053,
         "blocks": [
           {
             "start": "2025-06-02 12:00:00",
-            "f1": 0.7093,
+            "f1": 0.7134,
             "drift_share": null,
             "retrained": true
           },
           {
             "start": "2025-06-03 00:00:00",
-            "f1": 0.7,
+            "f1": 0.7022,
             "drift_share": 0.3,
             "retrained": false
           },
           {
             "start": "2025-06-03 12:00:00",
-            "f1": 0.7023,
+            "f1": 0.705,
             "drift_share": 0.0,
             "retrained": false
           },
           {
             "start": "2025-06-04 00:00:00",
-            "f1": 0.6692,
+            "f1": 0.67,
             "drift_share": 0.6,
             "retrained": true
           },
           {
             "start": "2025-06-04 12:00:00",
-            "f1": 0.6916,
-            "drift_share": 0.6,
+            "f1": 0.6963,
+            "drift_share": 0.5,
             "retrained": true
           },
           {
             "start": "2025-06-05 00:00:00",
-            "f1": 0.6826,
+            "f1": 0.68,
             "drift_share": 0.5,
             "retrained": true
           }
         ],
-        "f1_post_shift": 0.6856
+        "f1_post_shift": 0.6866,
+        "f1_post_adaptation": 0.6809
+      }
+    ]
+  },
+  "regime_c_concept_and_covariate_shift": {
+    "simulated_shift": true,
+    "shift_after_block": 1,
+    "description": "Both P(X) and fault-definition regime P(y|X) shift (tightened E-RAB/RRC/Throughput SLA), testing recovery after 1 post-shift observation block.",
+    "results": [
+      {
+        "policy": "static",
+        "share_threshold": null,
+        "f1_overall": 0.5904,
+        "trainings": 1,
+        "rows_scored": 110053,
+        "blocks": [
+          {
+            "start": "2025-06-02 12:00:00",
+            "f1": 0.7134,
+            "drift_share": null,
+            "retrained": true
+          },
+          {
+            "start": "2025-06-03 00:00:00",
+            "f1": 0.569,
+            "drift_share": 0.3,
+            "retrained": false
+          },
+          {
+            "start": "2025-06-03 12:00:00",
+            "f1": 0.5787,
+            "drift_share": 0.5,
+            "retrained": false
+          },
+          {
+            "start": "2025-06-04 00:00:00",
+            "f1": 0.563,
+            "drift_share": 0.6,
+            "retrained": false
+          },
+          {
+            "start": "2025-06-04 12:00:00",
+            "f1": 0.571,
+            "drift_share": 0.5,
+            "retrained": false
+          },
+          {
+            "start": "2025-06-05 00:00:00",
+            "f1": 0.5699,
+            "drift_share": 0.6,
+            "retrained": false
+          }
+        ],
+        "f1_post_shift": 0.5698,
+        "f1_post_adaptation": 0.5701
+      },
+      {
+        "policy": "periodic",
+        "share_threshold": null,
+        "f1_overall": 0.6805,
+        "trainings": 6,
+        "rows_scored": 110053,
+        "blocks": [
+          {
+            "start": "2025-06-02 12:00:00",
+            "f1": 0.7134,
+            "drift_share": null,
+            "retrained": true
+          },
+          {
+            "start": "2025-06-03 00:00:00",
+            "f1": 0.5882,
+            "drift_share": 0.3,
+            "retrained": true
+          },
+          {
+            "start": "2025-06-03 12:00:00",
+            "f1": 0.6866,
+            "drift_share": 0.6,
+            "retrained": true
+          },
+          {
+            "start": "2025-06-04 00:00:00",
+            "f1": 0.7149,
+            "drift_share": 0.6,
+            "retrained": true
+          },
+          {
+            "start": "2025-06-04 12:00:00",
+            "f1": 0.6917,
+            "drift_share": 0.5,
+            "retrained": true
+          },
+          {
+            "start": "2025-06-05 00:00:00",
+            "f1": 0.7369,
+            "drift_share": 0.2,
+            "retrained": true
+          }
+        ],
+        "f1_post_shift": 0.674,
+        "f1_post_adaptation": 0.7057
+      },
+      {
+        "policy": "drift",
+        "share_threshold": 0.3,
+        "f1_overall": 0.6753,
+        "trainings": 4,
+        "rows_scored": 110053,
+        "blocks": [
+          {
+            "start": "2025-06-02 12:00:00",
+            "f1": 0.7134,
+            "drift_share": null,
+            "retrained": true
+          },
+          {
+            "start": "2025-06-03 00:00:00",
+            "f1": 0.569,
+            "drift_share": 0.3,
+            "retrained": false
+          },
+          {
+            "start": "2025-06-03 12:00:00",
+            "f1": 0.6866,
+            "drift_share": 0.5,
+            "retrained": true
+          },
+          {
+            "start": "2025-06-04 00:00:00",
+            "f1": 0.7149,
+            "drift_share": 0.6,
+            "retrained": true
+          },
+          {
+            "start": "2025-06-04 12:00:00",
+            "f1": 0.6917,
+            "drift_share": 0.5,
+            "retrained": true
+          },
+          {
+            "start": "2025-06-05 00:00:00",
+            "f1": 0.7432,
+            "drift_share": 0.2,
+            "retrained": false
+          }
+        ],
+        "f1_post_shift": 0.6679,
+        "f1_post_adaptation": 0.7068
       }
     ]
   }

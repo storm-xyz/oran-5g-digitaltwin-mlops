@@ -131,7 +131,7 @@ async def root():
             "AI Telecom Copilot Bilingual Insights",
             "5G Network Topology & Geographic Layout",
             "Executive Incident Report Generation",
-            "Network Forecasting (5/10/15 min)"
+            "Hourly Next-Reading KPI Forecasting (6-reading mean, validated on +1h/+2h/+3h)"
         ],
         "docs_url": "/docs"
     }

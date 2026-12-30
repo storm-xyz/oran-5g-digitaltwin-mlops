@@ -34,7 +34,19 @@
 
 > **What the data is.** `Dataset_Clean_ML.csv` holds **hourly LTE (4G)** cell counters, not 5G NR. PRB, CQI, RSRP, RSRQ, SINR, latency, packet loss and UE count are **synthesised**, and the anomaly label is a **threshold rule**, not verified ground truth. Accuracy figures shown in the UI and MLflow measure agreement with that rule. What has and has not been proven is in [docs/EVIDENCE.md](docs/EVIDENCE.md).
 
-This platform provides a **complete, containerized MLOps pipeline** for a 5G O-RAN digital twin. It simulates realistic 5G cell-level KPIs, streams them through Kafka, stores them in InfluxDB, trains XGBoost / LightGBM / CatBoost anomaly detection models behind a champion/challenger gate via MLflow, automatically detects data drift using Evidently AI, and retrains models in a closed-loop — all visualized through a live Grafana dashboard.
+This platform provides a **complete, containerized MLOps pipeline** for an O-RAN digital twin architecture. It replays real hourly LTE cell counters alongside correlated synthetic RF telemetry, streams them through Kafka with backpressure-safe persistence to InfluxDB, trains `XGBoost` / `LightGBM` / `CatBoost` models using a strict **4-way chronological split** (zero test reuse), monitors data drift via Evidently AI, and executes a **decision-making closed-loop RIC simulation**.
+
+### 🔬 Scientific Scope & Claim Boundaries
+
+| Dimension | Verified Engineering / Empirical Scope | Explicit Boundary (Not Claimed) |
+|---|---|---|
+| **Dataset & RAT** | `1,959,516` real hourly **LTE (4G)** OSS records across `20,250` cells (~4.4 days) used as a RAN telemetry proxy; `12` measured counters | Not native 5G NR `gNB` telemetry; `9` RF/transport columns (`PRB`, `SINR`, `RSRP`, `CQI`, `latency`, `packet_loss`, `UEs`) are **synthesized** |
+| **Detection & Early Warning** | `~99%` serving F1 measures **threshold-rule agreement** (`T0`). On real KPIs only ([REPORT.md](evaluation/results/REPORT.md)), XGBoost shows modest, statistically significant **temporal early-warning** gains on seen cells at **`+3h` (`+0.0243` F1, 95% CI `[+0.0148, +0.0341]`)** and **`+6h` (`+0.0327` F1, 95% CI `[+0.0196, +0.0471]`)** | No confirmed gain at `+1h` (`+0.0036`, CI crosses 0). On **unseen cells**, `+3h` (`-0.0039`) and `+6h` (`+0.0289`) 95% CIs include zero — **cross-cell generalization and independent ground-truth fault discovery are not claimed** |
+| **Train / Gate / Final Test Split** | Strict **4-way chronological split** (`60% Train / 15% Val / 15% Promotion Gate Holdout / 10% Untouched Final Scientific Test`) in `train.py` & temporal/cell-aware splitting in `upload_service.py` ([SPLIT_INTEGRITY.md](evaluation/results/SPLIT_INTEGRITY.md)) | Final Scientific Test slice is never reused for candidate selection or Champion/Challenger promotion |
+| **Adaptive Retraining** | Drift-triggered policy governs compute (`1` training vs `6` periodic on 4-day natural data) and recovers F1 under simulated concept shift ([RETRAINING_SENSITIVITY.md](evaluation/results/RETRAINING_SENSITIVITY.md)) | Does **not** improve F1 over Static on the 4-day stationary dataset (`0.7075` vs `0.7075`) or under pure covariate shift (`0.6856` vs `0.6899`); multi-month data is needed for field drift proof |
+| **Forecasting Objective** | Officially scoped to **Hourly Next-Reading KPI Forecasting** (`+1` hourly step via 6-reading mean `mean6`, evaluated offline at `+1h/+2h/+3h` in [FORECAST.md](evaluation/results/FORECAST.md)) | `5/10/15-minute` forecasting is **not** claimed or validated on hourly data |
+| **Self-Healing RIC** | **Decision-Making & Policy Dispatch Simulation** (`100/100` fault detection, `97/100` first-choice RCA-to-xApp match, `0/600` false alarms) | Assumes nominal recovery after action; physical radio control efficacy requires `ns-3` / `srsRAN` / `OAI` |
+| **Cloud Deployment** | **Cloud-Ready / Cloud-Deployable Configuration** (`docker-compose.cloud.yaml` + Caddy HTTPS + `deploy/azure/setup-vm.sh`, validated in GitHub Actions CI) | Not currently running on a live public cloud VM |
 
 ### Architecture & O-RAN Alliance Mapping
 

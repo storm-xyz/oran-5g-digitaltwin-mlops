@@ -339,8 +339,8 @@ export const ForecastTimeline = ({ forecast }) => {
         <div className="flex items-center gap-2">
           <TrendingUp className="w-4 h-4 text-[#0F766E]" />
           <div>
-            <h3 className="font-extrabold text-[#1C1917] text-sm">Predictive Congestion Forecaster</h3>
-            <p className="text-xs text-[#57534E] font-medium">Mean of the last 6 readings; minute-level accuracy is not validated</p>
+            <h3 className="font-extrabold text-[#1C1917] text-sm">Hourly Next-Reading KPI Forecaster</h3>
+            <p className="text-xs text-[#57534E] font-medium">6-reading mean (+1 hourly step; evaluated offline at +1h/+2h/+3h)</p>
           </div>
         </div>
         <span className="text-xs font-mono text-[#57534E] font-semibold">
@@ -367,7 +367,7 @@ export const ForecastTimeline = ({ forecast }) => {
             return (
               <div key={h.horizon_steps} className={`p-4 rounded-xl border ${theme.border} ${theme.bg} space-y-2 flex flex-col justify-between`}>
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono font-bold text-[#57534E]">NEXT READING · {forecast.cell_id}</span>
+                  <span className="text-xs font-mono font-bold text-[#57534E]">NEXT HOURLY READING (+1H) · {forecast.cell_id}</span>
                   <span className={`text-xs font-bold font-mono ${theme.text}`}>{theme.label}</span>
                 </div>
 

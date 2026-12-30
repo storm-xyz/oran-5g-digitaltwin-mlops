@@ -74,6 +74,8 @@ class NetworkForecaster:
         if len(history) < self._window:
             return {
                 'status': 'insufficient_data',
+                'objective': 'hourly_next_reading_forecast',
+                'horizon_unit': 'hourly_reading',
                 'message': f'Need {self._window} readings for one cell, have {len(history)}',
                 'cell_id': cell_id,
                 'horizons': [],
@@ -108,12 +110,16 @@ class NetworkForecaster:
 
         return {
             'status': 'ok',
+            'objective': 'hourly_next_reading_forecast',
+            'horizon_unit': 'hourly_reading',
             'generated_at': datetime.now(timezone.utc).isoformat(),
             'cell_id': cell_id,
-            'method': f'mean of last {self._window} readings',
+            'method': f'mean of last {self._window} hourly readings',
             'data_points_used': len(history),
             'horizons': [{
                 'horizon_steps': 1,
+                'horizon_hours': 1,
+                'horizon_unit': 'hourly_reading',
                 'projected_kpis': projected,
                 'trends_per_reading': trends,
                 'risk_level': risk_level,

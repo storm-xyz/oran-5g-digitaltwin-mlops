@@ -158,12 +158,15 @@ services:
       - oran-net
     ports:
       - "${BIND_ADDR:-127.0.0.1}:5000:5000"
-    # The fastapi-app service mounts the same artifacts volume and must be able
-    # to create registered_model_meta inside model dirs as an unprivileged user.
-    # umask 000 makes every dir/file the server creates world-writable, so model
-    # loading never hits a PermissionError no matter which container wrote the run.
+    # Shared group 10001 + setgid (2775) + umask 002 grants group read/write to
+    # mlflow, mlops-pipeline (uid/gid 10001), and fastapi-app (gid 10001) while
+    # stripping world-writable permissions (o-w, no 0777/0666 artifacts).
     command: >
-      sh -c "umask 000 && exec mlflow server
+      sh -c "mkdir -p /mlflow/artifacts /mlflow/db &&
+      chgrp -R 10001 /mlflow/artifacts 2>/dev/null || true &&
+      chmod -R g+rwX,o-w /mlflow/artifacts 2>/dev/null || true &&
+      find /mlflow/artifacts -type d -exec chmod 2775 {} + 2>/dev/null || true &&
+      umask 002 && exec mlflow server
       --backend-store-uri sqlite:////mlflow/db/mlflow.db
       --default-artifact-root /mlflow/artifacts
       --host 0.0.0.0

@@ -6,14 +6,14 @@ set -e
 ARTIFACT_DIR=/mlflow/artifacts
 
 if [ "$(id -u)" = "0" ] && [ -d "$ARTIFACT_DIR" ]; then
-    # Make all existing model directories world-writable so the appuser can
-    # create registered_model_meta (which MLflow's load_model writes lazily).
-    chmod -R a+rwX "$ARTIFACT_DIR" 2>/dev/null || true
-    # Loading a model writes registered_model_meta into its artifact dir. The
-    # training service must be able to rewrite that file when it scores the
-    # champion, otherwise every later challenger is rejected as unscorable.
-    umask 000
-    exec setpriv --reuid=1000 --regid=1000 --init-groups "$@"
+    # Adopt shared artifacts under group 10001 (shared with mlops-pipeline)
+    # with setgid + umask 002 and NO world-write bits (o-w).
+    chgrp -R 10001 "$ARTIFACT_DIR" 2>/dev/null || true
+    chmod -R g+rwX,o-w "$ARTIFACT_DIR" 2>/dev/null || true
+    find "$ARTIFACT_DIR" -type d -exec chmod 2775 {} + 2>/dev/null || true
+    umask 002
+    exec setpriv --reuid=1000 --regid=10001 --init-groups "$@"
 fi
 
+umask 002
 exec "$@"

@@ -179,18 +179,16 @@ def decide_promotion(challenger_f1: float, incumbent_f1: Optional[float],
             'reason': f"challenger F1 {challenger_f1:.4f} < champion F1 {incumbent_f1:.4f} + {min_delta}"}
 
 
-def champion_challenger_gate(client: Any, model_name: str, challenger_metrics: Dict[str, float],
-                             X_test: pd.DataFrame, y_test: pd.Series) -> Dict[str, Any]:
+def champion_challenger_gate(client: Any, model_name: str, challenger_gate_metrics: Dict[str, float],
+                             X_gate: pd.DataFrame, y_gate: pd.Series) -> Dict[str, Any]:
     """
-    Re-scores the live '@champion' on the same held-out test slice the
-    challenger was scored on, then applies decide_promotion().
-
-    Note: the incumbent may have seen part of this period in its own training,
-    which can only make it look better — the gate errs on the side of keeping it.
+    Re-scores the live '@champion' strictly on the dedicated Promotion Gate Holdout
+    slice (`X_gate, y_gate`) — NEVER on the untouched Final Scientific Test slice —
+    then applies decide_promotion().
     """
     min_delta = float(os.getenv("PROMOTION_MIN_DELTA", "0.0"))
     min_f1 = float(os.getenv("PROMOTION_MIN_F1", "0.0"))
-    challenger_f1 = float(challenger_metrics['f1_score'])
+    challenger_f1 = float(challenger_gate_metrics['f1_score'])
 
     incumbent_f1 = None
     incumbent_version = None
@@ -211,19 +209,71 @@ def champion_challenger_gate(client: Any, model_name: str, challenger_metrics: D
                 inc_model = getattr(pyf, '_model_impl', None) or pyf
                 if not hasattr(inc_model, 'predict'):
                     inc_model = pyf
-            cols = list(getattr(inc_model, 'feature_names_in_', X_test.columns))
-            X_inc = X_test.reindex(columns=cols, fill_value=0.0)
-            incumbent_f1 = float(_evaluate_model(inc_model, X_inc, y_test)['f1_score'])
+            cols = list(getattr(inc_model, 'feature_names_in_', X_gate.columns))
+            X_inc = X_gate.reindex(columns=cols, fill_value=0.0)
+            incumbent_f1 = float(_evaluate_model(inc_model, X_inc, y_gate)['f1_score'])
         except Exception as e:
             # Can't score the incumbent → never replace it blindly.
             return {'promoted': False, 'decision': 'rejected_incumbent_unscorable',
                     'reason': f"could not score champion v{incumbent_version}: {str(e)[:150]}",
-                    'incumbent_version': incumbent_version, 'challenger_test_f1': challenger_f1}
+                    'incumbent_version': incumbent_version,
+                    'challenger_gate_f1': challenger_f1,
+                    'challenger_test_f1': challenger_f1}
 
     out = decide_promotion(challenger_f1, incumbent_f1, min_delta=min_delta, min_f1=min_f1)
-    out.update({'incumbent_version': incumbent_version, 'incumbent_test_f1': incumbent_f1,
-                'challenger_test_f1': challenger_f1})
+    out.update({
+        'incumbent_version': incumbent_version,
+        'incumbent_gate_f1': incumbent_f1,
+        'challenger_gate_f1': challenger_f1,
+        # Backward-compatible tag aliases
+        'incumbent_test_f1': incumbent_f1,
+        'challenger_test_f1': challenger_f1,
+        'gate_holdout_rows': int(len(X_gate)),
+    })
     return out
+
+
+def split_chronological_4way(
+    frame: pd.DataFrame,
+    feature_cols: List[str],
+    train_frac: float = 0.60,
+    val_frac: float = 0.15,
+    gate_frac: float = 0.15,
+) -> Dict[str, Any]:
+    """
+    Strict 4-way chronological split (`shuffle=False`, zero test reuse):
+      1. train (60%)      -> model fitting + class-imbalance weight
+      2. val   (15%)      -> early stopping + candidate selection (XGB/LGBM/CatBoost)
+      3. gate  (15%)      -> operational Champion/Challenger promotion decision ONLY
+      4. final_test (10%) -> untouched scientific test set (audit metrics ONLY;
+                             never read by fitting, selection, or promotion gate)
+    """
+    ordered = frame
+    if 'timestamp' in frame.columns:
+        ts = pd.to_datetime(frame['timestamp'], errors='coerce')
+        if ts.notna().any():
+            ordered = frame.assign(_sort_ts=ts).sort_values('_sort_ts', kind='mergesort').drop(columns=['_sort_ts']).reset_index(drop=True)
+
+    n = len(ordered)
+    if n < 8:
+        raise ValueError(f"Need at least 8 rows for 4-way chronological split, got {n}")
+
+    i1 = max(1, int(n * train_frac))
+    i2 = max(i1 + 1, int(n * (train_frac + val_frac)))
+    i3 = max(i2 + 1, min(n - 1, int(n * (train_frac + val_frac + gate_frac))))
+
+    Xf = ordered[feature_cols]
+    yf = ordered['is_anomaly']
+    return {
+        'X_train': Xf.iloc[:i1].reset_index(drop=True),
+        'y_train': yf.iloc[:i1].reset_index(drop=True),
+        'X_val': Xf.iloc[i1:i2].reset_index(drop=True),
+        'y_val': yf.iloc[i1:i2].reset_index(drop=True),
+        'X_gate': Xf.iloc[i2:i3].reset_index(drop=True),
+        'y_gate': yf.iloc[i2:i3].reset_index(drop=True),
+        'X_final_test': Xf.iloc[i3:].reset_index(drop=True),
+        'y_final_test': yf.iloc[i3:].reset_index(drop=True),
+    }
 
 
 # ================================================================
@@ -476,34 +526,36 @@ def train_model(
             return None
 
         # ----------------------------------------------------------------
-        # 5. Chronological train / validation / test split (per source)
+        # 5. Strict 4-way chronological split (per source, zero test reuse):
+        #    train (60%) / val (15%) / promotion_gate (15%) / final_test (10%)
         # ----------------------------------------------------------------
         if 'prb_util_dl_roll5' not in df_processed.columns:
             logger.warning(
                 "Windowed features are absent — feature engineering could not guarantee "
-                "temporal order. The split below falls back to row order, which may not "
-                "be chronological."
+                "temporal order. The split below falls back to row order."
             )
 
-        def _split_chrono(frame: pd.DataFrame) -> Tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.Series, pd.Series, pd.Series]:
-            Xf = frame[available_features]
-            yf = frame['is_anomaly']
-            X_fit_s, X_test_s, y_fit_s, y_test_s = train_test_split(Xf, yf, test_size=0.2, shuffle=False)
-            X_train_s, X_val_s, y_train_s, y_val_s = train_test_split(X_fit_s, y_fit_s, test_size=0.2, shuffle=False)
-            return X_train_s, X_val_s, X_test_s, y_train_s, y_val_s, y_test_s
+        sp_inf = split_chronological_4way(df_influx_proc, available_features)
+        X_train, y_train = sp_inf['X_train'], sp_inf['y_train']
+        X_val, y_val = sp_inf['X_val'], sp_inf['y_val']
+        X_gate, y_gate = sp_inf['X_gate'], sp_inf['y_gate']
+        X_test, y_test = sp_inf['X_final_test'], sp_inf['y_final_test']
 
-        X_train, X_val, X_test, y_train, y_val, y_test = _split_chrono(df_influx_proc)
-        if df_supp_proc is not None and len(df_supp_proc) >= 25:
-            Xs_tr, Xs_va, Xs_te, ys_tr, ys_va, ys_te = _split_chrono(df_supp_proc)
-            X_train = pd.concat([Xs_tr, X_train], ignore_index=True)
-            X_val = pd.concat([Xs_va, X_val], ignore_index=True)
-            X_test = pd.concat([Xs_te, X_test], ignore_index=True)
-            y_train = pd.concat([ys_tr, y_train], ignore_index=True)
-            y_val = pd.concat([ys_va, y_val], ignore_index=True)
-            y_test = pd.concat([ys_te, y_test], ignore_index=True)
+        if df_supp_proc is not None and len(df_supp_proc) >= 40:
+            sp_sup = split_chronological_4way(df_supp_proc, available_features)
+            X_train = pd.concat([sp_sup['X_train'], X_train], ignore_index=True)
+            y_train = pd.concat([sp_sup['y_train'], y_train], ignore_index=True)
+            X_val = pd.concat([sp_sup['X_val'], X_val], ignore_index=True)
+            y_val = pd.concat([sp_sup['y_val'], y_val], ignore_index=True)
+            X_gate = pd.concat([sp_sup['X_gate'], X_gate], ignore_index=True)
+            y_gate = pd.concat([sp_sup['y_gate'], y_gate], ignore_index=True)
+            X_test = pd.concat([sp_sup['X_final_test'], X_test], ignore_index=True)
+            y_test = pd.concat([sp_sup['y_final_test'], y_test], ignore_index=True)
+
         logger.info(
-            f"Chronological split: train={len(X_train)} rows | "
-            f"val={len(X_val)} rows | test={len(X_test)} rows (no shuffle)"
+            f"4-way chronological split (no shuffle, zero test reuse): "
+            f"train={len(X_train)} | val={len(X_val)} | "
+            f"promotion_gate={len(X_gate)} | final_scientific_test={len(X_test)}"
         )
 
         if y_train.nunique() < 2:
@@ -514,15 +566,11 @@ def train_model(
             )
             return None
         if y_val.nunique() < 2:
-            logger.warning(
-                "Validation slice contains a single class — model selection and "
-                "early stopping will be unreliable for this run."
-            )
+            logger.warning("Validation slice contains a single class.")
+        if y_gate.nunique() < 2:
+            logger.warning("Promotion gate holdout slice contains a single class.")
         if y_test.nunique() < 2:
-            logger.warning(
-                "Test slice contains a single class — reported metrics for this run "
-                "are not representative."
-            )
+            logger.warning("Final scientific test slice contains a single class.")
 
         # Class imbalance weight — computed on the training slice only, so no
         # label statistics from the validation/test periods reach the models.
@@ -547,13 +595,15 @@ def train_model(
             # Log dataset stats on parent run
             mlflow.log_params({
                 'data_minutes': data_minutes,
-                'split': 'chronological',
+                'split': 'chronological_4way_no_test_reuse',
                 'total_rows': len(df_processed),
                 'influx_rows': influx_rows,
                 'supplement_rows': supplement_rows,
                 'train_rows': len(X_train),
                 'val_rows': len(X_val),
+                'gate_holdout_rows': len(X_gate),
                 'test_rows': len(X_test),
+                'final_scientific_test_rows': len(X_test),
                 'n_features': len(available_features),
                 'n_anomalies': n_pos,
                 'n_normal': n_neg,
@@ -595,9 +645,12 @@ def train_model(
 
                         train_time = time.time() - train_start
 
-                        # Evaluate: validation metrics drive champion selection,
-                        # test metrics are the final unbiased report.
+                        # Evaluate strictly across separate roles:
+                        #   val_metrics  -> selects the run's winning candidate
+                        #   gate_metrics -> operational Champion/Challenger promotion decision ONLY
+                        #   metrics      -> untouched Final Scientific Test slice (never used for any decision)
                         val_metrics = _evaluate_model(model, X_val, y_val)
+                        gate_metrics = _evaluate_model(model, X_gate, y_gate)
                         metrics = _evaluate_model(model, X_test, y_test)
                         metrics['training_time_sec'] = round(train_time, 2)
                         # Median time of one single-row prediction, as /predict does it.
@@ -608,10 +661,12 @@ def train_model(
                             timings.append((time.perf_counter() - t0) * 1000)
                         metrics['inference_latency_ms'] = round(sorted(timings)[25], 3)
 
-                        # Log to MLflow
+                        # Log to MLflow (untouched final_test as primary metrics + explicit prefixes)
                         mlflow.log_params(candidate['params'])
                         mlflow.log_metrics(metrics)
                         mlflow.log_metrics({f"val_{k}": v for k, v in val_metrics.items()})
+                        mlflow.log_metrics({f"gate_{k}": v for k, v in gate_metrics.items()})
+                        mlflow.log_metrics({f"final_test_{k}": v for k, v in metrics.items() if k in ('accuracy', 'precision', 'recall', 'f1_score', 'roc_auc')})
                         mlflow.set_tag("model_type", name)
 
                         # Log model artifact with explicit float64 signature matching serving
@@ -636,6 +691,7 @@ def train_model(
                             'name': name,
                             'model': model,
                             'metrics': metrics,
+                            'gate_metrics': gate_metrics,
                             'val_metrics': val_metrics,
                             'run_id': child_run.info.run_id,
                             'flavor': candidate['flavor'],
@@ -644,8 +700,8 @@ def train_model(
 
                         logger.info(
                             f"{name} — val_f1={val_metrics['f1_score']:.4f} | "
-                            f"test_f1={metrics['f1_score']:.4f} | "
-                            f"test_acc={metrics['accuracy']:.4f} | "
+                            f"gate_f1={gate_metrics['f1_score']:.4f} | "
+                            f"final_test_f1={metrics['f1_score']:.4f} | "
                             f"time={train_time:.1f}s"
                         )
 
@@ -711,12 +767,13 @@ def train_model(
                 client.set_model_version_tag(model_name, mv.version, "retrain_reason", retrain_reason)
 
                 gate = champion_challenger_gate(
-                    client, model_name, challenger_metrics=champion['metrics'],
-                    X_test=X_test, y_test=y_test,
+                    client, model_name, challenger_gate_metrics=champion['gate_metrics'],
+                    X_gate=X_gate, y_gate=y_gate,
                 )
-                for k in ('decision', 'reason', 'incumbent_version', 'incumbent_test_f1', 'challenger_test_f1'):
+                for k in ('decision', 'reason', 'incumbent_version', 'incumbent_gate_f1', 'challenger_gate_f1', 'incumbent_test_f1', 'challenger_test_f1'):
                     if gate.get(k) is not None:
                         client.set_model_version_tag(model_name, mv.version, f"gate_{k}", str(gate[k]))
+                client.set_model_version_tag(model_name, mv.version, "final_test_f1", f"{champion['metrics']['f1_score']:.4f}")
                 mlflow.set_tags({f"gate_{k}": str(v) for k, v in gate.items() if v is not None})
 
                 if gate['promoted']:

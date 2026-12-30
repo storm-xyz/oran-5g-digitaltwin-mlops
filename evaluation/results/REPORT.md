@@ -73,3 +73,9 @@ Generated 2026-12-23T21:49:14.893880+00:00 by `evaluation/evaluate.py`.
 - **T1** — whether the KPIs that do not define the label carry signal about it. This is the honest same-time detection score. **T1b** also drops inter-freq / inter-RAT HO SR, which are components of HOSR; trust T1b if T1 and T1b differ a lot. `isolation_forest` is fit strictly unsupervised (`X` only, no labels).
 - **T2 / T3 / T6** — early warning 1h, 3h, and 6h ahead; training rows whose future label timestamp reaches or crosses the train/test cutoff are purged to prevent label leakage. The model adds value wherever its 95% bootstrap CI over `baseline_rule_at_t` (persistence) lies above 0.
 - `unseen_cell` tests generalisation to cells absent from training, later in time.
+
+## Scientific Claim Boundaries (What Is and Is Not Proven)
+
+1. **Threshold-Rule Fidelity (~99%), Not Independent Ground Truth:** `is_anomaly` is defined by a deterministic KPI threshold rule on **hourly LTE (4G)** counters; `~99.7%` F1 in `T0_circular` (and live serving) only measures agreement with that rule.
+2. **Modest Temporal Early-Warning Value on Seen Cells Only:** At `+1h`, there is **no statistically confirmed gain** over persistence (`+0.0036`, 95% CI `[-0.0032, +0.0108]` includes 0). At `+3h` (`+0.0243`, CI `[+0.0148, +0.0341]`) and `+6h` (`+0.0327`, CI `[+0.0196, +0.0471]`) on `temporal` holdout, XGBoost achieves modest, statistically significant gains.
+3. **No Proven Generalisation to Unseen Cells Yet:** On `unseen_cell`, F1 differences (`-0.0039` at `+3h`, `+0.0289` at `+6h`) have 95% CIs (`[-0.0262, +0.0219]` and `[-0.0002, +0.0624]`) that include zero; strong cross-cell generalisation is therefore **not** claimed.

@@ -100,17 +100,21 @@ class BatchPredictionResponse(BaseModel):
 # ===================================================================
 
 class ForecastHorizon(BaseModel):
-    """Prediction for a single time horizon."""
-    horizon_minutes: int
+    """Hourly next-reading KPI projection for a single step horizon."""
+    horizon_steps: int = 1
+    horizon_hours: int = 1
+    horizon_unit: str = "hourly_reading"
     projected_kpis: Dict[str, float] = {}
-    trends_per_minute: Dict[str, float] = {}
+    trends_per_reading: Dict[str, float] = {}
     risk_level: str = "normal"  # normal / low / medium / high / critical
     risk_reasons: List[str] = []
     anomaly_prediction: Optional[Dict[str, Any]] = None
 
 class ForecastResponse(BaseModel):
-    """Forecast response with multiple time horizons."""
+    """Hourly next-reading forecast response (minute-level horizons not claimed on hourly data)."""
     status: str
+    objective: str = "hourly_next_reading_forecast"
+    horizon_unit: str = "hourly_reading"
     generated_at: Optional[str] = None
     data_points_used: int = 0
     horizons: List[ForecastHorizon] = []
