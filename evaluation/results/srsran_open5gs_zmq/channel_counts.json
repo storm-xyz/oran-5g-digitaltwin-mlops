@@ -1,0 +1,101 @@
+{
+  "generated_at": "2026-12-31T21:04:28.870387+00:00",
+  "source_logs_present": {
+    "gnb": true,
+    "ue": true,
+    "ue_stdout": true
+  },
+  "groups": [
+    {
+      "group": "Broadcast & Paging",
+      "channels": [
+        {
+          "channel": "PBCH",
+          "gnb_hits": 1,
+          "ue_hits": 0
+        },
+        {
+          "channel": "SIB1",
+          "gnb_hits": 2,
+          "ue_hits": 4
+        },
+        {
+          "channel": "Paging",
+          "gnb_hits": 2,
+          "ue_hits": 0
+        }
+      ]
+    },
+    {
+      "group": "Random Access (Contention)",
+      "channels": [
+        {
+          "channel": "PRACH",
+          "gnb_hits": 6,
+          "ue_hits": 7
+        },
+        {
+          "channel": "RACH",
+          "gnb_hits": 2,
+          "ue_hits": 7
+        },
+        {
+          "channel": "RAR",
+          "gnb_hits": 1,
+          "ue_hits": 3
+        }
+      ]
+    },
+    {
+      "group": "Control Channels (Signaling)",
+      "channels": [
+        {
+          "channel": "PDCCH",
+          "gnb_hits": 6530,
+          "ue_hits": 1011470
+        },
+        {
+          "channel": "PUCCH",
+          "gnb_hits": 5172,
+          "ue_hits": 8816
+        },
+        {
+          "channel": "SRB0",
+          "gnb_hits": 5,
+          "ue_hits": 4
+        },
+        {
+          "channel": "SRB1",
+          "gnb_hits": 95,
+          "ue_hits": 1586
+        },
+        {
+          "channel": "rrcSetup",
+          "gnb_hits": 2,
+          "ue_hits": 3
+        }
+      ]
+    },
+    {
+      "group": "Traffic Channels (User Data)",
+      "channels": [
+        {
+          "channel": "PDSCH",
+          "gnb_hits": 10714,
+          "ue_hits": 15149
+        },
+        {
+          "channel": "PUSCH",
+          "gnb_hits": 7145,
+          "ue_hits": 2962
+        },
+        {
+          "channel": "DRB",
+          "gnb_hits": 67607,
+          "ue_hits": 81289
+        }
+      ]
+    }
+  ],
+  "note": "Exact substring event counts from captured srsRAN Project gNB + srsUE logs (ZeroMQ virtual RF; 10s ping + iperf3 session)."
+}

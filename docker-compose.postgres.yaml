@@ -1,0 +1,38 @@
+# Optional override: replace MLflow's SQLite backend with PostgreSQL 16.
+# Usage:
+#   docker compose -f docker-compose.yaml -f docker-compose.postgres.yaml up -d
+# Note: existing SQLite runs are NOT auto-migrated; start fresh or export runs first.
+
+volumes:
+  mlflow_postgres_data:
+
+services:
+  mlflow-db:
+    image: postgres:16-alpine
+    container_name: oran-mlflow-db
+    hostname: mlflow-db
+    networks:
+      - oran-net
+    environment:
+      POSTGRES_DB: ${MLFLOW_DB_NAME:-mlflow}
+      POSTGRES_USER: ${MLFLOW_DB_USER:-mlflow}
+      POSTGRES_PASSWORD: ${MLFLOW_DB_PASSWORD:?MLFLOW_DB_PASSWORD must be set when using Postgres override}
+    volumes:
+      - mlflow_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${MLFLOW_DB_USER:-mlflow} -d ${MLFLOW_DB_NAME:-mlflow}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  mlflow:
+    depends_on:
+      mlflow-db:
+        condition: service_healthy
+    command: >
+      sh -c "umask 002 && pip install -q psycopg2-binary && exec mlflow server
+      --backend-store-uri postgresql://${MLFLOW_DB_USER:-mlflow}:${MLFLOW_DB_PASSWORD}@mlflow-db:5432/${MLFLOW_DB_NAME:-mlflow}
+      --default-artifact-root /mlflow/artifacts
+      --host 0.0.0.0
+      --port 5000"

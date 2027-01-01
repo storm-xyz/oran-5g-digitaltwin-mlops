@@ -46,6 +46,8 @@ const HitlConsole = lazy(() => import('./HitlConsole'));
 const CellTopologyMap = lazy(() => import('./CellTopologyMap'));
 const ClosedLoopPanel = lazy(() => import('./ClosedLoopPanel'));
 const ModelBenchmarkArena = lazy(() => import('./ModelBenchmarkArena'));
+const Oran5gLab = lazy(() => import('./Oran5gLab'));
+const SrsRanLivePanel = lazy(() => import('./SrsRanLivePanel'));
 const DataUploadPanel = lazy(() => import('./DataUpload'));
 const ChaosInjectorModal = lazy(() => import('./ChaosInjectorModal'));
 const ReportExportModal = lazy(() => import('./ReportExportModal'));
@@ -59,6 +61,8 @@ const rsrp_status = v => v < -110 ? 'critical' : v < -100 ? 'warning' : 'ok';
 
 const VALID_TABS = new Set([
   'overview',
+  'oran5g',
+  'srsran',
   'copilot',
   'network',
   'topology',
@@ -70,10 +74,16 @@ const VALID_TABS = new Set([
   'cloud',
 ]);
 
+// An injected fault arrives twice: as the POST response and over the WebSocket.
+const prependEvent = (events, event) => [
+  event,
+  ...events.filter((e) => e.cell_id !== event.cell_id || e.timestamp !== event.timestamp),
+].slice(0, 30);
+
 const resolveInitialTab = () => {
   const hash = (window.location.hash || '').replace(/^#/, '').trim();
   if (hash === 'validation') return 'predictions';
-  return VALID_TABS.has(hash) ? hash : 'overview';
+  return VALID_TABS.has(hash) ? hash : 'oran5g';
 };
 
 const PanelFallback = () => (
@@ -89,11 +99,12 @@ export const Dashboard = () => {
 
   // Sync activeTab <-> URL hash
   const setActiveTab = useCallback((tab) => {
-    const next = VALID_TABS.has(tab) ? tab : 'overview';
+    const next = VALID_TABS.has(tab) ? tab : 'oran5g';
     setActiveTabState(next);
     if (window.location.hash !== `#${next}`) {
       window.history.replaceState(null, '', `#${next}`);
     }
+    window.scrollTo({ top: 0, behavior: 'instant' });
   }, []);
 
   useEffect(() => {
@@ -235,7 +246,7 @@ export const Dashboard = () => {
       return;
     }
     if (anomalyEvent.is_anomaly) {
-      setAnomalyHistory((prev) => [anomalyEvent, ...prev].slice(0, 30));
+      setAnomalyHistory((prev) => prependEvent(prev, anomalyEvent));
       setBanner(anomalyEvent);
       if (anomalyEvent.root_cause) {
         setLatestRootCause(anomalyEvent.root_cause);
@@ -357,7 +368,7 @@ export const Dashboard = () => {
         : null;
 
       if (enriched) {
-        setAnomalyHistory((prev) => [enriched, ...prev].slice(0, 30));
+        setAnomalyHistory((prev) => prependEvent(prev, enriched));
         setBanner(enriched);
         if (enriched.root_cause) {
           setLatestRootCause(enriched.root_cause);
@@ -459,8 +470,9 @@ export const Dashboard = () => {
     },
     {
       title: 'Active UEs',
-      value: m.connected_ues != null ? Number(m.connected_ues) : null,
+      value: m.connected_ues != null ? Math.round(Number(m.connected_ues)) : null,
       unit: 'UEs',
+      decimals: 0,
       status: Number(m.connected_ues ?? 0) > 500 ? 'warning' : 'ok',
       minVal: 0,
       maxVal: 700,
@@ -603,6 +615,7 @@ export const Dashboard = () => {
                     color="#0F766E"
                     type="area"
                     unit="%"
+                    error={metricsError}
                   />
                   <MetricsChart
                     title="DL Throughput"
@@ -612,6 +625,7 @@ export const Dashboard = () => {
                     color="#059669"
                     type="area"
                     unit="Mbps"
+                    error={metricsError}
                   />
                   <MetricsChart
                     title="Air Interface Latency"
@@ -621,6 +635,7 @@ export const Dashboard = () => {
                     color="#D97706"
                     type="line"
                     unit="ms"
+                    error={metricsError}
                   />
                   <MetricsChart
                     title="Active Connected UEs"
@@ -630,6 +645,7 @@ export const Dashboard = () => {
                     color="#7C3AED"
                     type="line"
                     unit="UEs"
+                    error={metricsError}
                   />
                 </div>
 
@@ -639,6 +655,28 @@ export const Dashboard = () => {
               </div>
             </section>
 
+          </div>
+        )}
+
+        {/* ═══════════════════════════════════════════════
+            VIEW: 5G O-RAN LAB (Real OAI + USRP SDR Dataset)
+        ═══════════════════════════════════════════════ */}
+        {activeTab === 'oran5g' && (
+          <div role="tabpanel" id="panel-oran5g" aria-labelledby="tab-oran5g">
+            <Suspense fallback={<PanelFallback />}>
+              <Oran5gLab onOpenNrStack={() => setActiveTab('srsran')} />
+            </Suspense>
+          </div>
+        )}
+
+        {/* ═══════════════════════════════════════════════
+            VIEW: 5G NR STACK (srsRAN + Open5GS + srsUE ZMQ)
+        ═══════════════════════════════════════════════ */}
+        {activeTab === 'srsran' && (
+          <div role="tabpanel" id="panel-srsran" aria-labelledby="tab-srsran">
+            <Suspense fallback={<PanelFallback />}>
+              <SrsRanLivePanel />
+            </Suspense>
           </div>
         )}
 
@@ -780,6 +818,7 @@ export const Dashboard = () => {
                   color="#0F766E"
                   type="area"
                   unit="%"
+                  error={metricsError}
                 />
                 <MetricsChart
                   title="Downlink Throughput"
@@ -788,6 +827,7 @@ export const Dashboard = () => {
                   color="#059669"
                   type="area"
                   unit="Mbps"
+                  error={metricsError}
                 />
                 <MetricsChart
                   title="Radio Channel SINR"
@@ -796,6 +836,7 @@ export const Dashboard = () => {
                   color="#2563EB"
                   type="line"
                   unit="dB"
+                  error={metricsError}
                 />
                 <MetricsChart
                   title="Channel Quality (CQI)"
@@ -804,6 +845,7 @@ export const Dashboard = () => {
                   color="#7C3AED"
                   type="line"
                   unit="Index"
+                  error={metricsError}
                 />
               </div>
 

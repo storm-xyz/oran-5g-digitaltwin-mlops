@@ -1,0 +1,34 @@
+# Optional real 5G O-RAN Flow Kafka Replay worker (reuses the existing digital-twin image, zero build).
+# Start alongside the stack:
+#   docker compose -f docker-compose.yaml -f docker-compose.code.yaml -f docker-compose.oran5g.yaml up -d --no-build --pull never
+services:
+  oran5g-replay:
+    image: oran-5g-digitaltwin-mlops-digital-twin:latest
+    container_name: oran-5g-replay
+    command: ["python", "oran5g_replay.py", "--mode", "loop", "--interval", "5.0"]
+    networks:
+      - oran-net
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+      KAFKA_BROKER: kafka:9092
+      KAFKA_5G_TOPIC: ${KAFKA_5G_TOPIC:-oran_5g_flows}
+      FASTAPI_URL: http://fastapi-app:8000
+      API_KEY: ${API_KEY:?API_KEY must be set}
+    volumes:
+      - ./digital_twin:/app:ro
+    depends_on:
+      kafka:
+        condition: service_healthy
+      fastapi-app:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import os,sys,time; p='/tmp/oran5g_replay_heartbeat'; sys.exit(0 if os.path.exists(p) and time.time()-os.path.getmtime(p)<60 else 1)\""]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+    restart: unless-stopped

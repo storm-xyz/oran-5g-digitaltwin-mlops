@@ -1,0 +1,44 @@
+{
+ "generated_at": "2026-12-28T17:14:19.716970+00:00",
+ "single_calls_per_s": 48.8,
+ "live_path_per_s": 1000,
+ "seconds_per_step": 12,
+ "fault_share": 0.2,
+ "steps": [
+  {
+   "offered_per_s": 250,
+   "sent": 3000,
+   "predicted": 3024,
+   "dropped": 0,
+   "incidents_logged": 2394
+  },
+  {
+   "offered_per_s": 500,
+   "sent": 6000,
+   "predicted": 6027,
+   "dropped": 0,
+   "incidents_logged": 2074
+  },
+  {
+   "offered_per_s": 750,
+   "sent": 9000,
+   "predicted": 9027,
+   "dropped": 0,
+   "incidents_logged": 0
+  },
+  {
+   "offered_per_s": 1000,
+   "sent": 12000,
+   "predicted": 12027,
+   "dropped": 0,
+   "incidents_logged": 0
+  },
+  {
+   "offered_per_s": 1500,
+   "sent": 18000,
+   "predicted": 2827,
+   "dropped": 15200,
+   "incidents_logged": 0
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   Cpu,
   CheckCircle2,
@@ -25,11 +25,15 @@ export const ClosedLoopPanel = ({
   const [remediationHistory, setRemediationHistory] = useState([]);
   const [historyError, setHistoryError] = useState(null);
   const [feedback, setFeedback] = useState(null);
+  const lastHistoryFetchRef = useRef(0);
 
   const rca = anomalyEvent?.rca_info || latestRcaInfo || null;
   const action = rca?.mitigation_action || {};
 
+  // Throttle automatic history polling on high-frequency anomaly events
   useEffect(() => {
+    if (Date.now() - lastHistoryFetchRef.current < 10000) return;
+    lastHistoryFetchRef.current = Date.now();
     let active = true;
     apiGet('/api/ric/remediations', { timeout: 10000 })
       .then((data) => {
@@ -90,7 +94,7 @@ export const ClosedLoopPanel = ({
               <span>O-RAN Near-RT RIC Closed-Loop Controller (xApp Layer)</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#1C1917]">
-              Autonomous Self-Healing &amp; Traffic Steering Engine
+              Closed-Loop Decision Simulation (no RAN attached)
             </h2>
             <p className="text-xs sm:text-sm text-[#57534E] max-w-2xl leading-relaxed">
               The Near-RT RIC is simulated: it takes the replayed telemetry, evaluates ML anomaly predictions, diagnoses root cause via RCA + SHAP, and simulates the corrective xApp policy.
@@ -153,7 +157,7 @@ export const ClosedLoopPanel = ({
               <div className="flex items-center justify-between gap-2">
                 <span className="text-xs font-bold text-[#1C1917]">{rca.name_en}</span>
                 <span className="text-xs font-mono font-bold text-[#0F766E] shrink-0">
-                  {Math.round((rca.confidence || 0.85) * 100)}% Confidence
+                  {Math.round((rca.confidence || 0.85) * 100)}% RCA Match
                 </span>
               </div>
 
@@ -278,7 +282,7 @@ export const ClosedLoopPanel = ({
                 ) : (
                   <>
                     <Zap className="w-4 h-4 fill-white" />
-                    <span>Execute Self-Healing Action</span>
+                    <span>Run Simulated Action</span>
                   </>
                 )}
               </button>
@@ -305,7 +309,7 @@ export const ClosedLoopPanel = ({
           </div>
         ) : remediationHistory.length === 0 ? (
           <div className="py-8 text-center text-[#57534E] text-xs">
-            No closed-loop actions executed yet. Trigger a chaos anomaly and apply self-healing to see real-time logs.
+            No closed-loop actions executed yet. Trigger a chaos anomaly and run the simulated action to see real-time logs.
           </div>
         ) : (
           <div className="overflow-x-auto">
@@ -332,13 +336,43 @@ export const ClosedLoopPanel = ({
                     </td>
                     <td className="py-2.5 text-[#57534E] font-medium">{item.action_type}</td>
                     <td className="py-2.5">
-                      <span className="inline-flex items-center gap-1 text-[#059669] font-bold">
-                        <CheckCircle2 className="w-3.5 h-3.5" />
-                        <span>Recovered (simulated)</span>
+                      <span className="inline-flex flex-wrap items-center gap-1.5">
+                        {item.status === 'remediated_successfully' ? (
+                          <span className="inline-flex items-center gap-1 text-[#059669] font-bold">
+                            <CheckCircle2 className="w-3.5 h-3.5" />
+                            <span>Recovered (simulated)</span>
+                          </span>
+                        ) : (
+                          <span className="font-bold text-[#B91C1C]">
+                            {item.status === 'not_recovered' ? 'Did not recover' : 'Not measured'}
+                          </span>
+                        )}
+                        {item.outcome?.escalated && (
+                          <span className="px-1.5 py-0.5 rounded bg-[#FFFBEB] text-[#92400E] border border-[#FDE68A] text-[10px] font-mono font-bold">
+                            Stage-2 ({item.outcome.attempts}x)
+                          </span>
+                        )}
                       </span>
+                      {item.outcome?.escalated && item.outcome?.attempt1_after && (
+                        <div className="mt-1.5 p-2 rounded-lg bg-[#FAF8F5] border border-[#E7E2D8] text-[10px] font-mono text-[#57534E] space-y-0.5">
+                          <div className="font-bold text-[#92400E]">
+                            Attempt 1 ({item.outcome.attempt1_status === 'remediated_successfully' ? 'recovered' : item.outcome.attempt1_status === 'not_recovered' ? 'not recovered' : 'no feedback'}) → Stage-2:
+                          </div>
+                          <div className="flex flex-wrap gap-x-2.5 gap-y-0.5">
+                            {['sinr_avg', 'prb_util_dl', 'latency_ms', 'rsrp_avg', 'kpi_dcr']
+                              .filter((k) => item.outcome.attempt1_after[k] != null && item.outcome.after?.[k] != null && item.outcome.attempt1_after[k] !== item.outcome.after[k])
+                              .map((k) => (
+                                <span key={k}>
+                                  <span className="text-[#1C1917] font-semibold">{k}:</span>{' '}
+                                  {Number(item.outcome.attempt1_after[k]).toFixed(1)} → {Number(item.outcome.after[k]).toFixed(1)}
+                                </span>
+                              ))}
+                          </div>
+                        </div>
+                      )}
                     </td>
                     <td className="py-2.5 font-mono text-[#57534E] text-[11px]">
-                      {item.timestamp ? new Date(item.timestamp).toLocaleTimeString() : '—'}
+                      {item.timestamp ? new Date(item.timestamp).toLocaleTimeString('en-US') : '—'}
                     </td>
                   </tr>
                 ))}

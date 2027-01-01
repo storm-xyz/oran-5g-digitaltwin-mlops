@@ -40,7 +40,8 @@ export const MetricsChart = ({
   dataKey,
   color = '#0F766E',
   type = 'line',
-  unit = ''
+  unit = '',
+  error = null
 }) => {
   const uid = useId().replace(/:/g, '');
   const gradId = `grad-${uid}-${dataKey}`;
@@ -60,9 +61,19 @@ export const MetricsChart = ({
       </div>
 
       {isEmpty ? (
-        <div className="flex flex-col items-center justify-center h-48 gap-2 text-[#57534E] text-xs font-mono">
-          <div className="w-6 h-6 rounded-full border-2 border-[#0F766E] border-t-transparent animate-spin" />
-          <span>Awaiting live telemetry stream...</span>
+        <div className="flex flex-col items-center justify-center h-48 gap-2 text-center px-3 text-xs font-mono">
+          {error ? (
+            <>
+              <AlertTriangle className="w-5 h-5 text-[#E11D48]" />
+              <span className="text-[#9F1239] font-bold">Telemetry stream error</span>
+              <span className="text-[11px] text-[#57534E]">{String(error)}</span>
+            </>
+          ) : (
+            <>
+              <div className="w-6 h-6 rounded-full border-2 border-[#0F766E] border-t-transparent animate-spin" />
+              <span className="text-[#57534E]">Awaiting live telemetry stream...</span>
+            </>
+          )}
         </div>
       ) : (
         <ResponsiveContainer width="100%" height={190}>
@@ -154,7 +165,7 @@ export const AnomalyFeed = ({ anomalies = [] }) => (
             <div key={`${a.cell_id}-${a.timestamp}-${idx}`} className="p-3.5 rounded-xl bg-[#FFF1F2] border border-[#FECDD3] space-y-1.5 animate-slide-down">
               <div className="flex items-center justify-between gap-2">
                 <span className="font-bold text-xs truncate" style={{ color: fallbackMeta.color }}>{fallbackMeta.label}</span>
-                <span className="text-[11px] font-mono font-bold text-[#9F1239] shrink-0">{prob}% Conf</span>
+                <span className="text-[11px] font-mono font-bold text-[#9F1239] shrink-0">{prob}% ML Prob</span>
               </div>
               <p className="text-[11px] text-[#881337] leading-snug font-medium line-clamp-2">{fallbackMeta.desc}</p>
 
@@ -170,7 +181,7 @@ export const AnomalyFeed = ({ anomalies = [] }) => (
 
               <div className="flex items-center justify-between text-[11px] font-mono text-[#57534E] pt-1 border-t border-[#FFE4E6]">
                 <span>gNodeB: {a.cell_id || 'Unknown'}</span>
-                <span>{a.timestamp ? new Date(a.timestamp).toLocaleTimeString() : '—'}</span>
+                <span>{a.timestamp ? new Date(a.timestamp).toLocaleTimeString('en-US') : '—'}</span>
               </div>
             </div>
           );
@@ -339,8 +350,8 @@ export const ForecastTimeline = ({ forecast }) => {
         <div className="flex items-center gap-2">
           <TrendingUp className="w-4 h-4 text-[#0F766E]" />
           <div>
-            <h3 className="font-extrabold text-[#1C1917] text-sm">Hourly Next-Reading KPI Forecaster</h3>
-            <p className="text-xs text-[#57534E] font-medium">6-reading mean (+1 hourly step; evaluated offline at +1h/+2h/+3h)</p>
+            <h3 className="font-extrabold text-[#1C1917] text-sm">Hourly Next-Reading Forecast</h3>
+            <p className="text-xs text-[#57534E] font-medium">Mean of the last 6 readings; minute-level accuracy is not validated</p>
           </div>
         </div>
         <span className="text-xs font-mono text-[#57534E] font-semibold">
@@ -367,7 +378,7 @@ export const ForecastTimeline = ({ forecast }) => {
             return (
               <div key={h.horizon_steps} className={`p-4 rounded-xl border ${theme.border} ${theme.bg} space-y-2 flex flex-col justify-between`}>
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono font-bold text-[#57534E]">NEXT HOURLY READING (+1H) · {forecast.cell_id}</span>
+                  <span className="text-xs font-mono font-bold text-[#57534E]">NEXT READING · {forecast.cell_id}</span>
                   <span className={`text-xs font-bold font-mono ${theme.text}`}>{theme.label}</span>
                 </div>
 

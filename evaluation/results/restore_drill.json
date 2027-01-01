@@ -1,0 +1,38 @@
+{
+ "backup": "20261230_225023",
+ "backup_created": "2026-12-30T20:50:23Z",
+ "seconds": 23,
+ "passed": true,
+ "checks": [
+  {
+   "check": "files unchanged since the backup (sha256)",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "check": "mlflow.db opens and has every row",
+   "passed": true,
+   "detail": "{\"model_versions\": 151, \"runs\": 607}"
+  },
+  {
+   "check": "app.db opens and has every row",
+   "passed": true,
+   "detail": "{\"events\": 6742, \"users\": 1, \"audit\": 649}"
+  },
+  {
+   "check": "grafana.db opens and has every row",
+   "passed": true,
+   "detail": "{\"dashboard\": 3, \"data_source\": 2}"
+  },
+  {
+   "check": "the champion model loads from the restored files",
+   "passed": true,
+   "detail": "PyFuncModel"
+  },
+  {
+   "check": "InfluxDB restores every reading",
+   "passed": true,
+   "detail": "252855 rows"
+  }
+ ]
+}

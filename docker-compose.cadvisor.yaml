@@ -1,0 +1,24 @@
+# Optional Linux-host override: adds cAdvisor container CPU/RAM/network metrics.
+# Note: cAdvisor requires Linux cgroup mounts that are restricted on Windows Docker Desktop.
+# Usage (Linux / Azure VM):
+#   docker compose -f docker-compose.yaml -f docker-compose.cadvisor.yaml up -d
+
+services:
+  cadvisor:
+    image: gcr.io/cadvisor/cadvisor:v0.49.1
+    container_name: oran-cadvisor
+    hostname: cadvisor
+    networks:
+      - oran-net
+    ports:
+      - "${BIND_ADDR:-127.0.0.1}:8080:8080"
+    volumes:
+      - /:/rootfs:ro
+      - /var/run:/var/run:ro
+      - /sys:/sys:ro
+      - /var/lib/docker/:/var/lib/docker:ro
+    deploy:
+      resources:
+        limits:
+          memory: 256M
+    restart: unless-stopped

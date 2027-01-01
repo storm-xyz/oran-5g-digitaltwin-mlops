@@ -1,0 +1,127 @@
+apiVersion: 1
+
+groups:
+  - orgId: 1
+    name: oran_platform_alerts
+    folder: ORAN Alerts
+    interval: 30s
+    rules:
+      - uid: oran_fastapi_down
+        title: FastAPI Target Down
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: prometheus
+            model:
+              expr: up{job="oran-fastapi"}
+              refId: A
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              type: reduce
+              expression: A
+              reducer: last
+              refId: B
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator: { params: [1], type: lt }
+              refId: C
+        for: 1m
+        labels: { severity: critical, service: fastapi-app }
+        annotations:
+          summary: "FastAPI /metrics scrape target is down"
+
+      - uid: oran_model_not_loaded
+        title: ML Model Not Loaded
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: prometheus
+            model:
+              expr: oran_model_loaded
+              refId: A
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              type: reduce
+              expression: A
+              reducer: last
+              refId: B
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator: { params: [1], type: lt }
+              refId: C
+        for: 2m
+        labels: { severity: warning, service: fastapi-app }
+        annotations:
+          summary: "FastAPI is running on fallback rules (no MLflow model loaded)"
+
+      - uid: oran_high_anomaly_rate
+        title: High Anomaly Rate (5m)
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: prometheus
+            model:
+              expr: rate(oran_predictions_total{outcome="anomaly"}[5m]) / clamp_min(rate(oran_predictions_total[5m]), 0.0001)
+              refId: A
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              type: reduce
+              expression: A
+              reducer: last
+              refId: B
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator: { params: [0.5], type: gt }
+              refId: C
+        for: 2m
+        labels: { severity: warning, service: oran-ai }
+        annotations:
+          summary: "More than 50% of predictions in the last 5 minutes were anomalies"
+
+      - uid: oran_high_predict_latency
+        title: High Prediction Latency (avg 5m > 250ms)
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange: { from: 300, to: 0 }
+            datasourceUid: prometheus
+            model:
+              expr: rate(oran_prediction_latency_seconds_sum[5m]) / clamp_min(rate(oran_prediction_latency_seconds_count[5m]), 0.0001)
+              refId: A
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              type: reduce
+              expression: A
+              reducer: last
+              refId: B
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator: { params: [0.25], type: gt }
+              refId: C
+        for: 2m
+        labels: { severity: warning, service: fastapi-app }
+        annotations:
+          summary: "Average /predict latency exceeded 250ms over 5 minutes"

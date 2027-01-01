@@ -1,0 +1,106 @@
+{
+ "generated_at": "2026-12-30T19:49:02.311844+00:00",
+ "simulated": true,
+ "data_source": "digital_twin/ran_simulator.py assumed equations",
+ "disclaimer": "SIMULATED ONLY: fault severities and control gains are engineering assumptions, NOT real tower or commercial RAN measurements.",
+ "episodes_per_cell": 300,
+ "faults": {
+  "congestion": {
+   "diagnosed": 1.0,
+   "recovered_by": {
+    "congestion": 0.6933333333333334,
+    "interference": 0.0,
+    "coverage_hole": 0.0,
+    "latency_storm": 0.0,
+    "call_drop_wave": 0.0
+   }
+  },
+  "interference": {
+   "diagnosed": 1.0,
+   "recovered_by": {
+    "congestion": 0.0,
+    "interference": 0.84,
+    "coverage_hole": 0.0,
+    "latency_storm": 0.0,
+    "call_drop_wave": 0.0
+   }
+  },
+  "coverage_hole": {
+   "diagnosed": 1.0,
+   "recovered_by": {
+    "congestion": 0.0,
+    "interference": 0.0,
+    "coverage_hole": 0.43,
+    "latency_storm": 0.0,
+    "call_drop_wave": 0.0
+   }
+  },
+  "latency_storm": {
+   "diagnosed": 1.0,
+   "recovered_by": {
+    "congestion": 0.0,
+    "interference": 0.0,
+    "coverage_hole": 0.0,
+    "latency_storm": 1.0,
+    "call_drop_wave": 0.0
+   }
+  },
+  "call_drop_wave": {
+   "diagnosed": 1.0,
+   "recovered_by": {
+    "congestion": 0.0,
+    "interference": 0.0,
+    "coverage_hole": 0.0,
+    "latency_storm": 0.0,
+    "call_drop_wave": 1.0
+   }
+  }
+ },
+ "with_stage2_escalation": {
+  "congestion": {
+   "recovered_by": {
+    "congestion": 1.0,
+    "interference": 0.0,
+    "coverage_hole": 0.0,
+    "latency_storm": 0.0,
+    "call_drop_wave": 0.0
+   }
+  },
+  "interference": {
+   "recovered_by": {
+    "congestion": 0.0,
+    "interference": 1.0,
+    "coverage_hole": 0.0,
+    "latency_storm": 0.0,
+    "call_drop_wave": 0.0
+   }
+  },
+  "coverage_hole": {
+   "recovered_by": {
+    "congestion": 0.0,
+    "interference": 0.0,
+    "coverage_hole": 0.7633333333333333,
+    "latency_storm": 0.0,
+    "call_drop_wave": 0.0
+   }
+  },
+  "latency_storm": {
+   "recovered_by": {
+    "congestion": 0.0,
+    "interference": 0.0,
+    "coverage_hole": 0.0,
+    "latency_storm": 1.0,
+    "call_drop_wave": 0.0
+   }
+  },
+  "call_drop_wave": {
+   "recovered_by": {
+    "congestion": 0.0,
+    "interference": 0.0,
+    "coverage_hole": 0.0,
+    "latency_storm": 0.0,
+    "call_drop_wave": 1.0
+   }
+  }
+ }
+}

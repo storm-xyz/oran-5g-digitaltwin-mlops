@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in · O-RAN 5G Digital Twin</title><link rel="stylesheet" href="/pages/page.css">
+<style>main{max-width:380px;margin:12vh auto 0;padding:0 16px}form>div{margin:0 0 16px}input,button{width:100%}#error{min-height:24px;margin:12px 0 0}</style></head>
+<body><main><section>
+<h1>Sign in</h1><p class="muted">O-RAN 5G Digital Twin</p>
+<form id="form">
+<div><label for="username">Username</label><input id="username" name="username" autocomplete="username" required autofocus></div>
+<div><label for="password">Password</label><input id="password" name="password" type="password" autocomplete="current-password" required></div>
+<button>Sign in</button><p id="error" class="bad" role="alert"></p>
+</form></section></main>
+<script>
+const form = document.getElementById('form'), error = document.getElementById('error');
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+  const button = form.querySelector('button');
+  button.disabled = true; error.textContent = '';
+  try {
+    const answer = await fetch('/api/auth/login', {method: 'POST', headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({username: form.username.value.trim(), password: form.password.value})});
+    if (answer.ok) {
+      const next = new URLSearchParams(location.search).get('next');
+      location.replace(next === '/ops' ? '/ops' : '/');
+      return;
+    }
+    const body = await answer.json().catch(() => ({}));
+    error.textContent = typeof body.detail === 'string' ? body.detail : `Sign-in failed (${answer.status}).`;
+    form.password.select();
+  } catch { error.textContent = 'The server did not answer. Check that it is running, then try again.'; }
+  button.disabled = false;
+});
+</script></body></html>

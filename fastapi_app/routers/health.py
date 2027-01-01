@@ -8,9 +8,11 @@ import psutil
 import requests
 from datetime import datetime, timezone
 from fastapi import APIRouter
+from fastapi.responses import PlainTextResponse
 from starlette.concurrency import run_in_threadpool
 from schemas import HealthResponse, SystemMetricsResponse
 from core.config import INFLUXDB_URL, KAFKA_BROKER, MLFLOW_TRACKING_URI
+from core.prom_metrics import render_prometheus_metrics
 from core.state import model_manager, startup_time, request_latencies, recent_verdicts, state_lock
 from core.websocket_manager import ws_manager
 
@@ -118,6 +120,20 @@ async def api_system_metrics():
         }
 
 
+@router.get('/metrics', include_in_schema=False)
+async def prometheus_metrics():
+    """Prometheus text-format scrape endpoint (internal monitoring only)."""
+    uptime_seconds = (datetime.now(timezone.utc) - startup_time).total_seconds()
+    body = render_prometheus_metrics(
+        model_loaded=model_manager.is_loaded,
+        model_version=str(model_manager.model_version or "none"),
+        model_type=str(model_manager.model_type or "Rule-Based"),
+        ws_connections=len(ws_manager.active_connections),
+        uptime_seconds=uptime_seconds,
+    )
+    return PlainTextResponse(content=body, media_type="text/plain; version=0.0.4; charset=utf-8")
+
+
 @router.get('/')
 async def root():
     """Root info endpoint."""
@@ -126,12 +142,13 @@ async def root():
         "features": [
             "AutoML (XGBoost + LightGBM + CatBoost)",
             "SHAP Root Cause Analysis",
-            "O-RAN Near-RT RIC Closed-Loop Self-Healing",
+            "Closed-Loop Decision Simulation (no RAN attached)",
             "Chaos Anomaly Injection Simulator",
             "AI Telecom Copilot Bilingual Insights",
-            "5G Network Topology & Geographic Layout",
+            "Schematic Live Cell Topology",
             "Executive Incident Report Generation",
-            "Hourly Next-Reading KPI Forecasting (6-reading mean, validated on +1h/+2h/+3h)"
+            "Hourly Next-Reading Forecast per Cell",
+            "Prometheus /metrics & Grafana Alerting"
         ],
         "docs_url": "/docs"
     }

@@ -1,0 +1,107 @@
+{
+  "title": "O-RAN 5G Security & MLOps (Prometheus)",
+  "uid": "oran-5g-security-mlops",
+  "refresh": "10s",
+  "time": { "from": "now-1h", "to": "now" },
+  "schemaVersion": 38,
+  "tags": ["oran", "5g", "security", "mlops"],
+  "panels": [
+    {
+      "id": 1,
+      "type": "stat",
+      "title": "5G Flows Ingested (Kafka / API)",
+      "gridPos": { "x": 0, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "expr": "sum(oran_5g_stream_ingested_total) or vector(0)", "refId": "A" }],
+      "fieldConfig": { "defaults": { "unit": "short", "color": { "mode": "thresholds" }, "thresholds": { "steps": [{ "color": "blue", "value": null }] } } }
+    },
+    {
+      "id": 2,
+      "type": "stat",
+      "title": "5G Flow Predictions Served",
+      "gridPos": { "x": 6, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "expr": "sum(oran_5g_predictions_total) or vector(0)", "refId": "A" }],
+      "fieldConfig": { "defaults": { "unit": "short", "color": { "mode": "thresholds" }, "thresholds": { "steps": [{ "color": "green", "value": null }] } } }
+    },
+    {
+      "id": 3,
+      "type": "gauge",
+      "title": "Latest 5G Ensemble Attack Probability",
+      "gridPos": { "x": 12, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "expr": "oran_5g_last_attack_probability", "refId": "A" }],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "min": 0,
+          "max": 1,
+          "thresholds": {
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "yellow", "value": 0.405 },
+              { "color": "red", "value": 0.7 }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 4,
+      "type": "gauge",
+      "title": "5G Flow PSI/KS Drift Share",
+      "gridPos": { "x": 18, "y": 0, "w": 6, "h": 4 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "expr": "oran_5g_drift_share", "refId": "A" }],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "min": 0,
+          "max": 1,
+          "thresholds": {
+            "steps": [
+              { "color": "green", "value": null },
+              { "color": "orange", "value": 0.3 },
+              { "color": "red", "value": 0.5 }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": 5,
+      "type": "timeseries",
+      "title": "5G Predictions by Category (Total)",
+      "gridPos": { "x": 0, "y": 4, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "expr": "sum by (category) (oran_5g_predictions_total)", "legendFormat": "{{category}}", "refId": "A" }]
+    },
+    {
+      "id": 6,
+      "type": "timeseries",
+      "title": "5G Predictions by Verdict (attack / benign / review)",
+      "gridPos": { "x": 12, "y": 4, "w": 12, "h": 8 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "expr": "sum by (verdict) (oran_5g_predictions_total)", "legendFormat": "{{verdict}}", "refId": "A" }]
+    },
+    {
+      "id": 7,
+      "type": "barchart",
+      "title": "Simulated 5G Security xApp Actions (No Real RAN)",
+      "gridPos": { "x": 0, "y": 12, "w": 12, "h": 7 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [{ "expr": "oran_5g_security_actions_total", "legendFormat": "{{attack_type}} ({{status}})", "refId": "A" }]
+    },
+    {
+      "id": 8,
+      "type": "timeseries",
+      "title": "FastAPI Process RSS & System CPU %",
+      "gridPos": { "x": 12, "y": 12, "w": 12, "h": 7 },
+      "datasource": { "type": "prometheus", "uid": "prometheus" },
+      "targets": [
+        { "expr": "oran_system_cpu_percent", "legendFormat": "CPU %", "refId": "A" },
+        { "expr": "oran_process_memory_rss_bytes / 1048576", "legendFormat": "FastAPI RSS (MB)", "refId": "B" }
+      ]
+    }
+  ]
+}

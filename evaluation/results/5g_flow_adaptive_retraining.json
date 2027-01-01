@@ -1,0 +1,284 @@
+{
+  "generated_at": "2026-12-31T00:02:59.864419+00:00",
+  "elapsed_sec": 26.1,
+  "phases": [
+    "P0_Warmup_Probe",
+    "P1_New_BruteForce",
+    "P2_New_Web",
+    "P3_New_DoS",
+    "P4_New_DDoS",
+    "P5_Mixed_All"
+  ],
+  "summary": {
+    "static": {
+      "total_fits": 1,
+      "mean_macro_f1": 0.6102,
+      "mean_recall": 0.456,
+      "mean_fpr": 0.0229,
+      "mean_roc_auc": 0.9076,
+      "log": [
+        {
+          "phase": "P1_New_BruteForce",
+          "macro_f1": 0.8486,
+          "recall": 0.7425,
+          "fpr": 0.0083,
+          "roc_auc": 0.9624,
+          "retrained_after": false,
+          "reason": "keep"
+        },
+        {
+          "phase": "P2_New_Web",
+          "macro_f1": 0.3285,
+          "recall": 0.0292,
+          "fpr": 0.0107,
+          "roc_auc": 0.8622,
+          "retrained_after": false,
+          "reason": "keep"
+        },
+        {
+          "phase": "P3_New_DoS",
+          "macro_f1": 0.5303,
+          "recall": 0.318,
+          "fpr": 0.0275,
+          "roc_auc": 0.8812,
+          "retrained_after": false,
+          "reason": "keep"
+        },
+        {
+          "phase": "P4_New_DDoS",
+          "macro_f1": 0.7457,
+          "recall": 0.6468,
+          "fpr": 0.0465,
+          "roc_auc": 0.9152,
+          "retrained_after": false,
+          "reason": "keep"
+        },
+        {
+          "phase": "P5_Mixed_All",
+          "macro_f1": 0.5979,
+          "recall": 0.5437,
+          "fpr": 0.0217,
+          "roc_auc": 0.9172,
+          "retrained_after": false,
+          "reason": "keep"
+        }
+      ]
+    },
+    "periodic_2": {
+      "total_fits": 3,
+      "mean_macro_f1": 0.7417,
+      "mean_recall": 0.6415,
+      "mean_fpr": 0.0307,
+      "mean_roc_auc": 0.9429,
+      "log": [
+        {
+          "phase": "P1_New_BruteForce",
+          "macro_f1": 0.8486,
+          "recall": 0.7425,
+          "fpr": 0.0083,
+          "roc_auc": 0.9624,
+          "retrained_after": false,
+          "reason": "keep"
+        },
+        {
+          "phase": "P2_New_Web",
+          "macro_f1": 0.3285,
+          "recall": 0.0292,
+          "fpr": 0.0107,
+          "roc_auc": 0.8622,
+          "retrained_after": true,
+          "reason": "periodic_every_2"
+        },
+        {
+          "phase": "P3_New_DoS",
+          "macro_f1": 0.8926,
+          "recall": 0.8781,
+          "fpr": 0.055,
+          "roc_auc": 0.9735,
+          "retrained_after": false,
+          "reason": "keep"
+        },
+        {
+          "phase": "P4_New_DDoS",
+          "macro_f1": 0.7282,
+          "recall": 0.6265,
+          "fpr": 0.0595,
+          "roc_auc": 0.9239,
+          "retrained_after": true,
+          "reason": "periodic_every_2"
+        },
+        {
+          "phase": "P5_Mixed_All",
+          "macro_f1": 0.9108,
+          "recall": 0.931,
+          "fpr": 0.0198,
+          "roc_auc": 0.9927,
+          "retrained_after": false,
+          "reason": "keep"
+        }
+      ]
+    },
+    "periodic_1": {
+      "total_fits": 6,
+      "mean_macro_f1": 0.8949,
+      "mean_recall": 0.8622,
+      "mean_fpr": 0.0289,
+      "mean_roc_auc": 0.9764,
+      "log": [
+        {
+          "phase": "P1_New_BruteForce",
+          "macro_f1": 0.8486,
+          "recall": 0.7425,
+          "fpr": 0.0083,
+          "roc_auc": 0.9624,
+          "retrained_after": true,
+          "reason": "periodic_every_phase"
+        },
+        {
+          "phase": "P2_New_Web",
+          "macro_f1": 0.9062,
+          "recall": 0.8573,
+          "fpr": 0.0267,
+          "roc_auc": 0.9713,
+          "retrained_after": true,
+          "reason": "periodic_every_phase"
+        },
+        {
+          "phase": "P3_New_DoS",
+          "macro_f1": 0.8926,
+          "recall": 0.8781,
+          "fpr": 0.055,
+          "roc_auc": 0.9735,
+          "retrained_after": true,
+          "reason": "periodic_every_phase"
+        },
+        {
+          "phase": "P4_New_DDoS",
+          "macro_f1": 0.9165,
+          "recall": 0.9019,
+          "fpr": 0.0348,
+          "roc_auc": 0.982,
+          "retrained_after": true,
+          "reason": "periodic_every_phase"
+        },
+        {
+          "phase": "P5_Mixed_All",
+          "macro_f1": 0.9108,
+          "recall": 0.931,
+          "fpr": 0.0198,
+          "roc_auc": 0.9927,
+          "retrained_after": true,
+          "reason": "periodic_every_phase"
+        }
+      ]
+    },
+    "ks_drift": {
+      "total_fits": 4,
+      "mean_macro_f1": 0.7794,
+      "mean_recall": 0.6965,
+      "mean_fpr": 0.0257,
+      "mean_roc_auc": 0.9546,
+      "log": [
+        {
+          "phase": "P1_New_BruteForce",
+          "macro_f1": 0.8486,
+          "recall": 0.7425,
+          "fpr": 0.0083,
+          "roc_auc": 0.9624,
+          "retrained_after": false,
+          "reason": "keep"
+        },
+        {
+          "phase": "P2_New_Web",
+          "macro_f1": 0.3285,
+          "recall": 0.0292,
+          "fpr": 0.0107,
+          "roc_auc": 0.8622,
+          "retrained_after": true,
+          "reason": "ks_drift_12/14"
+        },
+        {
+          "phase": "P3_New_DoS",
+          "macro_f1": 0.8926,
+          "recall": 0.8781,
+          "fpr": 0.055,
+          "roc_auc": 0.9735,
+          "retrained_after": true,
+          "reason": "ks_drift_5/14"
+        },
+        {
+          "phase": "P4_New_DDoS",
+          "macro_f1": 0.9165,
+          "recall": 0.9019,
+          "fpr": 0.0348,
+          "roc_auc": 0.982,
+          "retrained_after": true,
+          "reason": "ks_drift_12/14"
+        },
+        {
+          "phase": "P5_Mixed_All",
+          "macro_f1": 0.9108,
+          "recall": 0.931,
+          "fpr": 0.0198,
+          "roc_auc": 0.9927,
+          "retrained_after": false,
+          "reason": "keep"
+        }
+      ]
+    },
+    "error_trigger": {
+      "total_fits": 4,
+      "mean_macro_f1": 0.8811,
+      "mean_recall": 0.84,
+      "mean_fpr": 0.0268,
+      "mean_roc_auc": 0.9706,
+      "log": [
+        {
+          "phase": "P1_New_BruteForce",
+          "macro_f1": 0.8486,
+          "recall": 0.7425,
+          "fpr": 0.0083,
+          "roc_auc": 0.9624,
+          "retrained_after": true,
+          "reason": "f1_drop_0.146"
+        },
+        {
+          "phase": "P2_New_Web",
+          "macro_f1": 0.9062,
+          "recall": 0.8573,
+          "fpr": 0.0267,
+          "roc_auc": 0.9713,
+          "retrained_after": false,
+          "reason": "keep"
+        },
+        {
+          "phase": "P3_New_DoS",
+          "macro_f1": 0.8234,
+          "recall": 0.7671,
+          "fpr": 0.0442,
+          "roc_auc": 0.9445,
+          "retrained_after": true,
+          "reason": "f1_drop_0.125"
+        },
+        {
+          "phase": "P4_New_DDoS",
+          "macro_f1": 0.9165,
+          "recall": 0.9019,
+          "fpr": 0.0348,
+          "roc_auc": 0.982,
+          "retrained_after": true,
+          "reason": "f1_drop_0.054"
+        },
+        {
+          "phase": "P5_Mixed_All",
+          "macro_f1": 0.9108,
+          "recall": 0.931,
+          "fpr": 0.0198,
+          "roc_auc": 0.9927,
+          "retrained_after": false,
+          "reason": "keep"
+        }
+      ]
+    }
+  }
+}

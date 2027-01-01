@@ -87,7 +87,8 @@ export const KPICard = ({
   minVal = 0,
   maxVal = 100,
   flipped = false,
-  targetLabel
+  targetLabel,
+  decimals = 1
 }) => {
   const hasValue =
     value !== null &&
@@ -115,7 +116,7 @@ export const KPICard = ({
             <p className="text-[11px] font-bold text-[#57534E] uppercase tracking-wider truncate">{title}</p>
             <div className="mt-1 flex items-baseline gap-1">
               <span className={`text-2xl sm:text-3xl font-extrabold font-mono tracking-tight ${hasValue ? 'text-[#1C1917]' : 'text-[#78716C]'}`}>
-                {!hasValue ? '—' : typeof value === 'number' ? value.toFixed(1) : value}
+                {!hasValue ? '—' : typeof value === 'number' ? value.toFixed(decimals) : value}
               </span>
               {hasValue && unit && (
                 <span className="text-xs font-semibold text-[#57534E] font-mono">{unit}</span>
@@ -260,7 +261,7 @@ export const ModelStatusCard = ({ modelInfo, loading }) => {
   const acc = modelInfo?.accuracy != null ? `${(Number(modelInfo.accuracy) * 100).toFixed(1)}%` : '—';
   const f1 = modelInfo?.f1_score != null ? `${(Number(modelInfo.f1_score) * 100).toFixed(1)}%` : '—';
   const runId = modelInfo?.run_id || '—';
-  const retrain = modelInfo?.last_retrain ? new Date(modelInfo.last_retrain).toLocaleString() : '—';
+  const retrain = modelInfo?.last_retrain ? new Date(modelInfo.last_retrain).toLocaleString('en-US') : '—';
   const driftScore = modelInfo?.drift_score != null ? `${(Number(modelInfo.drift_score) * 100).toFixed(1)}%` : '—';
   const driftDetected = Boolean(modelInfo?.drift_detected);
 
@@ -326,12 +327,12 @@ export const StatSummary = ({ totalRecords = 0, anomalyCount = 0, anomalyRate = 
       iconBg: 'bg-[#E6F4F1] border-[#BCE3DB]'
     },
     {
-      label: 'Anomalies Flagged',
+      label: 'Buffered Anomalies',
       value: anomalyCount,
       sub: totalRecords > 0 && Number(anomalyRate) > 0
-        ? `${anomalyRate}% of predictions in window`
+        ? `${anomalyRate}% of window (UI cap 30)`
         : anomalyCount > 0
-        ? `${anomalyCount} buffered events`
+        ? `${anomalyCount} in live buffer (max 30)`
         : 'All cells nominal',
       icon: AlertTriangle,
       color: anomalyCount > 0 ? 'text-[#E11D48]' : 'text-[#059669]',
@@ -488,7 +489,7 @@ export const RetrainingHistoryCard = ({ history = [], engineStats = {} }) => {
                   </strong>
                   {ev.model_type ? ` · ${ev.model_type}` : ''}
                 </span>
-                <span>{ev.timestamp ? new Date(ev.timestamp).toLocaleTimeString() : '—'}</span>
+                <span>{ev.timestamp ? new Date(ev.timestamp).toLocaleTimeString('en-US') : '—'}</span>
               </div>
             </div>
           ))}
@@ -518,7 +519,7 @@ export const DriftScoreCard = ({ driftStatus }) => {
           <Activity className="w-4 h-4 text-[#0284C7]" />
           <h3 className="font-extrabold text-[#1C1917] text-sm">Evidently AI Drift Watcher</h3>
         </div>
-        <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border ${
+        <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold border whitespace-nowrap shrink-0 ${
           !hasCheck
             ? 'bg-[#F5F1EB] text-[#57534E] border-[#DDD5C7]'
             : detected
@@ -551,11 +552,13 @@ export const DriftScoreCard = ({ driftStatus }) => {
           </div>
 
           <div className="space-y-2 pt-2 border-t border-[#EAE5DA]">
-            <p className="text-[11px] font-mono text-[#57534E] font-bold uppercase">Monitored Telecom Features:</p>
+            <p className="text-[11px] font-mono text-[#57534E] font-bold uppercase">
+              Monitored Telecom Features ({detailEntries.length}):
+            </p>
             {detailEntries.length === 0 ? (
               <p className="text-xs text-[#57534E] font-mono">No per-feature breakdown reported.</p>
             ) : (
-              detailEntries.slice(0, 5).map(([feat, val]) => {
+              detailEntries.map(([feat, val]) => {
                 const numericScore = typeof val === 'object' ? Number(val?.drift_score ?? val?.p_value ?? 0) : Number(val);
                 const isShifted = typeof val === 'object' ? Boolean(val?.drift_detected) : numericScore > 0.05;
                 return (

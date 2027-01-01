@@ -2,24 +2,35 @@
 O-RAN 5G Anomaly Detection API
 ================================
 Modular FastAPI application providing 5G telemetry inference, SHAP explanations,
-forecasting, Near-RT RIC closed-loop self-healing, model registry management,
+forecasting, Near-RT RIC closed-loop decision simulation, model registry management,
 and real-time WebSocket streaming.
 """
 
 import logging
 import os
+import time
 import psutil
 from contextlib import asynccontextmanager
-from fastapi import FastAPI
+
+os.environ.setdefault("GIT_PYTHON_REFRESH", "quiet")  # no git in the image; MLflow only warns about it
+
+from fastapi import FastAPI, Request
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from fastapi.middleware.cors import CORSMiddleware
+from starlette.concurrency import run_in_threadpool
 
 from core.config import CORS_ORIGINS, CORS_ALLOW_CREDENTIALS
-from core.prometheus_metrics import setup_prometheus_metrics
-from core.state import model_manager, shap_explainer
+from core.prom_metrics import record_http_request
+from core.security import OPEN_PATHS, identify
+from core.state import load_history, model_manager, shap_explainer
+from core.store import store
 from core.websocket_manager import ws_manager
 from online_features import online_feature_store
 
 from routers import (
+    accounts,
     health,
     predict,
     models,
@@ -27,6 +38,7 @@ from routers import (
     forecast,
     closed_loop,
     metrics,
+    oran5g,
     upload,
     ws,
 )
@@ -55,6 +67,8 @@ async def lifespan(app: FastAPI):
     restored = online_feature_store.restore(FEATURE_SNAPSHOT)
     logger.info(f"Per-cell feature history restored for {restored} cells.")
 
+    load_history()
+
     # Load initial ML model
     success = model_manager.load_model()
     if success:
@@ -64,6 +78,8 @@ async def lifespan(app: FastAPI):
             logger.info("Model and SHAP explainer initialized successfully.")
     else:
         logger.warning("Initial model loading failed. Using fallback rule-based inference until model is trained.")
+
+    await run_in_threadpool(oran5g.sync_with_registry)
 
     yield
 
@@ -80,7 +96,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(
     title='O-RAN 5G Anomaly Detection API',
     version='2.5.0',
-    description='Modular Inference & Digital Twin API for O-RAN 5G MLOps Platform with Closed-Loop RIC, AutoML, SHAP, and Forecasting.',
+    description='Modular Inference & Digital Twin API for O-RAN 5G MLOps Platform with Closed-Loop Decision Simulation, AutoML, SHAP, and Hourly Next-Reading Forecasting.',
     lifespan=lifespan,
 )
 
@@ -93,11 +109,46 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Expose Prometheus metrics at /metrics (kept out of OpenAPI JSON schema so
-# JSON-only OpenAPI route crawlers remain unaffected).
-setup_prometheus_metrics(app)
+
+# High-volume machine traffic; what it finds is in the incident log.
+NOT_AUDITED = {"/predict", "/predict/batch", "/api/ingest", "/api/auth/login", "/api/5g/predict", "/api/5g/stream/ingest"}
+
+
+@app.middleware("http")
+async def require_sign_in(request: Request, call_next):
+    """Refuses anonymous requests and records who changed what."""
+    path = request.url.path
+    caller = await run_in_threadpool(identify, request)
+    if caller is None and path not in OPEN_PATHS and request.method != "OPTIONS":
+        return JSONResponse(status_code=401, content={"detail": "Sign in, or send a valid X-API-Key header"})
+    request.state.caller = caller
+    response = await call_next(request)
+    if caller and request.method not in ("GET", "HEAD", "OPTIONS") and path not in NOT_AUDITED:
+        client = request.headers.get("x-real-ip") or (request.client.host if request.client else None)
+        await run_in_threadpool(store.audit, caller.name, caller.role, f"{request.method} {path}",
+                                request.query_params.get("cell_id"), response.status_code, client)
+    return response
+
+
+@app.middleware("http")
+async def prometheus_http_middleware(request: Request, call_next):
+    t0 = time.monotonic()
+    response = await call_next(request)
+    route = request.scope.get("route")
+    path_label = route.path if route is not None and hasattr(route, "path") else "unmatched"
+    record_http_request(request.method, path_label, response.status_code, time.monotonic() - t0)
+    return response
+
+@app.exception_handler(RequestValidationError)
+async def invalid_request(request: Request, exc: RequestValidationError):
+    """422 without echoing the input: a NaN in it cannot be written as JSON and became a 500."""
+    return JSONResponse(status_code=422, content={"detail": [
+        {"type": e["type"], "loc": list(e["loc"]), "msg": e["msg"]} for e in exc.errors()]})
+
 
 # Register Routers
+app.mount("/pages", StaticFiles(directory=accounts.PAGES), name="pages")
+app.include_router(accounts.router)
 app.include_router(health.router)
 app.include_router(predict.router)
 app.include_router(models.router)
@@ -105,6 +156,7 @@ app.include_router(explain.router)
 app.include_router(forecast.router)
 app.include_router(closed_loop.router)
 app.include_router(metrics.router)
+app.include_router(oran5g.router)
 app.include_router(upload.router)
 app.include_router(ws.router)
 

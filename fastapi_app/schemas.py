@@ -10,7 +10,7 @@ from pydantic import BaseModel, Field, ConfigDict
 from typing import List, Optional, Dict, Any
 
 class CellMetricsInput(BaseModel):
-    cell_id: str
+    cell_id: str = Field(min_length=1, max_length=128)
     gnb_id: str = 'gnb_oran_01'
     prb_util_dl: float = Field(default=40.0, ge=0, le=100, description='DL PRB Utilization %')
     prb_util_ul: float = Field(default=25.0, ge=0, le=100, description='UL PRB Utilization %')
@@ -37,6 +37,7 @@ class CellMetricsInput(BaseModel):
     source_hour: Optional[float] = Field(default=None, ge=0, lt=24, description='Hour of day of the original measurement, for replayed data; overrides the timestamp for the time features.')
 
     model_config = ConfigDict(
+        allow_inf_nan=False,
         json_schema_extra={
             "example": {
                 "cell_id": "ABECOUTA_e1",
@@ -85,7 +86,7 @@ class PredictionResponse(BaseModel):
     root_cause: Optional[RootCauseAnalysis] = None
 
 class BatchPredictionRequest(BaseModel):
-    records: List[CellMetricsInput]
+    records: List[CellMetricsInput] = Field(max_length=10000)
 
 class BatchPredictionResponse(BaseModel):
     model_config = ConfigDict(protected_namespaces=())
@@ -100,21 +101,17 @@ class BatchPredictionResponse(BaseModel):
 # ===================================================================
 
 class ForecastHorizon(BaseModel):
-    """Hourly next-reading KPI projection for a single step horizon."""
-    horizon_steps: int = 1
-    horizon_hours: int = 1
-    horizon_unit: str = "hourly_reading"
+    """Prediction for a single time horizon."""
+    horizon_minutes: int
     projected_kpis: Dict[str, float] = {}
-    trends_per_reading: Dict[str, float] = {}
+    trends_per_minute: Dict[str, float] = {}
     risk_level: str = "normal"  # normal / low / medium / high / critical
     risk_reasons: List[str] = []
     anomaly_prediction: Optional[Dict[str, Any]] = None
 
 class ForecastResponse(BaseModel):
-    """Hourly next-reading forecast response (minute-level horizons not claimed on hourly data)."""
+    """Forecast response with multiple time horizons."""
     status: str
-    objective: str = "hourly_next_reading_forecast"
-    horizon_unit: str = "hourly_reading"
     generated_at: Optional[str] = None
     data_points_used: int = 0
     horizons: List[ForecastHorizon] = []
@@ -208,7 +205,9 @@ class RemediationRequest(BaseModel):
     parameters: Optional[Dict[str, Any]] = None
 
 class RemediationResponse(BaseModel):
-    status: str
+    status: str  # remediated_successfully | not_recovered | no_feedback
+    actor: Optional[str] = None
+    outcome: Optional[Dict[str, Any]] = None  # KPIs measured before and after the action
     cell_id: str
     remediation_id: str
     xapp_executed: str

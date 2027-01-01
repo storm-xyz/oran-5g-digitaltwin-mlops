@@ -5,7 +5,7 @@ Closed-loop self-healing RIC actions, Chaos anomaly injection, and Incident repo
 from datetime import datetime, timezone
 from fastapi import APIRouter, Depends
 
-from core.security import require_api_key
+from core.security import Caller, require_engineer, require_service
 from schemas import (
     ChaosInjectionRequest, ChaosInjectionResponse,
     RemediationRequest, RemediationResponse, IncidentReportResponse
@@ -14,6 +14,7 @@ from rca_engine import CHAOS_PRESETS
 from core.state import (
     recent_remediations, anomaly_history, recent_verdicts, model_manager
 )
+from services.ran_control import commands_after
 from services.remediation_service import (
     execute_chaos_injection, execute_ric_remediation_action
 )
@@ -27,22 +28,28 @@ async def get_chaos_presets():
     return {"presets": CHAOS_PRESETS}
 
 
-@router.post('/api/chaos/inject', response_model=ChaosInjectionResponse, dependencies=[Depends(require_api_key)])
-async def inject_chaos_anomaly(request: ChaosInjectionRequest):
+@router.post('/api/chaos/inject', response_model=ChaosInjectionResponse)
+async def inject_chaos_anomaly(request: ChaosInjectionRequest, caller: Caller = Depends(require_engineer)):
     """
     Injects a live simulated telecom anomaly scenario for interactive demonstration.
     Updates telemetry, evaluates ML inference, runs RCA, and broadcasts via WebSocket.
     """
-    return await execute_chaos_injection(request)
+    return await execute_chaos_injection(request, caller.name)
 
 
-@router.post('/api/ric/remediate', response_model=RemediationResponse, dependencies=[Depends(require_api_key)])
-async def execute_ric_remediation(request: RemediationRequest):
+@router.post('/api/ric/remediate', response_model=RemediationResponse)
+async def execute_ric_remediation(request: RemediationRequest, caller: Caller = Depends(require_engineer)):
     """
-    Simulates an automated O-RAN Near-RT RIC closed-loop self-healing action.
-    Applies remediation parameters, recovers cell telemetry, and broadcasts resolution.
+    Sends the RIC action for a diagnosed fault to the simulated RAN, waits for the
+    readings that follow it, and reports whether the cell really recovered.
     """
-    return await execute_ric_remediation_action(request)
+    return await execute_ric_remediation_action(request, caller.name)
+
+
+@router.get('/api/ran/commands', dependencies=[Depends(require_service)])
+async def ran_commands(after: int = -1):
+    """Commands the simulated RAN has not executed yet (polled by the digital twin)."""
+    return commands_after(after)
 
 
 @router.get('/api/ric/remediations')

@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T21:52:35.858600+00:00",
+  "generated_at": "2026-12-30T22:07:15.167159+00:00",
   "checks": [
     {
       "check": "ingestion running before the test",
@@ -7,7 +7,7 @@
       "detail": ""
     },
     {
-      "check": "oran-mlflow down: /predict keeps serving v34",
+      "check": "oran-mlflow down: /predict keeps serving v150",
       "passed": true,
       "detail": "20/20"
     },
@@ -19,27 +19,27 @@
     {
       "check": "oran-mlflow back: telemetry is stored again",
       "passed": true,
-      "detail": "after ~12s"
+      "detail": "after ~10s"
     },
     {
-      "check": "oran-influxdb down: /predict keeps serving v34",
+      "check": "oran-influxdb down: /predict keeps serving v150",
       "passed": true,
       "detail": "20/20"
     },
     {
       "check": "oran-influxdb back: telemetry is stored again",
       "passed": true,
-      "detail": "after ~12s"
+      "detail": "after ~10s"
     },
     {
-      "check": "oran-kafka down: /predict keeps serving v34",
+      "check": "oran-kafka down: /predict keeps serving v150",
       "passed": true,
       "detail": "20/20"
     },
     {
       "check": "oran-kafka back: telemetry is stored again",
       "passed": true,
-      "detail": "after ~60s"
+      "detail": "after ~20s"
     },
     {
       "check": "reload works after MLflow returned",

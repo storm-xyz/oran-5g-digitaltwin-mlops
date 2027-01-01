@@ -1,0 +1,522 @@
+{
+  "generated_at": "2026-12-31T21:13:30.709181+00:00",
+  "simulator": "5G-LENA v3.1 (ns-3.42 + cttc-lena/nr)",
+  "radio_config": "Band n78 (3.5 GHz), 20 MHz BW, mu=1 (30 kHz SCS), UMi_StreetCanyon + Shadowing",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "honest_disclosure": "15-UE small-packet (64 B) bursts approximate NR scheduler/control-plane contention pressure (PDCCH/PUCCH/SR/grants) inside 5G-LENA discrete-event simulation \u2014 NOT commercial operator MO/MT or Paging PM counters.",
+  "scenarios": {
+    "nr_ch_baseline_2ue": {
+      "description": "2 UEs nominal (2 Mbps each, 1000 B)",
+      "n_seeds": 5,
+      "throughput_mbps": {
+        "mean": 3.142,
+        "sd": 0.57,
+        "ci95": [
+          2.43,
+          3.85
+        ]
+      },
+      "loss_pct": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "delay_ms": {
+        "mean": 6.554,
+        "sd": 0.069,
+        "ci95": [
+          6.47,
+          6.64
+        ]
+      },
+      "attacker_mbps": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "nr_ch_sig_storm_unmitigated": {
+      "description": "16 UEs: 15 small-pkt (64 B) signaling-pressure storm",
+      "n_seeds": 5,
+      "throughput_mbps": {
+        "mean": 1.762,
+        "sd": 0.283,
+        "ci95": [
+          1.41,
+          2.11
+        ]
+      },
+      "loss_pct": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "delay_ms": {
+        "mean": 8.955,
+        "sd": 0.339,
+        "ci95": [
+          8.53,
+          9.38
+        ]
+      },
+      "attacker_mbps": {
+        "mean": 14.908,
+        "sd": 0.405,
+        "ci95": [
+          14.4,
+          15.41
+        ]
+      }
+    },
+    "nr_ch_sig_storm_mitigated_tbf": {
+      "description": "16 UEs: signaling storm + TbfQueueDisc 1.5 Mbps",
+      "n_seeds": 5,
+      "throughput_mbps": {
+        "mean": 1.762,
+        "sd": 0.283,
+        "ci95": [
+          1.41,
+          2.11
+        ]
+      },
+      "loss_pct": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "delay_ms": {
+        "mean": 6.64,
+        "sd": 0.108,
+        "ci95": [
+          6.51,
+          6.77
+        ]
+      },
+      "attacker_mbps": {
+        "mean": 1.496,
+        "sd": 0.004,
+        "ci95": [
+          1.49,
+          1.5
+        ]
+      }
+    },
+    "nr_ch_user_ddos_unmitigated": {
+      "description": "2 UEs: 50 Mbps user-plane flood (1200 B)",
+      "n_seeds": 5,
+      "throughput_mbps": {
+        "mean": 3.114,
+        "sd": 0.61,
+        "ci95": [
+          2.36,
+          3.87
+        ]
+      },
+      "loss_pct": {
+        "mean": 3.578,
+        "sd": 8.0,
+        "ci95": [
+          -6.35,
+          13.51
+        ]
+      },
+      "delay_ms": {
+        "mean": 40.227,
+        "sd": 70.07,
+        "ci95": [
+          -46.76,
+          127.22
+        ]
+      },
+      "attacker_mbps": {
+        "mean": 41.75,
+        "sd": 9.305,
+        "ci95": [
+          30.2,
+          53.3
+        ]
+      }
+    },
+    "nr_ch_user_ddos_mitigated_tbf": {
+      "description": "2 UEs: user-plane flood + TbfQueueDisc 1.5 Mbps",
+      "n_seeds": 5,
+      "throughput_mbps": {
+        "mean": 3.214,
+        "sd": 0.468,
+        "ci95": [
+          2.63,
+          3.79
+        ]
+      },
+      "loss_pct": {
+        "mean": 0.0,
+        "sd": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "delay_ms": {
+        "mean": 6.603,
+        "sd": 0.107,
+        "ci95": [
+          6.47,
+          6.74
+        ]
+      },
+      "attacker_mbps": {
+        "mean": 1.745,
+        "sd": 0.032,
+        "ci95": [
+          1.7,
+          1.78
+        ]
+      }
+    }
+  },
+  "raw": [
+    {
+      "scenario": "nr_ch_baseline_2ue",
+      "seed": 1,
+      "band": "n78_3.5GHz_20MHz_mu1",
+      "ue_dist_m": 200.0,
+      "tx_power_dbm": 30.0,
+      "benign_tx_pkts": 347,
+      "benign_rx_pkts": 347,
+      "benign_throughput_mbps": 2.8537,
+      "benign_loss_pct": 0.0,
+      "benign_mean_delay_ms": 6.5443,
+      "attacker_throughput_mbps": 0.0
+    },
+    {
+      "scenario": "nr_ch_baseline_2ue",
+      "seed": 2,
+      "band": "n78_3.5GHz_20MHz_mu1",
+      "ue_dist_m": 200.0,
+      "tx_power_dbm": 30.0,
+      "benign_tx_pkts": 474,
+      "benign_rx_pkts": 474,
+      "benign_throughput_mbps": 3.8982,
+      "benign_loss_pct": 0.0,
+      "benign_mean_delay_ms": 6.5606,
+      "attacker_throughput_mbps": 0.0
+    },
+    {
+      "scenario": "nr_ch_baseline_2ue",
+      "seed": 3,
+      "band": "n78_3.5GHz_20MHz_mu1",
+      "ue_dist_m": 200.0,
+      "tx_power_dbm": 30.0,
+      "benign_tx_pkts": 381,
+      "benign_rx_pkts": 381,
+      "benign_throughput_mbps": 3.1333,
+      "benign_loss_pct": 0.0,
+      "benign_mean_delay_ms": 6.5917,
+      "attacker_throughput_mbps": 0.0
+    },
+    {
+      "scenario": "nr_ch_baseline_2ue",
+      "seed": 4,
+      "band": "n78_3.5GHz_20MHz_mu1",
+      "ue_dist_m": 200.0,
+      "tx_power_dbm": 30.0,
+      "benign_tx_pkts": 291,
+      "benign_rx_pkts": 291,
+      "benign_throughput_mbps": 2.3932,
+      "benign_loss_pct": 0.0,
+      "benign_mean_delay_ms": 6.6286,
+      "attacker_throughput_mbps": 0.0
+    },
+    {
+      "scenario": "nr_ch_baseline_2ue",
+      "seed": 5,
+      "band": "n78_3.5GHz_20MHz_mu1",
+      "ue_dist_m": 200.0,
+      "tx_power_dbm": 30.0,
+      "benign_tx_pkts": 417,
+      "benign_rx_pkts": 417,
+      "benign_throughput_mbps": 3.4294,
+      "benign_loss_pct": 0.0,
+      "benign_mean_delay_ms": 6.4454,
+      "attacker_throughput_mbps": 0.0
+    },
+    {
+      "scenario": "nr_ch_sig_storm_unmitigated",
+      "seed": 1,
+      "band": "n78_3.5GHz_20MHz_mu1",
+      "ue_dist_m": 200.0,
+      "tx_power_dbm": 30.0,
+      "benign_tx_pkts": 165,
+      "benign_rx_pkts": 165,
+      "benign_throughput_mbps": 1.357,
+      "benign_loss_pct": 0.0,
+      "benign_mean_delay_ms": 9.2342,
+      "attacker_throughput_mbps": 14.3991
+    },
+    {
+      "scenario": "nr_ch_sig_storm_unmitigated",
+      "seed": 2,
+      "band": "n78_3.5GHz_20MHz_mu1",
+      "ue_dist_m": 200.0,
+      "tx_power_dbm": 30.0,
+      "benign_tx_pkts": 242,
+      "benign_rx_pkts": 242,
+      "benign_throughput_mbps": 1.9902,
+      "benign_loss_pct": 0.0,
+      "benign_mean_delay_ms": 9.2751,
+      "attacker_throughput_mbps": 14.9437
+    },
+    {
+      "scenario": "nr_ch_sig_storm_unmitigated",
+      "seed": 3,
+      "band": "n78_3.5GHz_20MHz_mu1",
+      "ue_dist_m": 200.0,
+      "tx_power_dbm": 30.0,
+      "benign_tx_pkts": 234,
+      "benign_rx_pkts": 234,
+      "benign_throughput_mbps": 1.9244,
+      "benign_loss_pct": 0.0,
+      "benign_mean_delay_ms": 8.6171,
+      "attacker_throughput_mbps": 15.523
+    },
+    {
+      "scenario": "nr_ch_sig_storm_unmitigated",
+      "seed": 4,
+      "band": "n78_3.5GHz_20MHz_mu1",
+      "ue_dist_m": 200.0,
+      "tx_power_dbm": 30.0,
+      "benign_tx_pkts": 191,
+      "benign_rx_pkts": 191,
+      "benign_throughput_mbps": 1.5708,
+      "benign_loss_pct": 0.0,
+      "benign_mean_delay_ms": 9.0819,
+      "attacker_throughput_mbps": 14.7723
+    },
+    {
+      "scenario": "nr_ch_sig_storm_unmitigated",
+      "seed": 5,
+      "band": "n78_3.5GHz_20MHz_mu1",
+      "ue_dist_m": 200.0,
+      "tx_power_dbm": 30.0,
+      "benign_tx_pkts": 239,
+      "benign_rx_pkts": 239,
+      "benign_throughput_mbps": 1.9655,
+      "benign_loss_pct": 0.0,
+      "benign_mean_delay_ms": 8.5691,
+      "attacker_throughput_mbps": 14.8996
+    },
+    {
+      "scenario": "nr_ch_sig_storm_mitigated_tbf",
+      "seed": 1,
+      "band": "n78_3.5GHz_20MHz_mu1",
+      "ue_dist_m": 200.0,
+      "tx_power_dbm": 30.0,
+      "benign_tx_pkts": 165,
+      "benign_rx_pkts": 165,
+      "benign_throughput_mbps": 1.357,
+      "benign_loss_pct": 0.0,
+      "benign_mean_delay_ms": 6.7163,
+      "attacker_throughput_mbps": 1.4897
+    },
+    {
+      "scenario": "nr_ch_sig_storm_mitigated_tbf",
+      "seed": 2,
+      "band": "n78_3.5GHz_20MHz_mu1",
+      "ue_dist_m": 200.0,
+      "tx_power_dbm": 30.0,
+      "benign_tx_pkts": 242,
+      "benign_rx_pkts": 242,
+      "benign_throughput_mbps": 1.9902,
+      "benign_loss_pct": 0.0,
+      "benign_mean_delay_ms": 6.7087,
+      "attacker_throughput_mbps": 1.4963
+    },
+    {
+      "scenario": "nr_ch_sig_storm_mitigated_tbf",
+      "seed": 3,
+      "band": "n78_3.5GHz_20MHz_mu1",
+      "ue_dist_m": 200.0,
+      "tx_power_dbm": 30.0,
+      "benign_tx_pkts": 234,
+      "benign_rx_pkts": 234,
+      "benign_throughput_mbps": 1.9244,
+      "benign_loss_pct": 0.0,
+      "benign_mean_delay_ms": 6.5763,
+      "attacker_throughput_mbps": 1.4978
+    },
+    {
+      "scenario": "nr_ch_sig_storm_mitigated_tbf",
+      "seed": 4,
+      "band": "n78_3.5GHz_20MHz_mu1",
+      "ue_dist_m": 200.0,
+      "tx_power_dbm": 30.0,
+      "benign_tx_pkts": 191,
+      "benign_rx_pkts": 191,
+      "benign_throughput_mbps": 1.5708,
+      "benign_loss_pct": 0.0,
+      "benign_mean_delay_ms": 6.4787,
+      "attacker_throughput_mbps": 1.4985
+    },
+    {
+      "scenario": "nr_ch_sig_storm_mitigated_tbf",
+      "seed": 5,
+      "band": "n78_3.5GHz_20MHz_mu1",
+      "ue_dist_m": 200.0,
+      "tx_power_dbm": 30.0,
+      "benign_tx_pkts": 239,
+      "benign_rx_pkts": 239,
+      "benign_throughput_mbps": 1.9655,
+      "benign_loss_pct": 0.0,
+      "benign_mean_delay_ms": 6.7176,
+      "attacker_throughput_mbps": 1.5
+    },
+    {
+      "scenario": "nr_ch_user_ddos_unmitigated",
+      "seed": 1,
+      "band": "n78_3.5GHz_20MHz_mu1",
+      "ue_dist_m": 200.0,
+      "tx_power_dbm": 30.0,
+      "benign_tx_pkts": 318,
+      "benign_rx_pkts": 318,
+      "benign_throughput_mbps": 2.6152,
+      "benign_loss_pct": 0.0,
+      "benign_mean_delay_ms": 10.7352,
+      "attacker_throughput_mbps": 49.0709
+    },
+    {
+      "scenario": "nr_ch_user_ddos_unmitigated",
+      "seed": 2,
+      "band": "n78_3.5GHz_20MHz_mu1",
+      "ue_dist_m": 200.0,
+      "tx_power_dbm": 30.0,
+      "benign_tx_pkts": 427,
+      "benign_rx_pkts": 427,
+      "benign_throughput_mbps": 3.5116,
+      "benign_loss_pct": 0.0,
+      "benign_mean_delay_ms": 11.2464,
+      "attacker_throughput_mbps": 50.6329
+    },
+    {
+      "scenario": "nr_ch_user_ddos_unmitigated",
+      "seed": 3,
+      "band": "n78_3.5GHz_20MHz_mu1",
+      "ue_dist_m": 200.0,
+      "tx_power_dbm": 30.0,
+      "benign_tx_pkts": 426,
+      "benign_rx_pkts": 426,
+      "benign_throughput_mbps": 3.5034,
+      "benign_loss_pct": 0.0,
+      "benign_mean_delay_ms": 6.8142,
+      "attacker_throughput_mbps": 36.673
+    },
+    {
+      "scenario": "nr_ch_user_ddos_unmitigated",
+      "seed": 4,
+      "band": "n78_3.5GHz_20MHz_mu1",
+      "ue_dist_m": 200.0,
+      "tx_power_dbm": 30.0,
+      "benign_tx_pkts": 341,
+      "benign_rx_pkts": 280,
+      "benign_throughput_mbps": 2.3027,
+      "benign_loss_pct": 17.8886,
+      "benign_mean_delay_ms": 165.5151,
+      "attacker_throughput_mbps": 28.244
+    },
+    {
+      "scenario": "nr_ch_user_ddos_unmitigated",
+      "seed": 5,
+      "band": "n78_3.5GHz_20MHz_mu1",
+      "ue_dist_m": 200.0,
+      "tx_power_dbm": 30.0,
+      "benign_tx_pkts": 442,
+      "benign_rx_pkts": 442,
+      "benign_throughput_mbps": 3.635,
+      "benign_loss_pct": 0.0,
+      "benign_mean_delay_ms": 6.822,
+      "attacker_throughput_mbps": 44.1294
+    },
+    {
+      "scenario": "nr_ch_user_ddos_mitigated_tbf",
+      "seed": 1,
+      "band": "n78_3.5GHz_20MHz_mu1",
+      "ue_dist_m": 200.0,
+      "tx_power_dbm": 30.0,
+      "benign_tx_pkts": 318,
+      "benign_rx_pkts": 318,
+      "benign_throughput_mbps": 2.6152,
+      "benign_loss_pct": 0.0,
+      "benign_mean_delay_ms": 6.6277,
+      "attacker_throughput_mbps": 1.7192
+    },
+    {
+      "scenario": "nr_ch_user_ddos_mitigated_tbf",
+      "seed": 2,
+      "band": "n78_3.5GHz_20MHz_mu1",
+      "ue_dist_m": 200.0,
+      "tx_power_dbm": 30.0,
+      "benign_tx_pkts": 427,
+      "benign_rx_pkts": 427,
+      "benign_throughput_mbps": 3.5116,
+      "benign_loss_pct": 0.0,
+      "benign_mean_delay_ms": 6.4568,
+      "attacker_throughput_mbps": 1.7781
+    },
+    {
+      "scenario": "nr_ch_user_ddos_mitigated_tbf",
+      "seed": 3,
+      "band": "n78_3.5GHz_20MHz_mu1",
+      "ue_dist_m": 200.0,
+      "tx_power_dbm": 30.0,
+      "benign_tx_pkts": 426,
+      "benign_rx_pkts": 426,
+      "benign_throughput_mbps": 3.5034,
+      "benign_loss_pct": 0.0,
+      "benign_mean_delay_ms": 6.6134,
+      "attacker_throughput_mbps": 1.7094
+    },
+    {
+      "scenario": "nr_ch_user_ddos_mitigated_tbf",
+      "seed": 4,
+      "band": "n78_3.5GHz_20MHz_mu1",
+      "ue_dist_m": 200.0,
+      "tx_power_dbm": 30.0,
+      "benign_tx_pkts": 341,
+      "benign_rx_pkts": 341,
+      "benign_throughput_mbps": 2.8044,
+      "benign_loss_pct": 0.0,
+      "benign_mean_delay_ms": 6.7533,
+      "attacker_throughput_mbps": 1.7388
+    },
+    {
+      "scenario": "nr_ch_user_ddos_mitigated_tbf",
+      "seed": 5,
+      "band": "n78_3.5GHz_20MHz_mu1",
+      "ue_dist_m": 200.0,
+      "tx_power_dbm": 30.0,
+      "benign_tx_pkts": 442,
+      "benign_rx_pkts": 442,
+      "benign_throughput_mbps": 3.635,
+      "benign_loss_pct": 0.0,
+      "benign_mean_delay_ms": 6.5657,
+      "attacker_throughput_mbps": 1.7781
+    }
+  ]
+}

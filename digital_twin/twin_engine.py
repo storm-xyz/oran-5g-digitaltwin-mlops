@@ -13,6 +13,75 @@ logger = logging.getLogger(__name__)
 DATASET_DELIMITER = ';'
 
 
+def row_to_metrics(row: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """One dataset row as a telemetry reading, stamped with the current time. None if a KPI is not a number."""
+    current_time = datetime.datetime.now(datetime.timezone.utc)
+
+    try:
+        kpi_rrc_sr = float(row.get('KPI_RRC_SR', 99.9) or 99.9)
+        kpi_dcr = float(row.get('KPI_DCR', 0.0) or 0.0)
+        kpi_erab_sr = float(row.get('KPI_ERAB_SR', 99.9) or 99.9)
+        dl_tput = float(row.get('KPI_Thrp_DL_Mbps', 15.0) or 15.0)
+        ul_tput = float(row.get('KPI_Thrp_UL_Mbps', 2.0) or 2.0)
+        kpi_hosr = float(row.get('KPI_HOSR', 100.0) or 100.0)
+        cell_avail = float(row.get('Cell_Availability', 100.0) or 100.0)
+        hosr_interfreq = float(row.get('KPI_HOSR_InterFreq', 100.0) or 100.0)
+        hosr_interrat = float(row.get('KPI_HOSR_InterRAT', 100.0) or 100.0)
+        csfb_sr = float(row.get('CSFB_SR', 100.0) or 100.0)
+    except ValueError:
+        return None
+
+    # Telecom Anomaly Rules
+    is_anomaly = bool(kpi_dcr > 0.05 or kpi_rrc_sr < 99.0 or cell_avail < 99.0 or kpi_hosr < 95.0)
+    anomaly_type = None
+    if cell_avail < 99.0:
+        anomaly_type = 'CELL_OUTAGE'
+    elif kpi_dcr > 0.05:
+        anomaly_type = 'CALL_DROP'
+    elif kpi_rrc_sr < 99.0:
+        anomaly_type = 'RRC_FAILURE'
+    elif kpi_hosr < 95.0:
+        anomaly_type = 'HANDOVER_FAILURE'
+
+    # Hour of day of the original measurement: the model's time features
+    # must describe when the KPIs were measured, not when they are replayed.
+    try:
+        measured = datetime.datetime.fromisoformat(str(row.get('Time', '')).strip())
+        source_hour = measured.hour + measured.minute / 60.0
+    except ValueError:
+        source_hour = None
+
+    return {
+        'timestamp': current_time.isoformat(),
+        'source_hour': source_hour,
+        'cell_id': row.get('Cell_Name', 'cell_001'),
+        'gnb_id': row.get('eNodeB_Name', 'gnb_oran_01'),
+        'kpi_rrc_sr': kpi_rrc_sr,
+        'kpi_dcr': kpi_dcr,
+        'kpi_erab_sr': kpi_erab_sr,
+        'dl_throughput_mbps': dl_tput,
+        'ul_throughput_mbps': ul_tput,
+        'handover_success_rate': kpi_hosr,
+        'kpi_hosr_inter_freq': hosr_interfreq,
+        'kpi_hosr_inter_rat': hosr_interrat,
+        'cell_availability': cell_avail,
+        'csfb_sr': csfb_sr,
+
+        # Smoothly correlated radio KPIs (avoids binary step cliffs)
+        'prb_util_dl': round(float(min(99.0, max(5.0, 95.0 - (dl_tput * 1.8) + random.uniform(-3.0, 3.0)))), 2),
+        'prb_util_ul': round(float(min(95.0, max(3.0, 90.0 - (ul_tput * 4.5) + random.uniform(-2.5, 2.5)))), 2),
+        'cqi_avg': round(float(max(1.0, min(15.0, 5.0 + (kpi_rrc_sr - 90.0) * 0.75 + (dl_tput / 15.0) + random.uniform(-0.8, 0.8)))), 1),
+        'rsrp_avg': round(float(max(-135.0, min(-55.0, -118.0 + (cell_avail - 85.0) * 2.1 + random.uniform(-2.5, 2.5)))), 1),
+        'rsrq_avg': round(float(max(-19.5, min(-3.5, -14.0 + (kpi_rrc_sr - 94.0) * 0.8 + random.uniform(-1.0, 1.0)))), 1),
+        'sinr_avg': round(float(max(-5.0, min(30.0, 3.0 + (kpi_rrc_sr - 92.0) * 1.8 + (dl_tput / 12.0) + random.uniform(-1.5, 1.5)))), 1),
+        'connected_ues': int(max(10, dl_tput * 5 + random.randint(-5, 5))),
+        'latency_ms': round(float(max(5.0, min(200.0, 10.0 + (kpi_dcr * 25.0) + max(0.0, 20.0 - dl_tput) * 0.6 + random.uniform(-1.5, 2.5)))), 1),
+        'packet_loss_rate': round(float(max(0.0, kpi_dcr + random.uniform(0.0, 0.02))), 4),
+        'is_anomaly': is_anomaly,
+        'anomaly_type': anomaly_type
+    }
+
+
 class _RowCursor:
     """
     An independent streaming read position inside the dataset.
@@ -184,71 +253,9 @@ class DatasetReplayer:
             if row is None:
                 continue
 
-            current_time = datetime.datetime.now(datetime.timezone.utc)
-
-            try:
-                kpi_rrc_sr = float(row.get('KPI_RRC_SR', 99.9) or 99.9)
-                kpi_dcr = float(row.get('KPI_DCR', 0.0) or 0.0)
-                kpi_erab_sr = float(row.get('KPI_ERAB_SR', 99.9) or 99.9)
-                dl_tput = float(row.get('KPI_Thrp_DL_Mbps', 15.0) or 15.0)
-                ul_tput = float(row.get('KPI_Thrp_UL_Mbps', 2.0) or 2.0)
-                kpi_hosr = float(row.get('KPI_HOSR', 100.0) or 100.0)
-                cell_avail = float(row.get('Cell_Availability', 100.0) or 100.0)
-                hosr_interfreq = float(row.get('KPI_HOSR_InterFreq', 100.0) or 100.0)
-                hosr_interrat = float(row.get('KPI_HOSR_InterRAT', 100.0) or 100.0)
-                csfb_sr = float(row.get('CSFB_SR', 100.0) or 100.0)
-            except ValueError:
+            cell_metrics = row_to_metrics(row)
+            if cell_metrics is None:
                 continue
-
-            # Telecom Anomaly Rules
-            is_anomaly = bool(kpi_dcr > 0.05 or kpi_rrc_sr < 99.0 or cell_avail < 99.0 or kpi_hosr < 95.0)
-            anomaly_type = None
-            if cell_avail < 99.0:
-                anomaly_type = 'CELL_OUTAGE'
-            elif kpi_dcr > 0.05:
-                anomaly_type = 'CALL_DROP'
-            elif kpi_rrc_sr < 99.0:
-                anomaly_type = 'RRC_FAILURE'
-            elif kpi_hosr < 95.0:
-                anomaly_type = 'HANDOVER_FAILURE'
-
-            # Hour of day of the original measurement: the model's time features
-            # must describe when the KPIs were measured, not when they are replayed.
-            try:
-                measured = datetime.datetime.fromisoformat(str(row.get('Time', '')).strip())
-                source_hour = measured.hour + measured.minute / 60.0
-            except ValueError:
-                source_hour = None
-
-            cell_metrics = {
-                'timestamp': current_time.isoformat(),
-                'source_hour': source_hour,
-                'cell_id': row.get('Cell_Name', 'cell_001'),
-                'gnb_id': row.get('eNodeB_Name', 'gnb_oran_01'),
-                'kpi_rrc_sr': kpi_rrc_sr,
-                'kpi_dcr': kpi_dcr,
-                'kpi_erab_sr': kpi_erab_sr,
-                'dl_throughput_mbps': dl_tput,
-                'ul_throughput_mbps': ul_tput,
-                'handover_success_rate': kpi_hosr,
-                'kpi_hosr_inter_freq': hosr_interfreq,
-                'kpi_hosr_inter_rat': hosr_interrat,
-                'cell_availability': cell_avail,
-                'csfb_sr': csfb_sr,
-
-                # Smoothly correlated radio KPIs (avoids binary step cliffs)
-                'prb_util_dl': round(float(min(99.0, max(5.0, 95.0 - (dl_tput * 1.8) + random.uniform(-3.0, 3.0)))), 2),
-                'prb_util_ul': round(float(min(95.0, max(3.0, 90.0 - (ul_tput * 4.5) + random.uniform(-2.5, 2.5)))), 2),
-                'cqi_avg': round(float(max(1.0, min(15.0, 5.0 + (kpi_rrc_sr - 90.0) * 0.75 + (dl_tput / 15.0) + random.uniform(-0.8, 0.8)))), 1),
-                'rsrp_avg': round(float(max(-135.0, min(-55.0, -118.0 + (cell_avail - 85.0) * 2.1 + random.uniform(-2.5, 2.5)))), 1),
-                'rsrq_avg': round(float(max(-19.5, min(-3.5, -14.0 + (kpi_rrc_sr - 94.0) * 0.8 + random.uniform(-1.0, 1.0)))), 1),
-                'sinr_avg': round(float(max(-5.0, min(30.0, 3.0 + (kpi_rrc_sr - 92.0) * 1.8 + (dl_tput / 12.0) + random.uniform(-1.5, 1.5)))), 1),
-                'connected_ues': int(max(10, dl_tput * 5 + random.randint(-5, 5))),
-                'latency_ms': round(float(max(5.0, min(200.0, 10.0 + (kpi_dcr * 25.0) + max(0.0, 20.0 - dl_tput) * 0.6 + random.uniform(-1.5, 2.5)))), 1),
-                'packet_loss_rate': round(float(max(0.0, kpi_dcr + random.uniform(0.0, 0.02))), 4),
-                'is_anomaly': is_anomaly,
-                'anomaly_type': anomaly_type
-            }
             batch.append(cell_metrics)
         return batch
 

@@ -1,5 +1,5 @@
 """
-Closed-loop experiment on SIMULATED faults, with a no-remediation control.
+Closed-loop DECISION-MAKING simulation on simulated faults, with a no-remediation control.
 
 Each episode: healthy readings, then one fault from digital_twin/anomaly_injector
 with its own random duration. Every faulty reading goes to the live /predict;

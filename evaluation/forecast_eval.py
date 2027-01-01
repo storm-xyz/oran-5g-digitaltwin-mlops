@@ -1,11 +1,11 @@
 """
-Per-cell forecasting error on the real KPIs, per horizon.
+Per-cell error of the hourly next-reading forecast on the real KPIs.
 
-The dataset is hourly, so horizons are 1/2/3 HOURS; minute horizons cannot be
-validated on it. Methods compared:
+The API serves one horizon, the next hourly reading (h = 1). h = 2 and 3 are
+measured only to show how the error grows. Methods compared:
   persistence  last value
-  mean6        mean of the last 6 hours
-  linear6      least-squares trend over the last 6 hours (what forecaster.py does)
+  mean6        mean of the last 6 hours (what forecaster.py serves)
+  linear6      least-squares trend over the last 6 hours
 
     python evaluation/forecast_eval.py [--max-cells 2000]
 """
@@ -64,10 +64,11 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / 'forecast_metrics.json').write_text(json.dumps(rows, indent=2), encoding='utf-8')
 
-    L = ["# Forecasting — per-cell error on real hourly KPIs", "",
+    L = ["# Hourly next-reading forecast — per-cell error on real KPIs", "",
          f"Generated {datetime.now(timezone.utc).isoformat()} by `evaluation/forecast_eval.py` "
          f"({df['cell_id'].nunique()} cells).", "",
-         "Horizons are hours: the data is hourly, so 5/10/15-minute accuracy is **not validated**.", "",
+         "Scope: the project forecasts the **next hourly reading** (h = 1), the only horizon the API serves. "
+         "h = 2 and 3 show how the error grows. The data is hourly, so no shorter horizon is offered or claimed.", "",
          "| KPI | h | persistence MAE / RMSE | mean6 MAE / RMSE | linear6 MAE / RMSE | best (MAE) |",
          "|---|---|---|---|---|---|"]
     for (kpi, h), g in res.groupby(['kpi', 'horizon_h']):

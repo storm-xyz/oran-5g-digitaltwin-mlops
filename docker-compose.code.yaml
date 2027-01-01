@@ -1,0 +1,36 @@
+# Runs the Python code of this folder inside the images you already have: no build
+# and no download. Needed after a code change until the images are rebuilt; without
+# this file the containers run the code baked into the images.
+#
+#   docker compose -f docker-compose.yaml -f docker-compose.code.yaml up -d --no-build --pull never
+services:
+  digital-twin:
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - ./digital_twin:/app:ro
+  live-connector:
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - ./digital_twin:/app:ro
+  nginx:
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+  data-pipeline:
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - ./data_pipeline:/app:ro
+  fastapi-app:
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - ./fastapi_app:/app  # writable: uploaded CSVs are kept in uploaded_data/
+      - ./Lower_Layer_Data.db:/data/Lower_Layer_Data.db:ro
+      - ./evaluation/results:/eval_results:ro
+  mlops-pipeline:
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+    volumes:
+      - ./mlops_pipeline:/app:ro

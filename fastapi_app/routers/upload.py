@@ -3,14 +3,14 @@ Dataset upload and background training status endpoints.
 """
 
 from fastapi import APIRouter, UploadFile, File, Form, BackgroundTasks, Depends
-from core.security import require_api_key
+from core.security import require_admin
 from core.state import upload_status
 from services.upload_service import handle_csv_upload
 
 router = APIRouter(tags=["Dataset Upload & Training"])
 
 
-@router.post('/api/data/upload', dependencies=[Depends(require_api_key)])
+@router.post('/api/data/upload', dependencies=[Depends(require_admin)])
 async def api_data_upload(
     background_tasks: BackgroundTasks,
     file: UploadFile = File(...),

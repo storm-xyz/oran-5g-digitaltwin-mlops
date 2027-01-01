@@ -1,0 +1,2131 @@
+{
+  "generated_at": "2026-12-30T23:07:37.697111+00:00",
+  "simulator": "ns-3.41 (Ubuntu 24.04 libns3-dev 3.41-1.1build1)",
+  "independent_from_ran_simulator": true,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "stochastic_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "scope_disclaimer": "Independent ns-3.41 discrete-event network simulation using official FlowMonitor, TrafficControlHelper (TbfQueueDisc), LteHelper, PointToPointEpcHelper, and LogDistancePropagationLossModel (+ 3GPP sigma=3.5 dB shadow fading, +/-35 m UE jitter, 2 competing UEs, and Exponential On/Off traffic in stochastic mode). Still simulation (LTE/EPC + TBF, NOT 5G NR gNB hardware or a commercial operator network).",
+  "ddos_mitigation": {
+    "summary": {
+      "benign_baseline": {
+        "benign_throughput_mbps": {
+          "mean": 4.107,
+          "sd": 0.0,
+          "ci95": [
+            4.107,
+            4.107
+          ],
+          "min": 4.107,
+          "max": 4.107
+        },
+        "benign_packet_loss_pct": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0
+        },
+        "benign_mean_delay_ms": {
+          "mean": 7.4334,
+          "sd": 0.0,
+          "ci95": [
+            7.4334,
+            7.4334
+          ],
+          "min": 7.4334,
+          "max": 7.4334
+        },
+        "attacker_throughput_mbps": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0
+        },
+        "attacker_packet_loss_pct": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "ddos_unmitigated": {
+        "benign_throughput_mbps": {
+          "mean": 4.107,
+          "sd": 0.0,
+          "ci95": [
+            4.107,
+            4.107
+          ],
+          "min": 4.107,
+          "max": 4.107
+        },
+        "benign_packet_loss_pct": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0
+        },
+        "benign_mean_delay_ms": {
+          "mean": 53.885,
+          "sd": 0.0,
+          "ci95": [
+            53.885,
+            53.885
+          ],
+          "min": 53.885,
+          "max": 53.885
+        },
+        "attacker_throughput_mbps": {
+          "mean": 6.9685,
+          "sd": 0.0,
+          "ci95": [
+            6.9685,
+            6.9685
+          ],
+          "min": 6.9685,
+          "max": 6.9685
+        },
+        "attacker_packet_loss_pct": {
+          "mean": 65.9484,
+          "sd": 0.0,
+          "ci95": [
+            65.9484,
+            65.9484
+          ],
+          "min": 65.9484,
+          "max": 65.9484
+        }
+      },
+      "ddos_mitigated_tbf": {
+        "benign_throughput_mbps": {
+          "mean": 4.107,
+          "sd": 0.0,
+          "ci95": [
+            4.107,
+            4.107
+          ],
+          "min": 4.107,
+          "max": 4.107
+        },
+        "benign_packet_loss_pct": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0
+        },
+        "benign_mean_delay_ms": {
+          "mean": 7.5079,
+          "sd": 0.0,
+          "ci95": [
+            7.5079,
+            7.5079
+          ],
+          "min": 7.5079,
+          "max": 7.5079
+        },
+        "attacker_throughput_mbps": {
+          "mean": 1.5697,
+          "sd": 0.0,
+          "ci95": [
+            1.5697,
+            1.5697
+          ],
+          "min": 1.5697,
+          "max": 1.5697
+        },
+        "attacker_packet_loss_pct": {
+          "mean": 92.3298,
+          "sd": 0.0,
+          "ci95": [
+            92.3298,
+            92.3298
+          ],
+          "min": 92.3298,
+          "max": 92.3298
+        }
+      }
+    },
+    "runs": {
+      "benign_baseline": [
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "benign_baseline",
+          "stochastic": false,
+          "seed": 1,
+          "benign_throughput_mbps": 4.107,
+          "benign_packet_loss_pct": 0.0,
+          "benign_mean_delay_ms": 7.4334,
+          "attacker_throughput_mbps": 0.0,
+          "attacker_packet_loss_pct": 0.0
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "benign_baseline",
+          "stochastic": false,
+          "seed": 2,
+          "benign_throughput_mbps": 4.107,
+          "benign_packet_loss_pct": 0.0,
+          "benign_mean_delay_ms": 7.4334,
+          "attacker_throughput_mbps": 0.0,
+          "attacker_packet_loss_pct": 0.0
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "benign_baseline",
+          "stochastic": false,
+          "seed": 3,
+          "benign_throughput_mbps": 4.107,
+          "benign_packet_loss_pct": 0.0,
+          "benign_mean_delay_ms": 7.4334,
+          "attacker_throughput_mbps": 0.0,
+          "attacker_packet_loss_pct": 0.0
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "benign_baseline",
+          "stochastic": false,
+          "seed": 4,
+          "benign_throughput_mbps": 4.107,
+          "benign_packet_loss_pct": 0.0,
+          "benign_mean_delay_ms": 7.4334,
+          "attacker_throughput_mbps": 0.0,
+          "attacker_packet_loss_pct": 0.0
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "benign_baseline",
+          "stochastic": false,
+          "seed": 5,
+          "benign_throughput_mbps": 4.107,
+          "benign_packet_loss_pct": 0.0,
+          "benign_mean_delay_ms": 7.4334,
+          "attacker_throughput_mbps": 0.0,
+          "attacker_packet_loss_pct": 0.0
+        }
+      ],
+      "ddos_unmitigated": [
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "ddos_unmitigated",
+          "stochastic": false,
+          "seed": 1,
+          "benign_throughput_mbps": 4.107,
+          "benign_packet_loss_pct": 0.0,
+          "benign_mean_delay_ms": 53.885,
+          "attacker_throughput_mbps": 6.9685,
+          "attacker_packet_loss_pct": 65.9484
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "ddos_unmitigated",
+          "stochastic": false,
+          "seed": 2,
+          "benign_throughput_mbps": 4.107,
+          "benign_packet_loss_pct": 0.0,
+          "benign_mean_delay_ms": 53.885,
+          "attacker_throughput_mbps": 6.9685,
+          "attacker_packet_loss_pct": 65.9484
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "ddos_unmitigated",
+          "stochastic": false,
+          "seed": 3,
+          "benign_throughput_mbps": 4.107,
+          "benign_packet_loss_pct": 0.0,
+          "benign_mean_delay_ms": 53.885,
+          "attacker_throughput_mbps": 6.9685,
+          "attacker_packet_loss_pct": 65.9484
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "ddos_unmitigated",
+          "stochastic": false,
+          "seed": 4,
+          "benign_throughput_mbps": 4.107,
+          "benign_packet_loss_pct": 0.0,
+          "benign_mean_delay_ms": 53.885,
+          "attacker_throughput_mbps": 6.9685,
+          "attacker_packet_loss_pct": 65.9484
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "ddos_unmitigated",
+          "stochastic": false,
+          "seed": 5,
+          "benign_throughput_mbps": 4.107,
+          "benign_packet_loss_pct": 0.0,
+          "benign_mean_delay_ms": 53.885,
+          "attacker_throughput_mbps": 6.9685,
+          "attacker_packet_loss_pct": 65.9484
+        }
+      ],
+      "ddos_mitigated_tbf": [
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "ddos_mitigated_tbf",
+          "stochastic": false,
+          "seed": 1,
+          "benign_throughput_mbps": 4.107,
+          "benign_packet_loss_pct": 0.0,
+          "benign_mean_delay_ms": 7.5079,
+          "attacker_throughput_mbps": 1.5697,
+          "attacker_packet_loss_pct": 92.3298
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "ddos_mitigated_tbf",
+          "stochastic": false,
+          "seed": 2,
+          "benign_throughput_mbps": 4.107,
+          "benign_packet_loss_pct": 0.0,
+          "benign_mean_delay_ms": 7.5079,
+          "attacker_throughput_mbps": 1.5697,
+          "attacker_packet_loss_pct": 92.3298
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "ddos_mitigated_tbf",
+          "stochastic": false,
+          "seed": 3,
+          "benign_throughput_mbps": 4.107,
+          "benign_packet_loss_pct": 0.0,
+          "benign_mean_delay_ms": 7.5079,
+          "attacker_throughput_mbps": 1.5697,
+          "attacker_packet_loss_pct": 92.3298
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "ddos_mitigated_tbf",
+          "stochastic": false,
+          "seed": 4,
+          "benign_throughput_mbps": 4.107,
+          "benign_packet_loss_pct": 0.0,
+          "benign_mean_delay_ms": 7.5079,
+          "attacker_throughput_mbps": 1.5697,
+          "attacker_packet_loss_pct": 92.3298
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "ddos_mitigated_tbf",
+          "stochastic": false,
+          "seed": 5,
+          "benign_throughput_mbps": 4.107,
+          "benign_packet_loss_pct": 0.0,
+          "benign_mean_delay_ms": 7.5079,
+          "attacker_throughput_mbps": 1.5697,
+          "attacker_packet_loss_pct": 92.3298
+        }
+      ]
+    }
+  },
+  "ran_power_boost": {
+    "summary": {
+      "nominal_close_ue": {
+        "distance_m": 150.0,
+        "distance_sd_m": 0.0,
+        "enb_tx_power_dbm": 30.0,
+        "dl_throughput_mbps": {
+          "mean": 4.107,
+          "sd": 0.0,
+          "ci95": [
+            4.107,
+            4.107
+          ],
+          "min": 4.107,
+          "max": 4.107
+        },
+        "dl_packet_loss_pct": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0
+        },
+        "dl_mean_delay_ms": {
+          "mean": 5.5838,
+          "sd": 0.0,
+          "ci95": [
+            5.5838,
+            5.5838
+          ],
+          "min": 5.5838,
+          "max": 5.5838
+        }
+      },
+      "degraded_cell_edge": {
+        "distance_m": 450.0,
+        "distance_sd_m": 0.0,
+        "enb_tx_power_dbm": 30.0,
+        "dl_throughput_mbps": {
+          "mean": 3.3706,
+          "sd": 0.0,
+          "ci95": [
+            3.3706,
+            3.3706
+          ],
+          "min": 3.3706,
+          "max": 3.3706
+        },
+        "dl_packet_loss_pct": {
+          "mean": 17.9303,
+          "sd": 0.0,
+          "ci95": [
+            17.9303,
+            17.9303
+          ],
+          "min": 17.9303,
+          "max": 17.9303
+        },
+        "dl_mean_delay_ms": {
+          "mean": 27.9513,
+          "sd": 0.0,
+          "ci95": [
+            27.9513,
+            27.9513
+          ],
+          "min": 27.9513,
+          "max": 27.9513
+        }
+      },
+      "mitigated_power_boost": {
+        "distance_m": 450.0,
+        "distance_sd_m": 0.0,
+        "enb_tx_power_dbm": 36.0,
+        "dl_throughput_mbps": {
+          "mean": 4.107,
+          "sd": 0.0,
+          "ci95": [
+            4.107,
+            4.107
+          ],
+          "min": 4.107,
+          "max": 4.107
+        },
+        "dl_packet_loss_pct": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0
+        },
+        "dl_mean_delay_ms": {
+          "mean": 6.5838,
+          "sd": 0.0,
+          "ci95": [
+            6.5838,
+            6.5838
+          ],
+          "min": 6.5838,
+          "max": 6.5838
+        }
+      },
+      "extreme_edge_boosted": {
+        "distance_m": 1400.0,
+        "distance_sd_m": 0.0,
+        "enb_tx_power_dbm": 36.0,
+        "dl_throughput_mbps": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0
+        },
+        "dl_packet_loss_pct": {
+          "mean": 100.0,
+          "sd": 0.0,
+          "ci95": [
+            100.0,
+            100.0
+          ],
+          "min": 100.0,
+          "max": 100.0
+        },
+        "dl_mean_delay_ms": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    "runs": {
+      "nominal_close_ue": [
+        {
+          "scenario": "ran_power_boost",
+          "mode": "nominal_close_ue",
+          "stochastic": false,
+          "seed": 1,
+          "distance_m": 150.0,
+          "enb_tx_power_dbm": 30.0,
+          "dl_throughput_mbps": 4.107,
+          "dl_packet_loss_pct": 0.0,
+          "dl_mean_delay_ms": 5.5838,
+          "tx_packets": 976,
+          "rx_packets": 976
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "nominal_close_ue",
+          "stochastic": false,
+          "seed": 2,
+          "distance_m": 150.0,
+          "enb_tx_power_dbm": 30.0,
+          "dl_throughput_mbps": 4.107,
+          "dl_packet_loss_pct": 0.0,
+          "dl_mean_delay_ms": 5.5838,
+          "tx_packets": 976,
+          "rx_packets": 976
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "nominal_close_ue",
+          "stochastic": false,
+          "seed": 3,
+          "distance_m": 150.0,
+          "enb_tx_power_dbm": 30.0,
+          "dl_throughput_mbps": 4.107,
+          "dl_packet_loss_pct": 0.0,
+          "dl_mean_delay_ms": 5.5838,
+          "tx_packets": 976,
+          "rx_packets": 976
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "nominal_close_ue",
+          "stochastic": false,
+          "seed": 4,
+          "distance_m": 150.0,
+          "enb_tx_power_dbm": 30.0,
+          "dl_throughput_mbps": 4.107,
+          "dl_packet_loss_pct": 0.0,
+          "dl_mean_delay_ms": 5.5838,
+          "tx_packets": 976,
+          "rx_packets": 976
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "nominal_close_ue",
+          "stochastic": false,
+          "seed": 5,
+          "distance_m": 150.0,
+          "enb_tx_power_dbm": 30.0,
+          "dl_throughput_mbps": 4.107,
+          "dl_packet_loss_pct": 0.0,
+          "dl_mean_delay_ms": 5.5838,
+          "tx_packets": 976,
+          "rx_packets": 976
+        }
+      ],
+      "degraded_cell_edge": [
+        {
+          "scenario": "ran_power_boost",
+          "mode": "degraded_cell_edge",
+          "stochastic": false,
+          "seed": 1,
+          "distance_m": 450.0,
+          "enb_tx_power_dbm": 30.0,
+          "dl_throughput_mbps": 3.3706,
+          "dl_packet_loss_pct": 17.9303,
+          "dl_mean_delay_ms": 27.9513,
+          "tx_packets": 976,
+          "rx_packets": 801
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "degraded_cell_edge",
+          "stochastic": false,
+          "seed": 2,
+          "distance_m": 450.0,
+          "enb_tx_power_dbm": 30.0,
+          "dl_throughput_mbps": 3.3706,
+          "dl_packet_loss_pct": 17.9303,
+          "dl_mean_delay_ms": 27.9513,
+          "tx_packets": 976,
+          "rx_packets": 801
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "degraded_cell_edge",
+          "stochastic": false,
+          "seed": 3,
+          "distance_m": 450.0,
+          "enb_tx_power_dbm": 30.0,
+          "dl_throughput_mbps": 3.3706,
+          "dl_packet_loss_pct": 17.9303,
+          "dl_mean_delay_ms": 27.9513,
+          "tx_packets": 976,
+          "rx_packets": 801
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "degraded_cell_edge",
+          "stochastic": false,
+          "seed": 4,
+          "distance_m": 450.0,
+          "enb_tx_power_dbm": 30.0,
+          "dl_throughput_mbps": 3.3706,
+          "dl_packet_loss_pct": 17.9303,
+          "dl_mean_delay_ms": 27.9513,
+          "tx_packets": 976,
+          "rx_packets": 801
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "degraded_cell_edge",
+          "stochastic": false,
+          "seed": 5,
+          "distance_m": 450.0,
+          "enb_tx_power_dbm": 30.0,
+          "dl_throughput_mbps": 3.3706,
+          "dl_packet_loss_pct": 17.9303,
+          "dl_mean_delay_ms": 27.9513,
+          "tx_packets": 976,
+          "rx_packets": 801
+        }
+      ],
+      "mitigated_power_boost": [
+        {
+          "scenario": "ran_power_boost",
+          "mode": "mitigated_power_boost",
+          "stochastic": false,
+          "seed": 1,
+          "distance_m": 450.0,
+          "enb_tx_power_dbm": 36.0,
+          "dl_throughput_mbps": 4.107,
+          "dl_packet_loss_pct": 0.0,
+          "dl_mean_delay_ms": 6.5838,
+          "tx_packets": 976,
+          "rx_packets": 976
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "mitigated_power_boost",
+          "stochastic": false,
+          "seed": 2,
+          "distance_m": 450.0,
+          "enb_tx_power_dbm": 36.0,
+          "dl_throughput_mbps": 4.107,
+          "dl_packet_loss_pct": 0.0,
+          "dl_mean_delay_ms": 6.5838,
+          "tx_packets": 976,
+          "rx_packets": 976
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "mitigated_power_boost",
+          "stochastic": false,
+          "seed": 3,
+          "distance_m": 450.0,
+          "enb_tx_power_dbm": 36.0,
+          "dl_throughput_mbps": 4.107,
+          "dl_packet_loss_pct": 0.0,
+          "dl_mean_delay_ms": 6.5838,
+          "tx_packets": 976,
+          "rx_packets": 976
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "mitigated_power_boost",
+          "stochastic": false,
+          "seed": 4,
+          "distance_m": 450.0,
+          "enb_tx_power_dbm": 36.0,
+          "dl_throughput_mbps": 4.107,
+          "dl_packet_loss_pct": 0.0,
+          "dl_mean_delay_ms": 6.5838,
+          "tx_packets": 976,
+          "rx_packets": 976
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "mitigated_power_boost",
+          "stochastic": false,
+          "seed": 5,
+          "distance_m": 450.0,
+          "enb_tx_power_dbm": 36.0,
+          "dl_throughput_mbps": 4.107,
+          "dl_packet_loss_pct": 0.0,
+          "dl_mean_delay_ms": 6.5838,
+          "tx_packets": 976,
+          "rx_packets": 976
+        }
+      ],
+      "extreme_edge_boosted": [
+        {
+          "scenario": "ran_power_boost",
+          "mode": "extreme_edge_boosted",
+          "stochastic": false,
+          "seed": 1,
+          "distance_m": 1400.0,
+          "enb_tx_power_dbm": 36.0,
+          "dl_throughput_mbps": 0.0,
+          "dl_packet_loss_pct": 100.0,
+          "dl_mean_delay_ms": 0.0,
+          "tx_packets": 976,
+          "rx_packets": 0
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "extreme_edge_boosted",
+          "stochastic": false,
+          "seed": 2,
+          "distance_m": 1400.0,
+          "enb_tx_power_dbm": 36.0,
+          "dl_throughput_mbps": 0.0,
+          "dl_packet_loss_pct": 100.0,
+          "dl_mean_delay_ms": 0.0,
+          "tx_packets": 976,
+          "rx_packets": 0
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "extreme_edge_boosted",
+          "stochastic": false,
+          "seed": 3,
+          "distance_m": 1400.0,
+          "enb_tx_power_dbm": 36.0,
+          "dl_throughput_mbps": 0.0,
+          "dl_packet_loss_pct": 100.0,
+          "dl_mean_delay_ms": 0.0,
+          "tx_packets": 976,
+          "rx_packets": 0
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "extreme_edge_boosted",
+          "stochastic": false,
+          "seed": 4,
+          "distance_m": 1400.0,
+          "enb_tx_power_dbm": 36.0,
+          "dl_throughput_mbps": 0.0,
+          "dl_packet_loss_pct": 100.0,
+          "dl_mean_delay_ms": 0.0,
+          "tx_packets": 976,
+          "rx_packets": 0
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "extreme_edge_boosted",
+          "stochastic": false,
+          "seed": 5,
+          "distance_m": 1400.0,
+          "enb_tx_power_dbm": 36.0,
+          "dl_throughput_mbps": 0.0,
+          "dl_packet_loss_pct": 100.0,
+          "dl_mean_delay_ms": 0.0,
+          "tx_packets": 976,
+          "rx_packets": 0
+        }
+      ]
+    }
+  },
+  "stochastic_ddos_mitigation": {
+    "summary": {
+      "benign_baseline": {
+        "benign_throughput_mbps": {
+          "mean": 4.2596,
+          "sd": 0.5001,
+          "ci95": [
+            3.9019,
+            4.6173
+          ],
+          "min": 3.5703,
+          "max": 5.001
+        },
+        "benign_packet_loss_pct": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0
+        },
+        "benign_mean_delay_ms": {
+          "mean": 7.095,
+          "sd": 0.0242,
+          "ci95": [
+            7.0777,
+            7.1123
+          ],
+          "min": 7.056,
+          "max": 7.1382
+        },
+        "attacker_throughput_mbps": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0
+        },
+        "attacker_packet_loss_pct": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0
+        }
+      },
+      "ddos_unmitigated": {
+        "benign_throughput_mbps": {
+          "mean": 4.197,
+          "sd": 0.4786,
+          "ci95": [
+            3.8546,
+            4.5393
+          ],
+          "min": 3.5272,
+          "max": 4.9206
+        },
+        "benign_packet_loss_pct": {
+          "mean": 1.4335,
+          "sd": 0.6803,
+          "ci95": [
+            0.9469,
+            1.9201
+          ],
+          "min": 0.7825,
+          "max": 2.7661
+        },
+        "benign_mean_delay_ms": {
+          "mean": 58.9814,
+          "sd": 1.5336,
+          "ci95": [
+            57.8844,
+            60.0784
+          ],
+          "min": 56.8228,
+          "max": 61.4258
+        },
+        "attacker_throughput_mbps": {
+          "mean": 6.6458,
+          "sd": 0.4862,
+          "ci95": [
+            6.298,
+            6.9936
+          ],
+          "min": 6.0581,
+          "max": 7.5448
+        },
+        "attacker_packet_loss_pct": {
+          "mean": 65.1584,
+          "sd": 3.0789,
+          "ci95": [
+            62.956,
+            67.3608
+          ],
+          "min": 59.9034,
+          "max": 69.6158
+        }
+      },
+      "ddos_mitigated_tbf": {
+        "benign_throughput_mbps": {
+          "mean": 4.2596,
+          "sd": 0.5001,
+          "ci95": [
+            3.9019,
+            4.6173
+          ],
+          "min": 3.5703,
+          "max": 5.001
+        },
+        "benign_packet_loss_pct": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0
+        },
+        "benign_mean_delay_ms": {
+          "mean": 7.2352,
+          "sd": 0.0254,
+          "ci95": [
+            7.217,
+            7.2534
+          ],
+          "min": 7.1969,
+          "max": 7.2788
+        },
+        "attacker_throughput_mbps": {
+          "mean": 1.4677,
+          "sd": 0.0591,
+          "ci95": [
+            1.4254,
+            1.51
+          ],
+          "min": 1.3426,
+          "max": 1.5435
+        },
+        "attacker_packet_loss_pct": {
+          "mean": 92.3059,
+          "sd": 0.4998,
+          "ci95": [
+            91.9484,
+            92.6634
+          ],
+          "min": 91.4275,
+          "max": 93.0533
+        }
+      },
+      "false_positive_benign_tbf": {
+        "benign_throughput_mbps": {
+          "mean": 3.2787,
+          "sd": 0.3518,
+          "ci95": [
+            3.0271,
+            3.5303
+          ],
+          "min": 2.71,
+          "max": 3.7292
+        },
+        "benign_packet_loss_pct": {
+          "mean": 22.8809,
+          "sd": 3.5332,
+          "ci95": [
+            20.3536,
+            25.4083
+          ],
+          "min": 16.4292,
+          "max": 28.542
+        },
+        "benign_mean_delay_ms": {
+          "mean": 38.1485,
+          "sd": 5.7782,
+          "ci95": [
+            34.0153,
+            42.2817
+          ],
+          "min": 27.7234,
+          "max": 48.2786
+        },
+        "attacker_throughput_mbps": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0
+        },
+        "attacker_packet_loss_pct": {
+          "mean": 0.0,
+          "sd": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "min": 0.0,
+          "max": 0.0
+        }
+      }
+    },
+    "runs": {
+      "benign_baseline": [
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "benign_baseline",
+          "stochastic": true,
+          "seed": 1,
+          "benign_throughput_mbps": 3.5703,
+          "benign_packet_loss_pct": 0.0,
+          "benign_mean_delay_ms": 7.0917,
+          "attacker_throughput_mbps": 0.0,
+          "attacker_packet_loss_pct": 0.0
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "benign_baseline",
+          "stochastic": true,
+          "seed": 2,
+          "benign_throughput_mbps": 3.7685,
+          "benign_packet_loss_pct": 0.0,
+          "benign_mean_delay_ms": 7.079,
+          "attacker_throughput_mbps": 0.0,
+          "attacker_packet_loss_pct": 0.0
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "benign_baseline",
+          "stochastic": true,
+          "seed": 3,
+          "benign_throughput_mbps": 4.8065,
+          "benign_packet_loss_pct": 0.0,
+          "benign_mean_delay_ms": 7.1382,
+          "attacker_throughput_mbps": 0.0,
+          "attacker_packet_loss_pct": 0.0
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "benign_baseline",
+          "stochastic": true,
+          "seed": 4,
+          "benign_throughput_mbps": 4.6849,
+          "benign_packet_loss_pct": 0.0,
+          "benign_mean_delay_ms": 7.118,
+          "attacker_throughput_mbps": 0.0,
+          "attacker_packet_loss_pct": 0.0
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "benign_baseline",
+          "stochastic": true,
+          "seed": 5,
+          "benign_throughput_mbps": 3.9854,
+          "benign_packet_loss_pct": 0.0,
+          "benign_mean_delay_ms": 7.1005,
+          "attacker_throughput_mbps": 0.0,
+          "attacker_packet_loss_pct": 0.0
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "benign_baseline",
+          "stochastic": true,
+          "seed": 6,
+          "benign_throughput_mbps": 4.5409,
+          "benign_packet_loss_pct": 0.0,
+          "benign_mean_delay_ms": 7.0651,
+          "attacker_throughput_mbps": 0.0,
+          "attacker_packet_loss_pct": 0.0
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "benign_baseline",
+          "stochastic": true,
+          "seed": 7,
+          "benign_throughput_mbps": 4.0172,
+          "benign_packet_loss_pct": 0.0,
+          "benign_mean_delay_ms": 7.105,
+          "attacker_throughput_mbps": 0.0,
+          "attacker_packet_loss_pct": 0.0
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "benign_baseline",
+          "stochastic": true,
+          "seed": 8,
+          "benign_throughput_mbps": 3.7591,
+          "benign_packet_loss_pct": 0.0,
+          "benign_mean_delay_ms": 7.056,
+          "attacker_throughput_mbps": 0.0,
+          "attacker_packet_loss_pct": 0.0
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "benign_baseline",
+          "stochastic": true,
+          "seed": 9,
+          "benign_throughput_mbps": 5.001,
+          "benign_packet_loss_pct": 0.0,
+          "benign_mean_delay_ms": 7.0952,
+          "attacker_throughput_mbps": 0.0,
+          "attacker_packet_loss_pct": 0.0
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "benign_baseline",
+          "stochastic": true,
+          "seed": 10,
+          "benign_throughput_mbps": 4.4624,
+          "benign_packet_loss_pct": 0.0,
+          "benign_mean_delay_ms": 7.1015,
+          "attacker_throughput_mbps": 0.0,
+          "attacker_packet_loss_pct": 0.0
+        }
+      ],
+      "ddos_unmitigated": [
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "ddos_unmitigated",
+          "stochastic": true,
+          "seed": 1,
+          "benign_throughput_mbps": 3.5272,
+          "benign_packet_loss_pct": 1.2048,
+          "benign_mean_delay_ms": 59.366,
+          "attacker_throughput_mbps": 7.5448,
+          "attacker_packet_loss_pct": 64.8495
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "ddos_unmitigated",
+          "stochastic": true,
+          "seed": 2,
+          "benign_throughput_mbps": 3.7348,
+          "benign_packet_loss_pct": 0.8933,
+          "benign_mean_delay_ms": 58.1575,
+          "attacker_throughput_mbps": 6.5886,
+          "attacker_packet_loss_pct": 65.9022
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "ddos_unmitigated",
+          "stochastic": true,
+          "seed": 3,
+          "benign_throughput_mbps": 4.6868,
+          "benign_packet_loss_pct": 2.4903,
+          "benign_mean_delay_ms": 61.4258,
+          "attacker_throughput_mbps": 6.2284,
+          "attacker_packet_loss_pct": 62.9432
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "ddos_unmitigated",
+          "stochastic": true,
+          "seed": 4,
+          "benign_throughput_mbps": 4.6194,
+          "benign_packet_loss_pct": 1.3972,
+          "benign_mean_delay_ms": 59.0734,
+          "attacker_throughput_mbps": 6.3878,
+          "attacker_packet_loss_pct": 69.6158
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "ddos_unmitigated",
+          "stochastic": true,
+          "seed": 5,
+          "benign_throughput_mbps": 3.9349,
+          "benign_packet_loss_pct": 1.267,
+          "benign_mean_delay_ms": 58.6876,
+          "attacker_throughput_mbps": 7.0274,
+          "attacker_packet_loss_pct": 63.3747
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "ddos_unmitigated",
+          "stochastic": true,
+          "seed": 6,
+          "benign_throughput_mbps": 4.5054,
+          "benign_packet_loss_pct": 0.7825,
+          "benign_mean_delay_ms": 57.2976,
+          "attacker_throughput_mbps": 6.2721,
+          "attacker_packet_loss_pct": 68.1167
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "ddos_unmitigated",
+          "stochastic": true,
+          "seed": 7,
+          "benign_throughput_mbps": 3.9798,
+          "benign_packet_loss_pct": 0.9311,
+          "benign_mean_delay_ms": 56.8228,
+          "attacker_throughput_mbps": 6.7087,
+          "attacker_packet_loss_pct": 59.9034
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "ddos_unmitigated",
+          "stochastic": true,
+          "seed": 8,
+          "benign_throughput_mbps": 3.7217,
+          "benign_packet_loss_pct": 0.995,
+          "benign_mean_delay_ms": 57.7964,
+          "attacker_throughput_mbps": 7.2567,
+          "attacker_packet_loss_pct": 64.7021
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "ddos_unmitigated",
+          "stochastic": true,
+          "seed": 9,
+          "benign_throughput_mbps": 4.9206,
+          "benign_packet_loss_pct": 1.6081,
+          "benign_mean_delay_ms": 60.2977,
+          "attacker_throughput_mbps": 6.0581,
+          "attacker_packet_loss_pct": 69.1221
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "ddos_unmitigated",
+          "stochastic": true,
+          "seed": 10,
+          "benign_throughput_mbps": 4.3389,
+          "benign_packet_loss_pct": 2.7661,
+          "benign_mean_delay_ms": 60.8892,
+          "attacker_throughput_mbps": 6.3856,
+          "attacker_packet_loss_pct": 63.0542
+        }
+      ],
+      "ddos_mitigated_tbf": [
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "ddos_mitigated_tbf",
+          "stochastic": true,
+          "seed": 1,
+          "benign_throughput_mbps": 3.5703,
+          "benign_packet_loss_pct": 0.0,
+          "benign_mean_delay_ms": 7.2417,
+          "attacker_throughput_mbps": 1.4911,
+          "attacker_packet_loss_pct": 93.0533
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "ddos_mitigated_tbf",
+          "stochastic": true,
+          "seed": 2,
+          "benign_throughput_mbps": 3.7685,
+          "benign_packet_loss_pct": 0.0,
+          "benign_mean_delay_ms": 7.2342,
+          "attacker_throughput_mbps": 1.4212,
+          "attacker_packet_loss_pct": 92.6449
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "ddos_mitigated_tbf",
+          "stochastic": true,
+          "seed": 3,
+          "benign_throughput_mbps": 4.8065,
+          "benign_packet_loss_pct": 0.0,
+          "benign_mean_delay_ms": 7.2788,
+          "attacker_throughput_mbps": 1.3426,
+          "attacker_packet_loss_pct": 92.0119
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "ddos_mitigated_tbf",
+          "stochastic": true,
+          "seed": 4,
+          "benign_throughput_mbps": 4.6849,
+          "benign_packet_loss_pct": 0.0,
+          "benign_mean_delay_ms": 7.2688,
+          "attacker_throughput_mbps": 1.5435,
+          "attacker_packet_loss_pct": 92.6584
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "ddos_mitigated_tbf",
+          "stochastic": true,
+          "seed": 5,
+          "benign_throughput_mbps": 3.9854,
+          "benign_packet_loss_pct": 0.0,
+          "benign_mean_delay_ms": 7.2165,
+          "attacker_throughput_mbps": 1.5085,
+          "attacker_packet_loss_pct": 92.1379
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "ddos_mitigated_tbf",
+          "stochastic": true,
+          "seed": 6,
+          "benign_throughput_mbps": 4.5409,
+          "benign_packet_loss_pct": 0.0,
+          "benign_mean_delay_ms": 7.2113,
+          "attacker_throughput_mbps": 1.4758,
+          "attacker_packet_loss_pct": 92.4981
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "ddos_mitigated_tbf",
+          "stochastic": true,
+          "seed": 7,
+          "benign_throughput_mbps": 4.0172,
+          "benign_packet_loss_pct": 0.0,
+          "benign_mean_delay_ms": 7.2194,
+          "attacker_throughput_mbps": 1.4343,
+          "attacker_packet_loss_pct": 91.4275
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "ddos_mitigated_tbf",
+          "stochastic": true,
+          "seed": 8,
+          "benign_throughput_mbps": 3.7591,
+          "benign_packet_loss_pct": 0.0,
+          "benign_mean_delay_ms": 7.1969,
+          "attacker_throughput_mbps": 1.5282,
+          "attacker_packet_loss_pct": 92.5666
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "ddos_mitigated_tbf",
+          "stochastic": true,
+          "seed": 9,
+          "benign_throughput_mbps": 5.001,
+          "benign_packet_loss_pct": 0.0,
+          "benign_mean_delay_ms": 7.2452,
+          "attacker_throughput_mbps": 1.4867,
+          "attacker_packet_loss_pct": 92.4224
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "ddos_mitigated_tbf",
+          "stochastic": true,
+          "seed": 10,
+          "benign_throughput_mbps": 4.4624,
+          "benign_packet_loss_pct": 0.0,
+          "benign_mean_delay_ms": 7.2393,
+          "attacker_throughput_mbps": 1.4452,
+          "attacker_packet_loss_pct": 91.6382
+        }
+      ],
+      "false_positive_benign_tbf": [
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "false_positive_benign_tbf",
+          "stochastic": true,
+          "seed": 1,
+          "benign_throughput_mbps": 2.71,
+          "benign_packet_loss_pct": 24.0964,
+          "benign_mean_delay_ms": 41.3934,
+          "attacker_throughput_mbps": 0.0,
+          "attacker_packet_loss_pct": 0.0
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "false_positive_benign_tbf",
+          "stochastic": true,
+          "seed": 2,
+          "benign_throughput_mbps": 3.0728,
+          "benign_packet_loss_pct": 18.4615,
+          "benign_mean_delay_ms": 31.6173,
+          "attacker_throughput_mbps": 0.0,
+          "attacker_packet_loss_pct": 0.0
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "false_positive_benign_tbf",
+          "stochastic": true,
+          "seed": 3,
+          "benign_throughput_mbps": 3.6133,
+          "benign_packet_loss_pct": 24.8249,
+          "benign_mean_delay_ms": 40.7974,
+          "attacker_throughput_mbps": 0.0,
+          "attacker_packet_loss_pct": 0.0
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "false_positive_benign_tbf",
+          "stochastic": true,
+          "seed": 4,
+          "benign_throughput_mbps": 3.5516,
+          "benign_packet_loss_pct": 24.1916,
+          "benign_mean_delay_ms": 38.4354,
+          "attacker_throughput_mbps": 0.0,
+          "attacker_packet_loss_pct": 0.0
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "false_positive_benign_tbf",
+          "stochastic": true,
+          "seed": 5,
+          "benign_throughput_mbps": 3.1308,
+          "benign_packet_loss_pct": 21.4453,
+          "benign_mean_delay_ms": 33.897,
+          "attacker_throughput_mbps": 0.0,
+          "attacker_packet_loss_pct": 0.0
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "false_positive_benign_tbf",
+          "stochastic": true,
+          "seed": 6,
+          "benign_throughput_mbps": 3.2448,
+          "benign_packet_loss_pct": 28.542,
+          "benign_mean_delay_ms": 48.2786,
+          "attacker_throughput_mbps": 0.0,
+          "attacker_packet_loss_pct": 0.0
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "false_positive_benign_tbf",
+          "stochastic": true,
+          "seed": 7,
+          "benign_throughput_mbps": 3.1158,
+          "benign_packet_loss_pct": 22.4395,
+          "benign_mean_delay_ms": 38.7773,
+          "attacker_throughput_mbps": 0.0,
+          "attacker_packet_loss_pct": 0.0
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "false_positive_benign_tbf",
+          "stochastic": true,
+          "seed": 8,
+          "benign_throughput_mbps": 2.9175,
+          "benign_packet_loss_pct": 22.3881,
+          "benign_mean_delay_ms": 39.4702,
+          "attacker_throughput_mbps": 0.0,
+          "attacker_packet_loss_pct": 0.0
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "false_positive_benign_tbf",
+          "stochastic": true,
+          "seed": 9,
+          "benign_throughput_mbps": 3.7012,
+          "benign_packet_loss_pct": 25.991,
+          "benign_mean_delay_ms": 41.0953,
+          "attacker_throughput_mbps": 0.0,
+          "attacker_packet_loss_pct": 0.0
+        },
+        {
+          "scenario": "ddos_mitigation",
+          "mode": "false_positive_benign_tbf",
+          "stochastic": true,
+          "seed": 10,
+          "benign_throughput_mbps": 3.7292,
+          "benign_packet_loss_pct": 16.4292,
+          "benign_mean_delay_ms": 27.7234,
+          "attacker_throughput_mbps": 0.0,
+          "attacker_packet_loss_pct": 0.0
+        }
+      ]
+    }
+  },
+  "stochastic_ran_power_boost": {
+    "summary": {
+      "nominal_close_ue": {
+        "distance_m": 149.7,
+        "distance_sd_m": 21.4,
+        "enb_tx_power_dbm": 30.0,
+        "dl_throughput_mbps": {
+          "mean": 3.6248,
+          "sd": 0.9314,
+          "ci95": [
+            2.9585,
+            4.291
+          ],
+          "min": 1.7716,
+          "max": 4.5867
+        },
+        "dl_packet_loss_pct": {
+          "mean": 8.973,
+          "sd": 13.2321,
+          "ci95": [
+            -0.492,
+            18.4381
+          ],
+          "min": 0.0,
+          "max": 35.6269
+        },
+        "dl_mean_delay_ms": {
+          "mean": 10.546,
+          "sd": 6.77,
+          "ci95": [
+            5.7033,
+            15.3886
+          ],
+          "min": 5.6763,
+          "max": 24.3898
+        }
+      },
+      "degraded_cell_edge": {
+        "distance_m": 449.7,
+        "distance_sd_m": 21.4,
+        "enb_tx_power_dbm": 30.0,
+        "dl_throughput_mbps": {
+          "mean": 1.6731,
+          "sd": 1.1484,
+          "ci95": [
+            0.8516,
+            2.4946
+          ],
+          "min": 0.2062,
+          "max": 4.0691
+        },
+        "dl_packet_loss_pct": {
+          "mean": 57.5233,
+          "sd": 27.0073,
+          "ci95": [
+            38.2048,
+            76.8418
+          ],
+          "min": 7.6409,
+          "max": 95.2519
+        },
+        "dl_mean_delay_ms": {
+          "mean": 76.2819,
+          "sd": 82.5243,
+          "ci95": [
+            17.2516,
+            135.3121
+          ],
+          "min": 11.4501,
+          "max": 270.0862
+        }
+      },
+      "mitigated_power_boost": {
+        "distance_m": 449.7,
+        "distance_sd_m": 21.4,
+        "enb_tx_power_dbm": 36.0,
+        "dl_throughput_mbps": {
+          "mean": 2.9856,
+          "sd": 1.0011,
+          "ci95": [
+            2.2695,
+            3.7016
+          ],
+          "min": 1.2792,
+          "max": 4.4058
+        },
+        "dl_packet_loss_pct": {
+          "mean": 24.4159,
+          "sd": 21.2968,
+          "ci95": [
+            9.1822,
+            39.6497
+          ],
+          "min": 0.0,
+          "max": 53.5168
+        },
+        "dl_mean_delay_ms": {
+          "mean": 20.6121,
+          "sd": 11.2209,
+          "ci95": [
+            12.5856,
+            28.6385
+          ],
+          "min": 5.8871,
+          "max": 35.8587
+        }
+      },
+      "extreme_edge_boosted": {
+        "distance_m": 1399.7,
+        "distance_sd_m": 21.4,
+        "enb_tx_power_dbm": 36.0,
+        "dl_throughput_mbps": {
+          "mean": 0.077,
+          "sd": 0.2435,
+          "ci95": [
+            -0.0972,
+            0.2512
+          ],
+          "min": 0.0,
+          "max": 0.7701
+        },
+        "dl_packet_loss_pct": {
+          "mean": 98.2522,
+          "sd": 5.5272,
+          "ci95": [
+            94.2985,
+            102.2058
+          ],
+          "min": 82.5215,
+          "max": 100.0
+        },
+        "dl_mean_delay_ms": {
+          "mean": 11.3983,
+          "sd": 36.0444,
+          "ci95": [
+            -14.3846,
+            37.1811
+          ],
+          "min": 0.0,
+          "max": 113.9825
+        }
+      }
+    },
+    "runs": {
+      "nominal_close_ue": [
+        {
+          "scenario": "ran_power_boost",
+          "mode": "nominal_close_ue",
+          "stochastic": true,
+          "seed": 1,
+          "distance_m": 172.1572,
+          "enb_tx_power_dbm": 30.0,
+          "dl_throughput_mbps": 1.7716,
+          "dl_packet_loss_pct": 35.6269,
+          "dl_mean_delay_ms": 24.3898,
+          "tx_packets": 654,
+          "rx_packets": 421
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "nominal_close_ue",
+          "stochastic": true,
+          "seed": 2,
+          "distance_m": 140.6954,
+          "enb_tx_power_dbm": 30.0,
+          "dl_throughput_mbps": 4.3932,
+          "dl_packet_loss_pct": 0.8547,
+          "dl_mean_delay_ms": 6.5737,
+          "tx_packets": 1053,
+          "rx_packets": 1044
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "nominal_close_ue",
+          "stochastic": true,
+          "seed": 3,
+          "distance_m": 137.8375,
+          "enb_tx_power_dbm": 30.0,
+          "dl_throughput_mbps": 4.0565,
+          "dl_packet_loss_pct": 7.3077,
+          "dl_mean_delay_ms": 11.1445,
+          "tx_packets": 1040,
+          "rx_packets": 964
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "nominal_close_ue",
+          "stochastic": true,
+          "seed": 4,
+          "distance_m": 179.7481,
+          "enb_tx_power_dbm": 30.0,
+          "dl_throughput_mbps": 4.0944,
+          "dl_packet_loss_pct": 21.9101,
+          "dl_mean_delay_ms": 17.0741,
+          "tx_packets": 1246,
+          "rx_packets": 973
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "nominal_close_ue",
+          "stochastic": true,
+          "seed": 5,
+          "distance_m": 122.6743,
+          "enb_tx_power_dbm": 30.0,
+          "dl_throughput_mbps": 4.5867,
+          "dl_packet_loss_pct": 0.0,
+          "dl_mean_delay_ms": 5.8304,
+          "tx_packets": 1090,
+          "rx_packets": 1090
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "nominal_close_ue",
+          "stochastic": true,
+          "seed": 6,
+          "distance_m": 182.8566,
+          "enb_tx_power_dbm": 30.0,
+          "dl_throughput_mbps": 3.2991,
+          "dl_packet_loss_pct": 24.031,
+          "dl_mean_delay_ms": 17.4555,
+          "tx_packets": 1032,
+          "rx_packets": 784
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "nominal_close_ue",
+          "stochastic": true,
+          "seed": 7,
+          "distance_m": 135.8098,
+          "enb_tx_power_dbm": 30.0,
+          "dl_throughput_mbps": 4.0986,
+          "dl_packet_loss_pct": 0.0,
+          "dl_mean_delay_ms": 5.6763,
+          "tx_packets": 974,
+          "rx_packets": 974
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "nominal_close_ue",
+          "stochastic": true,
+          "seed": 8,
+          "distance_m": 143.2876,
+          "enb_tx_power_dbm": 30.0,
+          "dl_throughput_mbps": 2.609,
+          "dl_packet_loss_pct": 0.0,
+          "dl_mean_delay_ms": 5.7346,
+          "tx_packets": 620,
+          "rx_packets": 620
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "nominal_close_ue",
+          "stochastic": true,
+          "seed": 9,
+          "distance_m": 153.1183,
+          "enb_tx_power_dbm": 30.0,
+          "dl_throughput_mbps": 2.933,
+          "dl_packet_loss_pct": 0.0,
+          "dl_mean_delay_ms": 5.8952,
+          "tx_packets": 697,
+          "rx_packets": 697
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "nominal_close_ue",
+          "stochastic": true,
+          "seed": 10,
+          "distance_m": 129.0346,
+          "enb_tx_power_dbm": 30.0,
+          "dl_throughput_mbps": 4.4058,
+          "dl_packet_loss_pct": 0.0,
+          "dl_mean_delay_ms": 5.6856,
+          "tx_packets": 1047,
+          "rx_packets": 1047
+        }
+      ],
+      "degraded_cell_edge": [
+        {
+          "scenario": "ran_power_boost",
+          "mode": "degraded_cell_edge",
+          "stochastic": true,
+          "seed": 1,
+          "distance_m": 472.1572,
+          "enb_tx_power_dbm": 30.0,
+          "dl_throughput_mbps": 0.3493,
+          "dl_packet_loss_pct": 87.3089,
+          "dl_mean_delay_ms": 173.3353,
+          "tx_packets": 654,
+          "rx_packets": 83
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "degraded_cell_edge",
+          "stochastic": true,
+          "seed": 2,
+          "distance_m": 440.6954,
+          "enb_tx_power_dbm": 30.0,
+          "dl_throughput_mbps": 1.8557,
+          "dl_packet_loss_pct": 58.1197,
+          "dl_mean_delay_ms": 39.7886,
+          "tx_packets": 1053,
+          "rx_packets": 441
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "degraded_cell_edge",
+          "stochastic": true,
+          "seed": 3,
+          "distance_m": 437.8375,
+          "enb_tx_power_dbm": 30.0,
+          "dl_throughput_mbps": 1.1235,
+          "dl_packet_loss_pct": 74.3269,
+          "dl_mean_delay_ms": 63.0668,
+          "tx_packets": 1040,
+          "rx_packets": 267
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "degraded_cell_edge",
+          "stochastic": true,
+          "seed": 4,
+          "distance_m": 479.7481,
+          "enb_tx_power_dbm": 30.0,
+          "dl_throughput_mbps": 1.0394,
+          "dl_packet_loss_pct": 80.1766,
+          "dl_mean_delay_ms": 84.4515,
+          "tx_packets": 1246,
+          "rx_packets": 247
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "degraded_cell_edge",
+          "stochastic": true,
+          "seed": 5,
+          "distance_m": 422.6743,
+          "enb_tx_power_dbm": 30.0,
+          "dl_throughput_mbps": 2.3607,
+          "dl_packet_loss_pct": 48.5321,
+          "dl_mean_delay_ms": 32.4648,
+          "tx_packets": 1090,
+          "rx_packets": 561
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "degraded_cell_edge",
+          "stochastic": true,
+          "seed": 6,
+          "distance_m": 482.8566,
+          "enb_tx_power_dbm": 30.0,
+          "dl_throughput_mbps": 0.2062,
+          "dl_packet_loss_pct": 95.2519,
+          "dl_mean_delay_ms": 270.0862,
+          "tx_packets": 1032,
+          "rx_packets": 49
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "degraded_cell_edge",
+          "stochastic": true,
+          "seed": 7,
+          "distance_m": 435.8098,
+          "enb_tx_power_dbm": 30.0,
+          "dl_throughput_mbps": 2.6595,
+          "dl_packet_loss_pct": 35.1129,
+          "dl_mean_delay_ms": 26.6115,
+          "tx_packets": 974,
+          "rx_packets": 632
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "degraded_cell_edge",
+          "stochastic": true,
+          "seed": 8,
+          "distance_m": 443.2876,
+          "enb_tx_power_dbm": 30.0,
+          "dl_throughput_mbps": 1.5696,
+          "dl_packet_loss_pct": 39.8387,
+          "dl_mean_delay_ms": 28.662,
+          "tx_packets": 620,
+          "rx_packets": 373
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "degraded_cell_edge",
+          "stochastic": true,
+          "seed": 9,
+          "distance_m": 453.1183,
+          "enb_tx_power_dbm": 30.0,
+          "dl_throughput_mbps": 1.498,
+          "dl_packet_loss_pct": 48.924,
+          "dl_mean_delay_ms": 32.9018,
+          "tx_packets": 697,
+          "rx_packets": 356
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "degraded_cell_edge",
+          "stochastic": true,
+          "seed": 10,
+          "distance_m": 429.0346,
+          "enb_tx_power_dbm": 30.0,
+          "dl_throughput_mbps": 4.0691,
+          "dl_packet_loss_pct": 7.6409,
+          "dl_mean_delay_ms": 11.4501,
+          "tx_packets": 1047,
+          "rx_packets": 967
+        }
+      ],
+      "mitigated_power_boost": [
+        {
+          "scenario": "ran_power_boost",
+          "mode": "mitigated_power_boost",
+          "stochastic": true,
+          "seed": 1,
+          "distance_m": 472.1572,
+          "enb_tx_power_dbm": 36.0,
+          "dl_throughput_mbps": 1.2792,
+          "dl_packet_loss_pct": 53.5168,
+          "dl_mean_delay_ms": 35.8587,
+          "tx_packets": 654,
+          "rx_packets": 304
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "mitigated_power_boost",
+          "stochastic": true,
+          "seed": 2,
+          "distance_m": 440.6954,
+          "enb_tx_power_dbm": 36.0,
+          "dl_throughput_mbps": 3.6273,
+          "dl_packet_loss_pct": 18.1387,
+          "dl_mean_delay_ms": 21.5473,
+          "tx_packets": 1053,
+          "rx_packets": 862
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "mitigated_power_boost",
+          "stochastic": true,
+          "seed": 3,
+          "distance_m": 437.8375,
+          "enb_tx_power_dbm": 36.0,
+          "dl_throughput_mbps": 2.5458,
+          "dl_packet_loss_pct": 41.8269,
+          "dl_mean_delay_ms": 28.9246,
+          "tx_packets": 1040,
+          "rx_packets": 605
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "mitigated_power_boost",
+          "stochastic": true,
+          "seed": 4,
+          "distance_m": 479.7481,
+          "enb_tx_power_dbm": 36.0,
+          "dl_throughput_mbps": 2.752,
+          "dl_packet_loss_pct": 47.512,
+          "dl_mean_delay_ms": 32.0799,
+          "tx_packets": 1246,
+          "rx_packets": 654
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "mitigated_power_boost",
+          "stochastic": true,
+          "seed": 5,
+          "distance_m": 422.6743,
+          "enb_tx_power_dbm": 36.0,
+          "dl_throughput_mbps": 4.0523,
+          "dl_packet_loss_pct": 11.6514,
+          "dl_mean_delay_ms": 15.8228,
+          "tx_packets": 1090,
+          "rx_packets": 963
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "mitigated_power_boost",
+          "stochastic": true,
+          "seed": 6,
+          "distance_m": 482.8566,
+          "enb_tx_power_dbm": 36.0,
+          "dl_throughput_mbps": 2.1797,
+          "dl_packet_loss_pct": 49.8062,
+          "dl_mean_delay_ms": 33.2369,
+          "tx_packets": 1032,
+          "rx_packets": 518
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "mitigated_power_boost",
+          "stochastic": true,
+          "seed": 7,
+          "distance_m": 435.8098,
+          "enb_tx_power_dbm": 36.0,
+          "dl_throughput_mbps": 4.0481,
+          "dl_packet_loss_pct": 1.232,
+          "dl_mean_delay_ms": 7.9559,
+          "tx_packets": 974,
+          "rx_packets": 962
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "mitigated_power_boost",
+          "stochastic": true,
+          "seed": 8,
+          "distance_m": 443.2876,
+          "enb_tx_power_dbm": 36.0,
+          "dl_throughput_mbps": 2.4154,
+          "dl_packet_loss_pct": 7.4194,
+          "dl_mean_delay_ms": 10.7972,
+          "tx_packets": 620,
+          "rx_packets": 574
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "mitigated_power_boost",
+          "stochastic": true,
+          "seed": 9,
+          "distance_m": 453.1183,
+          "enb_tx_power_dbm": 36.0,
+          "dl_throughput_mbps": 2.55,
+          "dl_packet_loss_pct": 13.056,
+          "dl_mean_delay_ms": 14.0102,
+          "tx_packets": 697,
+          "rx_packets": 606
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "mitigated_power_boost",
+          "stochastic": true,
+          "seed": 10,
+          "distance_m": 429.0346,
+          "enb_tx_power_dbm": 36.0,
+          "dl_throughput_mbps": 4.4058,
+          "dl_packet_loss_pct": 0.0,
+          "dl_mean_delay_ms": 5.8871,
+          "tx_packets": 1047,
+          "rx_packets": 1047
+        }
+      ],
+      "extreme_edge_boosted": [
+        {
+          "scenario": "ran_power_boost",
+          "mode": "extreme_edge_boosted",
+          "stochastic": true,
+          "seed": 1,
+          "distance_m": 1422.1572,
+          "enb_tx_power_dbm": 36.0,
+          "dl_throughput_mbps": 0.0,
+          "dl_packet_loss_pct": 100.0,
+          "dl_mean_delay_ms": 0.0,
+          "tx_packets": 654,
+          "rx_packets": 0
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "extreme_edge_boosted",
+          "stochastic": true,
+          "seed": 2,
+          "distance_m": 1390.6954,
+          "enb_tx_power_dbm": 36.0,
+          "dl_throughput_mbps": 0.0,
+          "dl_packet_loss_pct": 100.0,
+          "dl_mean_delay_ms": 0.0,
+          "tx_packets": 1053,
+          "rx_packets": 0
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "extreme_edge_boosted",
+          "stochastic": true,
+          "seed": 3,
+          "distance_m": 1387.8375,
+          "enb_tx_power_dbm": 36.0,
+          "dl_throughput_mbps": 0.0,
+          "dl_packet_loss_pct": 100.0,
+          "dl_mean_delay_ms": 0.0,
+          "tx_packets": 1040,
+          "rx_packets": 0
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "extreme_edge_boosted",
+          "stochastic": true,
+          "seed": 4,
+          "distance_m": 1429.7481,
+          "enb_tx_power_dbm": 36.0,
+          "dl_throughput_mbps": 0.0,
+          "dl_packet_loss_pct": 100.0,
+          "dl_mean_delay_ms": 0.0,
+          "tx_packets": 1246,
+          "rx_packets": 0
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "extreme_edge_boosted",
+          "stochastic": true,
+          "seed": 5,
+          "distance_m": 1372.6743,
+          "enb_tx_power_dbm": 36.0,
+          "dl_throughput_mbps": 0.0,
+          "dl_packet_loss_pct": 100.0,
+          "dl_mean_delay_ms": 0.0,
+          "tx_packets": 1090,
+          "rx_packets": 0
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "extreme_edge_boosted",
+          "stochastic": true,
+          "seed": 6,
+          "distance_m": 1432.8566,
+          "enb_tx_power_dbm": 36.0,
+          "dl_throughput_mbps": 0.0,
+          "dl_packet_loss_pct": 100.0,
+          "dl_mean_delay_ms": 0.0,
+          "tx_packets": 1032,
+          "rx_packets": 0
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "extreme_edge_boosted",
+          "stochastic": true,
+          "seed": 7,
+          "distance_m": 1385.8098,
+          "enb_tx_power_dbm": 36.0,
+          "dl_throughput_mbps": 0.0,
+          "dl_packet_loss_pct": 100.0,
+          "dl_mean_delay_ms": 0.0,
+          "tx_packets": 974,
+          "rx_packets": 0
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "extreme_edge_boosted",
+          "stochastic": true,
+          "seed": 8,
+          "distance_m": 1393.2876,
+          "enb_tx_power_dbm": 36.0,
+          "dl_throughput_mbps": 0.0,
+          "dl_packet_loss_pct": 100.0,
+          "dl_mean_delay_ms": 0.0,
+          "tx_packets": 620,
+          "rx_packets": 0
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "extreme_edge_boosted",
+          "stochastic": true,
+          "seed": 9,
+          "distance_m": 1403.1183,
+          "enb_tx_power_dbm": 36.0,
+          "dl_throughput_mbps": 0.0,
+          "dl_packet_loss_pct": 100.0,
+          "dl_mean_delay_ms": 0.0,
+          "tx_packets": 697,
+          "rx_packets": 0
+        },
+        {
+          "scenario": "ran_power_boost",
+          "mode": "extreme_edge_boosted",
+          "stochastic": true,
+          "seed": 10,
+          "distance_m": 1379.0346,
+          "enb_tx_power_dbm": 36.0,
+          "dl_throughput_mbps": 0.7701,
+          "dl_packet_loss_pct": 82.5215,
+          "dl_mean_delay_ms": 113.9825,
+          "tx_packets": 1047,
+          "rx_packets": 183
+        }
+      ]
+    }
+  },
+  "closed_loop_ml_coupling": {
+    "model_dir": "LIVE oran-fastapi routers.oran5g (v3 served ensemble)",
+    "binary_threshold": 0.405,
+    "n_ddos_test_flows": 100,
+    "n_benign_test_flows": 100,
+    "confusion_matrix": {
+      "tp": 91,
+      "fn": 9,
+      "fp": 7,
+      "tn": 93
+    },
+    "action_mapping": {
+      "tp": "ddos_mitigated_tbf",
+      "fn": "ddos_unmitigated",
+      "fp": "false_positive_benign_tbf",
+      "tn": "benign_baseline"
+    },
+    "expected_benign_mean_delay_ms": 10.5806,
+    "expected_benign_throughput_mbps": 4.2225,
+    "no_defense_ddos_delay_ms": 58.9814,
+    "oracle_perfect_delay_ms": 7.1651,
+    "note": "Closed-loop coupling evaluates the LIVE served 4-model ensemble inside oran-fastapi on 100 held-out DDoS + 100 held-out Benign test flows (from oran5g_flows.json), then assigns each decision's measured stochastic ns-3.41 network outcome (including FP throttling cost on benign users!)."
+  }
+}

@@ -35,6 +35,7 @@ class ModelManager:
         # Version control
         self._version_history: List[Dict[str, Any]] = []
         self._max_history = 50
+        self._run_metrics: Dict[str, Dict[str, float]] = {}
 
         # Retraining history (synced from MLOps pipeline)
         self._retraining_history: List[Dict[str, Any]] = []
@@ -394,20 +395,20 @@ class ModelManager:
         return self.model
 
     def get_info(self) -> dict:
-        with self._lock:
-            version = self.model_version or ("v1.0.0-heuristic" if not self.is_loaded else "v1.0.0")
-            run_id = self.run_id or ("run-oran-fallback" if not self.is_loaded else "N/A")
-            stage = self.model_stage or ("Production (Rule-Based)" if not self.is_loaded else "Production")
-            return {
-                "model_name": self.model_name,
-                "model_version": version,
-                "model_type": self.model_type or ("Rule-Based" if not self.is_loaded else "XGBoost"),
-                "run_id": run_id,
-                "stage": stage,
-                "last_reload_time": self.last_reload_time or datetime.now(timezone.utc).isoformat(),
-                "metrics": self.model_metrics,
-                "is_loaded": self.is_loaded
-            }
+        # No lock: load_model() holds it during MLflow calls, and this runs on the event loop.
+        version = self.model_version or ("v1.0.0-heuristic" if not self.is_loaded else "v1.0.0")
+        run_id = self.run_id or ("run-oran-fallback" if not self.is_loaded else "N/A")
+        stage = self.model_stage or ("Production (Rule-Based)" if not self.is_loaded else "Production")
+        return {
+            "model_name": self.model_name,
+            "model_version": version,
+            "model_type": self.model_type or ("Rule-Based" if not self.is_loaded else "XGBoost"),
+            "run_id": run_id,
+            "stage": stage,
+            "last_reload_time": self.last_reload_time or datetime.now(timezone.utc).isoformat(),
+            "metrics": self.model_metrics,
+            "is_loaded": self.is_loaded
+        }
 
     # ------------------------------------------------------------------
     # Version History & Retraining History
@@ -438,27 +439,19 @@ class ModelManager:
         try:
             client = mlflow.MlflowClient()
             versions = client.search_model_versions(f"name='{self.model_name}'")
-            # MLflow's search_model_versions() omits aliases in 2.19; read the
-            # authoritative alias -> version map from the registered model.
-            version_aliases: Dict[str, List[str]] = {}
-            try:
-                reg = client.get_registered_model(self.model_name)
-                for alias, ver in (getattr(reg, "aliases", None) or {}).items():
-                    version_aliases.setdefault(str(ver), []).append(str(alias))
-            except Exception:
-                pass
             result = []
             for v in sorted(versions, key=lambda x: int(x.version), reverse=True):
                 # Fetch run metrics
-                metrics = {}
-                try:
-                    run = client.get_run(v.run_id)
-                    metrics = run.data.metrics
-                except Exception:
-                    pass
+                # Metrics of a registered run do not change: ask MLflow once per run.
+                metrics = self._run_metrics.get(v.run_id) or {}
+                if not metrics:
+                    try:
+                        metrics = client.get_run(v.run_id).data.metrics
+                        self._run_metrics[v.run_id] = metrics
+                    except Exception:
+                        pass
 
                 tags = getattr(v, 'tags', {}) or {}
-                aliases = sorted(set(list(v.aliases or []) + version_aliases.get(str(v.version), [])))
                 result.append({
                     "version": v.version,
                     "run_id": v.run_id,
@@ -467,7 +460,7 @@ class ModelManager:
                     "retrain_reason": tags.get("retrain_reason", "unknown"),
                     "created_at": v.creation_timestamp,
                     "is_current": v.version == self.model_version,
-                    "aliases": aliases,
+                    "aliases": list(v.aliases) if v.aliases else [],
                     "metrics": {
                         "accuracy": metrics.get("accuracy") or metrics.get("best_accuracy"),
                         "f1_score": metrics.get("f1_score") or metrics.get("best_f1_score"),

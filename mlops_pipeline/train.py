@@ -22,10 +22,8 @@ import matplotlib.pyplot as plt
 import mlflow
 import mlflow.xgboost
 import mlflow.sklearn
-from mlflow.models import infer_signature
 from mlflow.tracking import MlflowClient
 from typing import Optional, Dict, Any, Tuple, List
-from sklearn.model_selection import train_test_split
 from sklearn.metrics import (
     accuracy_score, precision_score, recall_score, f1_score,
     roc_auc_score, confusion_matrix, ConfusionMatrixDisplay
@@ -179,16 +177,45 @@ def decide_promotion(challenger_f1: float, incumbent_f1: Optional[float],
             'reason': f"challenger F1 {challenger_f1:.4f} < champion F1 {incumbent_f1:.4f} + {min_delta}"}
 
 
-def champion_challenger_gate(client: Any, model_name: str, challenger_gate_metrics: Dict[str, float],
-                             X_gate: pd.DataFrame, y_gate: pd.Series) -> Dict[str, Any]:
+SPLIT_FRACTIONS = (0.55, 0.15, 0.15, 0.15)  # train / val / promotion holdout / final test
+
+
+def chronological_slices(n: int, times: Optional[pd.Series] = None) -> List[slice]:
     """
-    Re-scores the live '@champion' strictly on the dedicated Promotion Gate Holdout
-    slice (`X_gate, y_gate`) — NEVER on the untouched Final Scientific Test slice —
-    then applies decide_promotion().
+    Four consecutive row ranges of a time-ordered table. With `times` (sorted, one
+    per row) a boundary moves forward to the next new timestamp, so no moment is
+    divided between two slices.
+    """
+    values = None if times is None else np.asarray(times)
+    cuts = [0]
+    for share in np.cumsum(SPLIT_FRACTIONS)[:-1]:
+        cut = max(int(n * share), cuts[-1])
+        if values is not None and 0 < cut < n and values[cut] == values[cut - 1]:
+            cut = int(np.searchsorted(values, values[cut], side='right'))
+        cuts.append(cut)
+    cuts.append(n)
+    return [slice(a, b) for a, b in zip(cuts, cuts[1:])]
+
+
+# Fewer rows or faults than this cannot separate two models: with no fault at all both
+# score F1 = 0 and the challenger would win a tie. Same limits as CSV uploads.
+MIN_HOLDOUT_ROWS = 200
+MIN_HOLDOUT_FAULTS = 10
+
+
+def champion_challenger_gate(client: Any, model_name: str, challenger_metrics: Dict[str, float],
+                             X_hold: pd.DataFrame, y_hold: pd.Series) -> Dict[str, Any]:
+    """
+    Re-scores the live '@champion' on the same promotion holdout the challenger
+    was scored on, then applies decide_promotion(). The final test slice is never
+    passed in, so the reported scores play no part in the decision.
+
+    Note: the incumbent may have seen part of this period in its own training,
+    which can only make it look better — the gate errs on the side of keeping it.
     """
     min_delta = float(os.getenv("PROMOTION_MIN_DELTA", "0.0"))
     min_f1 = float(os.getenv("PROMOTION_MIN_F1", "0.0"))
-    challenger_f1 = float(challenger_gate_metrics['f1_score'])
+    challenger_f1 = float(challenger_metrics['f1_score'])
 
     incumbent_f1 = None
     incumbent_version = None
@@ -197,6 +224,13 @@ def champion_challenger_gate(client: Any, model_name: str, challenger_gate_metri
         incumbent_version = str(inc.version)
     except Exception:
         inc = None  # no champion yet
+
+    faults = int(np.asarray(y_hold).sum())
+    if inc is not None and (len(y_hold) < MIN_HOLDOUT_ROWS or faults < MIN_HOLDOUT_FAULTS):
+        return {'promoted': False, 'decision': 'rejected_holdout_too_small',
+                'reason': f"holdout has {len(y_hold)} rows and {faults} faults; "
+                          f"{MIN_HOLDOUT_ROWS} rows and {MIN_HOLDOUT_FAULTS} faults are needed to compare",
+                'incumbent_version': incumbent_version, 'challenger_holdout_f1': challenger_f1}
 
     if inc is not None:
         try:
@@ -209,71 +243,19 @@ def champion_challenger_gate(client: Any, model_name: str, challenger_gate_metri
                 inc_model = getattr(pyf, '_model_impl', None) or pyf
                 if not hasattr(inc_model, 'predict'):
                     inc_model = pyf
-            cols = list(getattr(inc_model, 'feature_names_in_', X_gate.columns))
-            X_inc = X_gate.reindex(columns=cols, fill_value=0.0)
-            incumbent_f1 = float(_evaluate_model(inc_model, X_inc, y_gate)['f1_score'])
+            cols = list(getattr(inc_model, 'feature_names_in_', X_hold.columns))
+            X_inc = X_hold.reindex(columns=cols, fill_value=0.0)
+            incumbent_f1 = float(_evaluate_model(inc_model, X_inc, y_hold)['f1_score'])
         except Exception as e:
             # Can't score the incumbent → never replace it blindly.
             return {'promoted': False, 'decision': 'rejected_incumbent_unscorable',
                     'reason': f"could not score champion v{incumbent_version}: {str(e)[:150]}",
-                    'incumbent_version': incumbent_version,
-                    'challenger_gate_f1': challenger_f1,
-                    'challenger_test_f1': challenger_f1}
+                    'incumbent_version': incumbent_version, 'challenger_holdout_f1': challenger_f1}
 
     out = decide_promotion(challenger_f1, incumbent_f1, min_delta=min_delta, min_f1=min_f1)
-    out.update({
-        'incumbent_version': incumbent_version,
-        'incumbent_gate_f1': incumbent_f1,
-        'challenger_gate_f1': challenger_f1,
-        # Backward-compatible tag aliases
-        'incumbent_test_f1': incumbent_f1,
-        'challenger_test_f1': challenger_f1,
-        'gate_holdout_rows': int(len(X_gate)),
-    })
+    out.update({'incumbent_version': incumbent_version, 'incumbent_holdout_f1': incumbent_f1,
+                'challenger_holdout_f1': challenger_f1})
     return out
-
-
-def split_chronological_4way(
-    frame: pd.DataFrame,
-    feature_cols: List[str],
-    train_frac: float = 0.60,
-    val_frac: float = 0.15,
-    gate_frac: float = 0.15,
-) -> Dict[str, Any]:
-    """
-    Strict 4-way chronological split (`shuffle=False`, zero test reuse):
-      1. train (60%)      -> model fitting + class-imbalance weight
-      2. val   (15%)      -> early stopping + candidate selection (XGB/LGBM/CatBoost)
-      3. gate  (15%)      -> operational Champion/Challenger promotion decision ONLY
-      4. final_test (10%) -> untouched scientific test set (audit metrics ONLY;
-                             never read by fitting, selection, or promotion gate)
-    """
-    ordered = frame
-    if 'timestamp' in frame.columns:
-        ts = pd.to_datetime(frame['timestamp'], errors='coerce')
-        if ts.notna().any():
-            ordered = frame.assign(_sort_ts=ts).sort_values('_sort_ts', kind='mergesort').drop(columns=['_sort_ts']).reset_index(drop=True)
-
-    n = len(ordered)
-    if n < 8:
-        raise ValueError(f"Need at least 8 rows for 4-way chronological split, got {n}")
-
-    i1 = max(1, int(n * train_frac))
-    i2 = max(i1 + 1, int(n * (train_frac + val_frac)))
-    i3 = max(i2 + 1, min(n - 1, int(n * (train_frac + val_frac + gate_frac))))
-
-    Xf = ordered[feature_cols]
-    yf = ordered['is_anomaly']
-    return {
-        'X_train': Xf.iloc[:i1].reset_index(drop=True),
-        'y_train': yf.iloc[:i1].reset_index(drop=True),
-        'X_val': Xf.iloc[i1:i2].reset_index(drop=True),
-        'y_val': yf.iloc[i1:i2].reset_index(drop=True),
-        'X_gate': Xf.iloc[i2:i3].reset_index(drop=True),
-        'y_gate': yf.iloc[i2:i3].reset_index(drop=True),
-        'X_final_test': Xf.iloc[i3:].reset_index(drop=True),
-        'y_final_test': yf.iloc[i3:].reset_index(drop=True),
-    }
 
 
 # ================================================================
@@ -395,7 +377,7 @@ def train_model(
     Trains multiple model candidates using recent InfluxDB data,
     selects the best one based on validation F1 score, and registers it in
     the MLflow Model Registry. The data is split chronologically into
-    train / validation / test; the reported metrics come from the test
+    train / validation / promotion holdout / final test; the reported metrics come from the final test
     slice, which is never used for fitting or model selection.
 
     Args:
@@ -526,36 +508,37 @@ def train_model(
             return None
 
         # ----------------------------------------------------------------
-        # 5. Strict 4-way chronological split (per source, zero test reuse):
-        #    train (60%) / val (15%) / promotion_gate (15%) / final_test (10%)
+        # 5. Chronological train / validation / promotion / test split (per source)
         # ----------------------------------------------------------------
         if 'prb_util_dl_roll5' not in df_processed.columns:
             logger.warning(
                 "Windowed features are absent — feature engineering could not guarantee "
-                "temporal order. The split below falls back to row order."
+                "temporal order. The split below falls back to row order, which may not "
+                "be chronological."
             )
 
-        sp_inf = split_chronological_4way(df_influx_proc, available_features)
-        X_train, y_train = sp_inf['X_train'], sp_inf['y_train']
-        X_val, y_val = sp_inf['X_val'], sp_inf['y_val']
-        X_gate, y_gate = sp_inf['X_gate'], sp_inf['y_gate']
-        X_test, y_test = sp_inf['X_final_test'], sp_inf['y_final_test']
+        def _sorted_times(raw: pd.DataFrame, processed: pd.DataFrame) -> Optional[pd.Series]:
+            """Timestamps in the row order engineer_features() returned (sorted by time)."""
+            if 'timestamp' not in raw.columns or len(raw) != len(processed):
+                return None
+            times = pd.to_datetime(raw['timestamp'], errors='coerce')
+            return None if times.isna().any() else times.sort_values(kind='mergesort').reset_index(drop=True)
 
-        if df_supp_proc is not None and len(df_supp_proc) >= 40:
-            sp_sup = split_chronological_4way(df_supp_proc, available_features)
-            X_train = pd.concat([sp_sup['X_train'], X_train], ignore_index=True)
-            y_train = pd.concat([sp_sup['y_train'], y_train], ignore_index=True)
-            X_val = pd.concat([sp_sup['X_val'], X_val], ignore_index=True)
-            y_val = pd.concat([sp_sup['y_val'], y_val], ignore_index=True)
-            X_gate = pd.concat([sp_sup['X_gate'], X_gate], ignore_index=True)
-            y_gate = pd.concat([sp_sup['y_gate'], y_gate], ignore_index=True)
-            X_test = pd.concat([sp_sup['X_final_test'], X_test], ignore_index=True)
-            y_test = pd.concat([sp_sup['y_final_test'], y_test], ignore_index=True)
-
+        sources = [(df_influx_proc, _sorted_times(df, df_influx_proc))]
+        if df_supp_proc is not None and len(df_supp_proc) >= 25:
+            sources.insert(0, (df_supp_proc, _sorted_times(supp, df_supp_proc)))
+        parts = [[], [], [], []]
+        for frame, times in sources:
+            for part, rows in zip(parts, chronological_slices(len(frame), times)):
+                part.append(frame.iloc[rows])
+        train_df, val_df, hold_df, test_df = (pd.concat(p, ignore_index=True) for p in parts)
+        X_train, y_train = train_df[available_features], train_df['is_anomaly']
+        X_val, y_val = val_df[available_features], val_df['is_anomaly']
+        X_hold, y_hold = hold_df[available_features], hold_df['is_anomaly']
+        X_test, y_test = test_df[available_features], test_df['is_anomaly']
         logger.info(
-            f"4-way chronological split (no shuffle, zero test reuse): "
-            f"train={len(X_train)} | val={len(X_val)} | "
-            f"promotion_gate={len(X_gate)} | final_scientific_test={len(X_test)}"
+            f"Chronological split: train={len(X_train)} | val={len(X_val)} | "
+            f"promotion holdout={len(X_hold)} | final test={len(X_test)} rows (no shuffle)"
         )
 
         if y_train.nunique() < 2:
@@ -566,11 +549,20 @@ def train_model(
             )
             return None
         if y_val.nunique() < 2:
-            logger.warning("Validation slice contains a single class.")
-        if y_gate.nunique() < 2:
-            logger.warning("Promotion gate holdout slice contains a single class.")
+            logger.warning(
+                "Validation slice contains a single class — model selection and "
+                "early stopping will be unreliable for this run."
+            )
+        if y_hold.nunique() < 2:
+            logger.warning(
+                "Promotion holdout contains a single class — the gate has little to "
+                "compare in this run."
+            )
         if y_test.nunique() < 2:
-            logger.warning("Final scientific test slice contains a single class.")
+            logger.warning(
+                "Test slice contains a single class — reported metrics for this run "
+                "are not representative."
+            )
 
         # Class imbalance weight — computed on the training slice only, so no
         # label statistics from the validation/test periods reach the models.
@@ -595,15 +587,14 @@ def train_model(
             # Log dataset stats on parent run
             mlflow.log_params({
                 'data_minutes': data_minutes,
-                'split': 'chronological_4way_no_test_reuse',
+                'split': 'chronological',
                 'total_rows': len(df_processed),
                 'influx_rows': influx_rows,
                 'supplement_rows': supplement_rows,
                 'train_rows': len(X_train),
                 'val_rows': len(X_val),
-                'gate_holdout_rows': len(X_gate),
+                'promotion_rows': len(X_hold),
                 'test_rows': len(X_test),
-                'final_scientific_test_rows': len(X_test),
                 'n_features': len(available_features),
                 'n_anomalies': n_pos,
                 'n_normal': n_neg,
@@ -645,12 +636,9 @@ def train_model(
 
                         train_time = time.time() - train_start
 
-                        # Evaluate strictly across separate roles:
-                        #   val_metrics  -> selects the run's winning candidate
-                        #   gate_metrics -> operational Champion/Challenger promotion decision ONLY
-                        #   metrics      -> untouched Final Scientific Test slice (never used for any decision)
+                        # Evaluate: validation metrics drive champion selection,
+                        # test metrics are the final unbiased report.
                         val_metrics = _evaluate_model(model, X_val, y_val)
-                        gate_metrics = _evaluate_model(model, X_gate, y_gate)
                         metrics = _evaluate_model(model, X_test, y_test)
                         metrics['training_time_sec'] = round(train_time, 2)
                         # Median time of one single-row prediction, as /predict does it.
@@ -661,37 +649,22 @@ def train_model(
                             timings.append((time.perf_counter() - t0) * 1000)
                         metrics['inference_latency_ms'] = round(sorted(timings)[25], 3)
 
-                        # Log to MLflow (untouched final_test as primary metrics + explicit prefixes)
+                        # Log to MLflow
                         mlflow.log_params(candidate['params'])
                         mlflow.log_metrics(metrics)
                         mlflow.log_metrics({f"val_{k}": v for k, v in val_metrics.items()})
-                        mlflow.log_metrics({f"gate_{k}": v for k, v in gate_metrics.items()})
-                        mlflow.log_metrics({f"final_test_{k}": v for k, v in metrics.items() if k in ('accuracy', 'precision', 'recall', 'f1_score', 'roc_auc')})
                         mlflow.set_tag("model_type", name)
 
-                        # Log model artifact with explicit float64 signature matching serving
-                        input_sample = X_test.iloc[:3].astype(float)
-                        sig = infer_signature(input_sample, model.predict(input_sample))
+                        # Log model artifact
                         if candidate['flavor'] == 'xgboost':
-                            mlflow.xgboost.log_model(
-                                model,
-                                artifact_path='model',
-                                signature=sig,
-                                input_example=input_sample,
-                            )
+                            mlflow.xgboost.log_model(model, artifact_path='model')
                         else:
-                            mlflow.sklearn.log_model(
-                                model,
-                                artifact_path='model',
-                                signature=sig,
-                                input_example=input_sample,
-                            )
+                            mlflow.sklearn.log_model(model, artifact_path='model')
 
                         results.append({
                             'name': name,
                             'model': model,
                             'metrics': metrics,
-                            'gate_metrics': gate_metrics,
                             'val_metrics': val_metrics,
                             'run_id': child_run.info.run_id,
                             'flavor': candidate['flavor'],
@@ -700,8 +673,8 @@ def train_model(
 
                         logger.info(
                             f"{name} — val_f1={val_metrics['f1_score']:.4f} | "
-                            f"gate_f1={gate_metrics['f1_score']:.4f} | "
-                            f"final_test_f1={metrics['f1_score']:.4f} | "
+                            f"test_f1={metrics['f1_score']:.4f} | "
+                            f"test_acc={metrics['accuracy']:.4f} | "
                             f"time={train_time:.1f}s"
                         )
 
@@ -751,7 +724,8 @@ def train_model(
             # ----------------------------------------------------------------
             # 8. Register as Challenger, then Champion/Challenger gate
             #    The new model only takes the 'champion' alias when it beats
-            #    the live champion on THIS run's held-out test slice.
+            #    the live champion on THIS run's promotion holdout. The final
+            #    test slice is reported only and never reaches the gate.
             # ----------------------------------------------------------------
             gate = {'promoted': False, 'decision': 'not_evaluated'}
             registered_version = None
@@ -767,13 +741,13 @@ def train_model(
                 client.set_model_version_tag(model_name, mv.version, "retrain_reason", retrain_reason)
 
                 gate = champion_challenger_gate(
-                    client, model_name, challenger_gate_metrics=champion['gate_metrics'],
-                    X_gate=X_gate, y_gate=y_gate,
+                    client, model_name,
+                    challenger_metrics=_evaluate_model(champion['model'], X_hold, y_hold),
+                    X_hold=X_hold, y_hold=y_hold,
                 )
-                for k in ('decision', 'reason', 'incumbent_version', 'incumbent_gate_f1', 'challenger_gate_f1', 'incumbent_test_f1', 'challenger_test_f1'):
+                for k in ('decision', 'reason', 'incumbent_version', 'incumbent_holdout_f1', 'challenger_holdout_f1'):
                     if gate.get(k) is not None:
                         client.set_model_version_tag(model_name, mv.version, f"gate_{k}", str(gate[k]))
-                client.set_model_version_tag(model_name, mv.version, "final_test_f1", f"{champion['metrics']['f1_score']:.4f}")
                 mlflow.set_tags({f"gate_{k}": str(v) for k, v in gate.items() if v is not None})
 
                 if gate['promoted']:

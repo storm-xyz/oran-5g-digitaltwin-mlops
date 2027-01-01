@@ -1,0 +1,192 @@
+{
+  "generated_at": "2026-12-28T17:00:26.891110+00:00",
+  "outage_minutes": 10.0,
+  "burst_records": 12000,
+  "max_pending_records": 5000,
+  "during_outage": {
+    "live": {
+      "consumed": 1164,
+      "invalid": 0,
+      "written": 261,
+      "written_late": 0,
+      "write_max_delay_sec": 17.1,
+      "pauses": 0,
+      "resumes": 0,
+      "max_pending": 903,
+      "pending": 903,
+      "paused": false,
+      "forward": {
+        "submitted": 261,
+        "forwarded": 261,
+        "forwarded_late": 0,
+        "forward_max_delay_sec": 18.1,
+        "rejected": 0,
+        "retries": 0,
+        "dropped_overflow": 0,
+        "dropped_shutdown": 0,
+        "queued": 0
+      },
+      "at": 1798477191.604961
+    },
+    "overload": {
+      "consumed": 5000,
+      "invalid": 0,
+      "written": 0,
+      "written_late": 0,
+      "write_max_delay_sec": 0.0,
+      "pauses": 1,
+      "resumes": 0,
+      "max_pending": 5000,
+      "pending": 5000,
+      "paused": true,
+      "forward": {
+        "submitted": 0,
+        "forwarded": 0,
+        "forwarded_late": 0,
+        "forward_max_delay_sec": 0.0,
+        "rejected": 0,
+        "retries": 0,
+        "dropped_overflow": 0,
+        "dropped_shutdown": 0,
+        "queued": 0
+      },
+      "at": 1798477191.6239367
+    }
+  },
+  "outage_seconds": 602,
+  "live": {
+    "unread": 0,
+    "in_kafka": 927,
+    "in_influxdb": 927,
+    "lost": 0
+  },
+  "overload": {
+    "unread": 0,
+    "in_kafka": 12000,
+    "in_influxdb": 12000,
+    "lost": 0
+  },
+  "after": {
+    "live": {
+      "consumed": 1213,
+      "invalid": 0,
+      "written": 1212,
+      "written_late": 870,
+      "write_max_delay_sec": 608.4,
+      "pauses": 0,
+      "resumes": 0,
+      "max_pending": 906,
+      "pending": 1,
+      "paused": false,
+      "forward": {
+        "submitted": 1212,
+        "forwarded": 1212,
+        "forwarded_late": 882,
+        "forward_max_delay_sec": 616.2,
+        "rejected": 0,
+        "retries": 4,
+        "dropped_overflow": 0,
+        "dropped_shutdown": 0,
+        "queued": 0
+      },
+      "at": 1798477223.618002
+    },
+    "overload": {
+      "consumed": 12000,
+      "invalid": 0,
+      "written": 12000,
+      "written_late": 12000,
+      "write_max_delay_sec": 611.7,
+      "pauses": 1,
+      "resumes": 1,
+      "max_pending": 5000,
+      "pending": 0,
+      "paused": false,
+      "forward": {
+        "submitted": 12000,
+        "forwarded": 8000,
+        "forwarded_late": 8000,
+        "forward_max_delay_sec": 611.7,
+        "rejected": 0,
+        "retries": 0,
+        "dropped_overflow": 4000,
+        "dropped_shutdown": 0,
+        "queued": 0
+      },
+      "at": 1798477224.8536987
+    }
+  },
+  "live_late_written": 870,
+  "checks": [
+    {
+      "check": "both consumers are running",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "overload: Kafka accepted the burst",
+      "passed": true,
+      "detail": "12000 records"
+    },
+    {
+      "check": "overload: consumer paused at the limit",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "overload: memory stays bounded",
+      "passed": true,
+      "detail": "held 5000 of 12000"
+    },
+    {
+      "check": "overload: resumed by itself and caught up",
+      "passed": true,
+      "detail": "13s after restart"
+    },
+    {
+      "check": "live: storing again by itself",
+      "passed": true,
+      "detail": "14s after restart"
+    },
+    {
+      "check": "live: /predict answers again",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "live: forwarding queue drained",
+      "passed": true,
+      "detail": "14s after restart"
+    },
+    {
+      "check": "live: no stored telemetry lost",
+      "passed": true,
+      "detail": "927/927 in InfluxDB"
+    },
+    {
+      "check": "overload: no stored telemetry lost",
+      "passed": true,
+      "detail": "12000/12000 in InfluxDB"
+    },
+    {
+      "check": "overload: exactly one pause and one resume",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check": "live: every live prediction is accounted for",
+      "passed": true,
+      "detail": "forwarded 1212 (late 882), dropped 0, rejected 0"
+    },
+    {
+      "check": "overload: every live prediction is accounted for",
+      "passed": true,
+      "detail": "forwarded 8000 (late 8000), dropped 4000, rejected 0"
+    },
+    {
+      "check": "consumer was never restarted",
+      "passed": true,
+      "detail": ""
+    }
+  ]
+}

@@ -18,9 +18,12 @@ What it does
      T1 leakage-free  : label_t from features_t WITHOUT the 4 label-defining
                         KPIs (DCR, RRC_SR, Availability, HOSR) or anything
                         derived from them.
-     T2 early-warning : label_{t+1h} from features up to t (all KPIs allowed,
-                        the future is never seen). Baselines: persistence
-                        (label_{t+1} = label_t) and the rule applied at t.
+     T2 early-warning : label_{t+h} (h=1h, 3h, 6h) from features up to t (all KPIs
+                        allowed, future purged at cutoff). Baselines: persistence
+                        (label_{t+h} = label_t) and always-normal.
+     T3 unsupervised  : Isolation Forest fit WITHOUT labels on training features
+                        (all KPIs and leakage-free KPIs); scored post-hoc against
+                        the rule label on held-out test slices.
 4. Two splits per task, both leakage-checked:
      temporal     : train = first 80 % of time, test = last 20 %
      unseen-cell  : 20 % of cells never seen in training (and also later in time)
@@ -142,7 +145,8 @@ def build(df: pd.DataFrame) -> pd.DataFrame:
     df['hour_cos'] = np.cos(2 * np.pi * hours / 24)
 
     df['y_now'] = rule_label(df)
-    for h, col in ((1, 'y_next'), (3, 'y_next_3h'), (6, 'y_next_6h')):
+    for h in (1, 3, 6):
+        col = 'y_next' if h == 1 else f'y_next_{h}h'
         nxt_ts = g['timestamp'].shift(-h)
         df[col] = g['y_now'].shift(-h)
         # only a true +h hour step counts (no jump over gaps)
@@ -161,8 +165,8 @@ def feature_sets(df: pd.DataFrame) -> dict:
             'T1_leakage_free': (clean, 'y_now'),
             'T1b_leakage_free_strict': (strict, 'y_now'),
             'T2_early_warning': (all_f, 'y_next'),
-            'T3_early_warning_3h': (all_f, 'y_next_3h'),
-            'T6_early_warning_6h': (all_f, 'y_next_6h')}
+            'T2_3h_early_warning': (all_f, 'y_next_3h'),
+            'T2_6h_early_warning': (all_f, 'y_next_6h')}
 
 
 # ----------------------------------------------------------------------------
@@ -233,7 +237,21 @@ def bootstrap_gain(cells, y, base, pred, seed: int, n_boot: int = 1000) -> dict:
     return {'gain': float(f1(cm.sum(1)) - f1(cb.sum(1))), 'ci95': [float(lo), float(hi)], 'cells': int(n)}
 
 
-HORIZON_HOURS = {'y_next': 1, 'y_next_3h': 3, 'y_next_6h': 6}
+def fit_iforest(X, seed: int):
+    from sklearn.ensemble import IsolationForest
+    m = IsolationForest(n_estimators=200, contamination='auto', random_state=seed, n_jobs=-1)
+    m.fit(X)
+    return m
+
+
+def _horizon_hours(target: str) -> int:
+    if target == 'y_next':
+        return 1
+    if target == 'y_next_3h':
+        return 3
+    if target == 'y_next_6h':
+        return 6
+    return 0
 
 
 def run(df: pd.DataFrame, seed: int) -> dict:
@@ -242,13 +260,13 @@ def run(df: pd.DataFrame, seed: int) -> dict:
     for task, (feats, target) in feature_sets(df).items():
         d = df.dropna(subset=[target])
         results[task] = {'n_features': len(feats), 'features': feats, 'target': target}
+        horizon_h = _horizon_hours(target)
         for sname, (tr_m, te_m, info) in splits.items():
             tr, te = d[tr_m.reindex(d.index, fill_value=False)], d[te_m.reindex(d.index, fill_value=False)]
-            if target in HORIZON_HOURS:
-                # Purge: a training row's label lies +h hours ahead — drop rows
-                # whose label time falls at/after the cutoff (label leakage).
+            if horizon_h > 0:
+                # Purge: drop training rows whose +h hour label falls at/after the cutoff.
                 cut = pd.Timestamp(info['cutoff'])
-                tr = tr[tr['timestamp'] + pd.Timedelta(hours=HORIZON_HOURS[target]) < cut]
+                tr = tr[tr['timestamp'] + pd.Timedelta(hours=horizon_h) < cut]
             ytr, yte = tr[target].astype(int), te[target].astype(int)
             entry = {'split_info': info, 'train_rows': int(len(tr)), 'test_rows': int(len(te))}
             # baselines
@@ -265,18 +283,29 @@ def run(df: pd.DataFrame, seed: int) -> dict:
                     te['cell_id'].values, yte.values, te['y_now'].values, (p >= 0.5).astype(int), seed)
                 imp = sorted(zip(feats, m.feature_importances_), key=lambda t: -t[1])[:8]
                 entry['top_features'] = [[f, float(v)] for f, v in imp]
-                if task in ('T1_leakage_free', 'T1b_leakage_free_strict'):
-                    from sklearn.ensemble import IsolationForest
-                    contam = min(max(float(ytr.mean()), 0.01), 0.5)
-                    iso = IsolationForest(n_estimators=200, contamination=contam,
-                                          random_state=seed, n_jobs=-1)
-                    iso.fit(Xtr)  # strictly unsupervised: ytr is never passed to fit()
-                    iso_score = -iso.decision_function(Xte)
-                    iso_pred = (iso.predict(Xte) == -1).astype(int)
-                    entry['isolation_forest'] = scores(yte, iso_pred, iso_score)
             else:
                 entry['xgboost'] = {'skipped': 'single class in training slice'}
             results[task][sname] = entry
+
+    # T3: Unsupervised Isolation Forest (fit strictly WITHOUT labels)
+    time_f = ['hour_sin', 'hour_cos']
+    all_f = [c for c in df.columns if any(c == k or c.startswith(k + '_') for k in KPIS)] + time_f
+    clean_f = [c for c in all_f if not any(c == k or c.startswith(k + '_') for k in LABEL_KPIS)]
+    for task, feats in (('T3_unsupervised_iforest_all', all_f), ('T3_unsupervised_iforest_clean', clean_f)):
+        results[task] = {'n_features': len(feats), 'features': feats, 'target': 'y_now (post-hoc eval only)'}
+        for sname, (tr_m, te_m, info) in splits.items():
+            tr, te = df[tr_m], df[te_m]
+            med = tr[feats].median().fillna(0.0)
+            Xtr = tr[feats].fillna(med)
+            Xte = te[feats].fillna(med)
+            yte = te['y_now'].astype(int)
+            iso = fit_iforest(Xtr, seed)
+            pred = (iso.predict(Xte) == -1).astype(int)
+            anom_score = -iso.decision_function(Xte)
+            results[task][sname] = {
+                'split_info': info, 'train_rows': int(len(tr)), 'test_rows': int(len(te)),
+                'isolation_forest': scores(yte, pred, anom_score),
+            }
     return results
 
 
@@ -297,49 +326,33 @@ def report(prov: dict, res: dict) -> str:
          f"- Label: {prov['label_rule']} — positive rate {prov['rule_positive_rate']:.1%}",
          f"- Synthesised by train.py (NOT measured): {', '.join(prov['not_in_dataset_synthesised_by_train_py'])}",
          "", "## Results (test slice)", "",
-         "| Task | Split | Model | F1 | Precision | Recall | PR-AUC |", "|---|---|---|---|---|---|---|"]
+         "| Task | Split | Model | F1 | Precision | Recall | ROC-AUC | PR-AUC |", "|---|---|---|---|---|---|---|---|"]
     for task, r in res.items():
         for split in ('temporal', 'unseen_cell'):
             e = r[split]
-            for name in ('baseline_rule_at_t', 'baseline_always_normal', 'isolation_forest', 'xgboost'):
+            for name in ('baseline_rule_at_t', 'baseline_always_normal', 'xgboost', 'isolation_forest'):
                 s = e.get(name, {})
                 if 'f1' not in s:
                     continue
                 L.append(f"| {task} | {split} | {name} | {s['f1']:.3f} | {s['precision']:.3f} | "
-                         f"{s['recall']:.3f} | {s.get('pr_auc', float('nan')):.3f} |")
-    L += ["", "## Early warning across horizons: model minus rule (95% bootstrap over cells)", "",
-          "| Horizon | Split | Rule F1 | XGBoost F1 | F1 gain | 95% CI | Test cells |",
-          "|---|---|---|---|---|---|---|"]
-    for task, hlabel in (('T2_early_warning', '+1h'),
-                         ('T3_early_warning_3h', '+3h'),
-                         ('T6_early_warning_6h', '+6h')):
-        if task not in res:
-            continue
+                         f"{s['recall']:.3f} | {s.get('roc_auc', float('nan')):.3f} | {s.get('pr_auc', float('nan')):.3f} |")
+    L += ["", "## Early warning: model minus persistence rule (95% bootstrap over cells)", "",
+          "| Horizon | Split | F1 gain | 95% CI | Test cells |", "|---|---|---|---|---|"]
+    for task, label in (('T2_early_warning', '+1h'), ('T2_3h_early_warning', '+3h'), ('T2_6h_early_warning', '+6h')):
         for split in ('temporal', 'unseen_cell'):
-            e = res[task][split]
-            g = e.get('f1_gain_over_rule')
-            if g and 'f1' in e.get('xgboost', {}):
-                rf1 = e['baseline_rule_at_t']['f1']
-                xf1 = e['xgboost']['f1']
-                L.append(f"| {hlabel} (`{task}`) | {split} | {rf1:.3f} | {xf1:.3f} | "
-                         f"{g['gain']:+.4f} | [{g['ci95'][0]:+.4f}, {g['ci95'][1]:+.4f}] | {g['cells']} |")
+            g = res.get(task, {}).get(split, {}).get('f1_gain_over_rule')
+            if g:
+                L.append(f"| {label} | {split} | {g['gain']:+.4f} | [{g['ci95'][0]:+.4f}, {g['ci95'][1]:+.4f}] | {g['cells']} |")
     L += ["", "## How to read this", "",
           "- **T0** — the rule reaches F1 = 1.000 because it *is* the label. Any model score here "
           "only shows it re-learned the rule; it is not evidence of AI value.",
-          "- **T1** — whether the KPIs that do not define the label carry signal about it. "
-          "This is the honest same-time detection score. **T1b** also drops inter-freq / inter-RAT "
-          "HO SR, which are components of HOSR; trust T1b if T1 and T1b differ a lot. "
-          "`isolation_forest` is fit strictly unsupervised (`X` only, no labels).",
-          "- **T2 / T3 / T6** — early warning 1h, 3h, and 6h ahead; training rows whose future label "
-          "timestamp reaches or crosses the train/test cutoff are purged to prevent label leakage. "
-          "The model adds value wherever its 95% bootstrap CI over `baseline_rule_at_t` (persistence) lies above 0.",
-          "- `unseen_cell` tests generalisation to cells absent from training, later in time.",
-          "",
-          "## Scientific Claim Boundaries (What Is and Is Not Proven)",
-          "",
-          "1. **Threshold-Rule Fidelity (~99%), Not Independent Ground Truth:** `is_anomaly` is defined by a deterministic KPI threshold rule on **hourly LTE (4G)** counters; `~99.7%` F1 in `T0_circular` (and live serving) only measures agreement with that rule.",
-          "2. **Modest Temporal Early-Warning Value on Seen Cells Only:** At `+1h`, there is **no statistically confirmed gain** over persistence (95% CI includes 0). At `+3h` (`+0.0243`) and `+6h` (`+0.0327`) on `temporal` holdout, XGBoost achieves modest, statistically significant gains.",
-          "3. **No Proven Generalisation to Unseen Cells Yet:** On `unseen_cell`, F1 differences (`-0.0039` at `+3h`, `+0.0289` at `+6h`) have 95% CIs that include zero; strong cross-cell generalisation is therefore **not** claimed."]
+          "- **T1 / T1b** — honest same-time detection without label-defining KPIs.",
+          "- **T2 (+1h / +3h / +6h)** — early warning with purged horizon boundaries at the cutoff. "
+          "The model adds value only where the 95% CI over cells stays strictly above `0.000` vs `baseline_rule_at_t` (persistence).",
+          "- **T3 (Isolation Forest)** — unsupervised baseline trained with ZERO labels (`contamination='auto'`), "
+          "evaluated post-hoc against the rule label to check whether label-free outliers align with rule anomalies.",
+          "- **Core project framing:** Because the dataset lacks verified incident ground truth, the primary contribution "
+          "is the reproducible end-to-end MLOps platform (parity, gating, rollback, drift, observability, recovery)."]
     return "\n".join(L) + "\n"
 
 

@@ -22,6 +22,7 @@ from datetime import datetime, timezone
 from train import train_model
 from drift_detector import DriftDetector
 from decision_engine import AdaptiveDecisionEngine, RetrainingEvent
+from notifier import notify_event
 from utils.influx_loader import InfluxLoader
 
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
@@ -141,6 +142,82 @@ def _interruptible_sleep(total_sec: float) -> None:
         if remaining <= 0:
             break
         time.sleep(min(SLEEP_SLICE_SEC, remaining))
+
+
+_last_5g_drift_alert_ts = 0.0
+_last_5g_error_alert_ts = 0.0
+FIVE_G_DRIFT_ALERT_COOLDOWN_SEC = int(os.getenv("FIVE_G_DRIFT_ALERT_COOLDOWN_SEC", "3600"))
+FIVE_G_ERROR_ALERT_COOLDOWN_SEC = int(os.getenv("FIVE_G_ERROR_ALERT_COOLDOWN_SEC", "3600"))
+
+
+def _check_5g_flow_drift(fastapi_url: str) -> None:
+    """Runs automated PSI/KS drift + live error_trigger monitoring on the 5G Kafka flow stream."""
+    global _last_5g_drift_alert_ts, _last_5g_error_alert_ts
+    api_key = os.getenv("API_KEY", "")
+    headers = {"X-API-Key": api_key} if api_key else {}
+    try:
+        r = requests.post(
+            f"{fastapi_url}/api/5g/mlops/auto-drift-check?limit=200",
+            headers=headers,
+            timeout=15,
+        )
+        if r.status_code != 200:
+            logger.debug("5G auto-drift-check returned HTTP %s", r.status_code)
+            return
+        data = r.json()
+        if data.get("status") == "insufficient_data":
+            logger.info(
+                "5G Flow [Drift]: waiting for >=%s streamed flows with features (%s available).",
+                data.get("required"),
+                data.get("available_with_features"),
+            )
+        else:
+            share = float(data.get("drift_share", 0.0))
+            logger.info(
+                "5G Flow [Drift]: %.2f%% (%s/%s features, detected=%s)",
+                share * 100.0,
+                data.get("drifted_features"),
+                data.get("total_features"),
+                data.get("drift_detected"),
+            )
+            if data.get("drift_detected") and (time.time() - _last_5g_drift_alert_ts >= FIVE_G_DRIFT_ALERT_COOLDOWN_SEC):
+                _last_5g_drift_alert_ts = time.time()
+                notify_event(
+                    "5G Flow Drift Detected",
+                    f"drifted={data.get('drifted_features')}/{data.get('total_features')} ({share:.1%}) — review /api/5g/mlops/status.",
+                    severity="warning",
+                )
+    except Exception as e:
+        logger.debug("5G auto-drift-check skipped (%s)", e)
+
+    # Automated error_trigger check (proven 0.8811 Macro F1 on evolving attack waves!)
+    try:
+        re = requests.post(
+            f"{fastapi_url}/api/5g/mlops/error-trigger-check?limit=150&stage_retrain=true",
+            headers=headers,
+            timeout=15,
+        )
+        if re.status_code == 200:
+            edata = re.json()
+            if edata.get("status") == "checked":
+                logger.info(
+                    "5G Flow [ErrorTrigger]: error_rate=%.2f%% macro_f1=%.4f fpr=%.2f%% fired=%s staged=%s",
+                    float(edata.get("error_rate", 0.0)) * 100.0,
+                    float(edata.get("macro_f1", 0.0)),
+                    float(edata.get("false_alarm_rate", 0.0)) * 100.0,
+                    edata.get("error_trigger_fired"),
+                    edata.get("retrain_staged"),
+                )
+                if edata.get("error_trigger_fired") and (time.time() - _last_5g_error_alert_ts >= FIVE_G_ERROR_ALERT_COOLDOWN_SEC):
+                    _last_5g_error_alert_ts = time.time()
+                    notify_event(
+                        "5G Flow Error Trigger Fired",
+                        f"error_rate={edata.get('error_rate'):.1%}, macro_f1={edata.get('macro_f1'):.4f}, "
+                        f"baseline_f1={edata.get('baseline_macro_f1'):.4f}, retrain_staged={edata.get('retrain_staged')}",
+                        severity="warning",
+                    )
+    except Exception as e:
+        logger.debug("5G error-trigger-check skipped (%s)", e)
 
 
 def wait_for_services(fastapi_url: str, max_wait: int = 180):
@@ -461,6 +538,9 @@ def main():
             # Pass a real measured error rate here once live prediction
             # outcomes (predictions vs. observed labels) are available.
 
+            # --- Automated 5G flow drift monitoring (records Prometheus oran_5g_drift_share + alerts) ---
+            _check_5g_flow_drift(fastapi_url)
+
             # --- Decision Engine Evaluation ---
             decision = decision_engine.evaluate(
                 accuracy=accuracy,
@@ -515,10 +595,20 @@ def main():
                     if result.get('promoted'):
                         drift_detector.load_reference_from_influx(minutes=120)
                         _notify_fastapi_reload(fastapi_url)
+                        notify_event(
+                            "Model Promoted",
+                            f"v{result.get('registered_version')} ({result['model_type']}) F1={result['f1_score']:.4f} trigger={decision.trigger}",
+                            severity="info",
+                        )
                     else:
                         logger.warning(
                             f"Challenger v{result.get('registered_version')} kept out of serving: "
                             f"{result.get('gate', {}).get('reason')}"
+                        )
+                        notify_event(
+                            "Challenger Rejected",
+                            f"v{result.get('registered_version')} kept out of serving: {result.get('gate', {}).get('reason')}",
+                            severity="warning",
                         )
                 else:
                     logger.warning("Retraining returned None. Will try again after next cycle.")
@@ -531,6 +621,11 @@ def main():
                         run_id=None,
                         success=False,
                     ))
+                    notify_event(
+                        "Retraining Failed",
+                        f"trigger={decision.trigger} reason={decision.reason}",
+                        severity="critical",
+                    )
 
                 # Sync history to FastAPI dashboard
                 _share_retraining_history(fastapi_url, decision_engine)

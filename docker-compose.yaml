@@ -20,12 +20,15 @@ networks:
 
 volumes:
   zookeeper_data:
+  zookeeper_log:
   kafka_data:
   influxdb_data:
   influxdb_config:
   mlflow_db:
   mlflow_artifacts:
   grafana_data:
+  prometheus_data:
+  api_state:
 
 services:
   zookeeper:
@@ -43,6 +46,9 @@ services:
       ZOOKEEPER_4LW_COMMANDS_WHITELIST: "ruok"
     volumes:
       - zookeeper_data:/var/lib/zookeeper/data
+      # Every change since the last snapshot lives here. Without it `down` then `up`
+      # forgets new topics, and Kafka refuses the ones it still has on disk.
+      - zookeeper_log:/var/lib/zookeeper/log
     healthcheck:
       test: ["CMD-SHELL", "echo ruok | nc localhost 2181 || exit 1"]
       interval: 10s
@@ -156,17 +162,14 @@ services:
     hostname: mlflow
     networks:
       - oran-net
-    ports:
-      - "${BIND_ADDR:-127.0.0.1}:5000:5000"
-    # Shared group 10001 + setgid (2775) + umask 002 grants group read/write to
-    # mlflow, mlops-pipeline (uid/gid 10001), and fastapi-app (gid 10001) while
-    # stripping world-writable permissions (o-w, no 0777/0666 artifacts).
+    expose:
+      - "5000"
+    # The fastapi-app service mounts the same artifacts volume and must be able
+    # to create registered_model_meta inside model dirs as an unprivileged user.
+    # Both sides share gid 10001: the artifact dirs are setgid (see the entrypoints),
+    # and umask 002 keeps new files writable by that group and by nobody else.
     command: >
-      sh -c "mkdir -p /mlflow/artifacts /mlflow/db &&
-      chgrp -R 10001 /mlflow/artifacts 2>/dev/null || true &&
-      chmod -R g+rwX,o-w /mlflow/artifacts 2>/dev/null || true &&
-      find /mlflow/artifacts -type d -exec chmod 2775 {} + 2>/dev/null || true &&
-      umask 002 && exec mlflow server
+      sh -c "umask 002 && exec mlflow server
       --backend-store-uri sqlite:////mlflow/db/mlflow.db
       --default-artifact-root /mlflow/artifacts
       --host 0.0.0.0
@@ -240,6 +243,9 @@ services:
       ANOMALY_PROBABILITY: ${ANOMALY_PROBABILITY:-0.10}
       USE_REAL_DATASET: ${USE_REAL_DATASET:-true}
       DATASET_PATH: /data/Dataset_Clean_ML.csv
+      # The simulated RAN in the twin fetches the RIC's actions from the API.
+      FASTAPI_URL: http://fastapi-app:8000
+      API_KEY: ${API_KEY:?API_KEY must be set}
     volumes:
       # ~319 MB, deliberately not baked into the image. Mounted at the /data
       # location that the Dockerfile creates and config.py documents.
@@ -266,6 +272,40 @@ services:
       timeout: 5s
       retries: 3
       start_period: 40s
+    logging: *default-logging
+    restart: unless-stopped
+
+  # Entry point for a live source: CSV files in ./incoming or POST :8100/telemetry.
+  live-connector:
+    build:
+      context: ./digital_twin
+      dockerfile: Dockerfile
+    container_name: oran-live-connector
+    command: ["python", "live_connector.py"]
+    networks:
+      - oran-net
+    ports:
+      - "${BIND_ADDR:-127.0.0.1}:8100:8100"
+    environment:
+      KAFKA_BROKER: kafka:9092
+      KAFKA_TOPIC: ${KAFKA_TOPIC:-5g_metrics}
+      USE_REAL_DATASET: "false"
+      API_KEY: ${API_KEY:?API_KEY must be set}
+    volumes:
+      - ./incoming:/incoming
+    depends_on:
+      kafka:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request;urllib.request.urlopen('http://127.0.0.1:8100/health',timeout=3)\""]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    deploy:
+      resources:
+        limits:
+          memory: 128M
     logging: *default-logging
     restart: unless-stopped
 
@@ -328,6 +368,8 @@ services:
       # Answer within seconds when MLflow is down (default: minutes of retries).
       MLFLOW_HTTP_REQUEST_TIMEOUT: "5"
       MLFLOW_HTTP_REQUEST_MAX_RETRIES: "1"
+      # Accounts, sessions, audit trail and the incident log (SQLite).
+      APP_DB: /state/app.db
       # Guards the mutating endpoints via the X-API-Key header. No fallback:
       # those routes fail closed (503) if this is missing.
       API_KEY: ${API_KEY:?API_KEY must be set}
@@ -343,17 +385,16 @@ services:
       GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.6-flash}
       GEMINI_TIMEOUT_SEC: ${GEMINI_TIMEOUT_SEC:-60}
       GEMINI_MAX_CALLS_PER_MIN: ${GEMINI_MAX_CALLS_PER_MIN:-20}
-      SUGGESTIONS_CACHE_TTL_SEC: ${SUGGESTIONS_CACHE_TTL_SEC:-60}
-      # Optional outbound alerting (Telegram Bot API and/or generic JSON Webhook).
+      # Optional alerting (leave empty to disable)
+      ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}
       TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
       TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
-      ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}
-      ALERT_COOLDOWN_SEC: ${ALERT_COOLDOWN_SEC:-120}
-      ALERT_STREAM_ENABLED: ${ALERT_STREAM_ENABLED:-false}
-      ALERT_STREAM_COOLDOWN_SEC: ${ALERT_STREAM_COOLDOWN_SEC:-1800}
-      ALERT_ANOMALY_THRESHOLD: ${ALERT_ANOMALY_THRESHOLD:-0.95}
+      ALERT_COOLDOWN_SEC: ${ALERT_COOLDOWN_SEC:-60}
     volumes:
       - mlflow_artifacts:/mlflow/artifacts
+      - api_state:/state
+      - ./Lower_Layer_Data.db:/data/Lower_Layer_Data.db:ro
+      - ./evaluation/results:/eval_results:ro
     depends_on:
       mlflow:
         condition: service_healthy
@@ -390,8 +431,9 @@ services:
       MLFLOW_TRACKING_URI: ${MLFLOW_TRACKING_URI:-http://mlflow:5000}
       MODEL_NAME: ${MODEL_NAME:-oran_5g_anomaly_detector}
       DRIFT_CHECK_INTERVAL_SEC: ${DRIFT_CHECK_INTERVAL_SEC:-300}
-      RETRAIN_DRIFT_THRESHOLD: ${RETRAIN_DRIFT_THRESHOLD:-0.45}
-      RETRAIN_COOLDOWN_MINUTES: ${RETRAIN_COOLDOWN_MINUTES:-30}
+      RETRAIN_DRIFT_THRESHOLD: ${RETRAIN_DRIFT_THRESHOLD:-0.50}
+      RETRAIN_COOLDOWN_MINUTES: ${RETRAIN_COOLDOWN_MINUTES:-60}
+      PROMOTION_MIN_DELTA: ${PROMOTION_MIN_DELTA:-0.002}
       FASTAPI_URL: http://fastapi-app:8000
       # Posts to /reload and /api/mlops/sync, which now require X-API-Key.
       API_KEY: ${API_KEY:?API_KEY must be set}
@@ -401,6 +443,10 @@ services:
       INITIAL_TRAIN_TARGET_ROWS: ${INITIAL_TRAIN_TARGET_ROWS:-50000}
       INITIAL_TRAIN_DATA_MINUTES: ${INITIAL_TRAIN_DATA_MINUTES:-1440}
       RETRAIN_MIN_ROWS: ${RETRAIN_MIN_ROWS:-20000}
+      # Optional alerting (leave empty to disable)
+      ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}
+      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
     volumes:
       - mlflow_artifacts:/mlflow/artifacts
       - ./Dataset_Clean_ML.csv:/data/Dataset_Clean_ML.csv:ro
@@ -427,6 +473,38 @@ services:
         limits:
           cpus: "2.0"
           memory: 1.5G
+    logging: *default-logging
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    container_name: oran-prometheus
+    hostname: prometheus
+    networks:
+      - oran-net
+    expose:
+      - "9090"
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--storage.tsdb.retention.time=15d"
+      - "--web.route-prefix=/prometheus"
+      - "--web.external-url=/prometheus/"
+    volumes:
+      - ./monitoring/prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - prometheus_data:/prometheus
+    depends_on:
+      - fastapi-app
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:9090/prometheus/-/healthy > /dev/null 2>&1 || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M
     logging: *default-logging
     restart: unless-stopped
 

@@ -21,8 +21,8 @@ if [ "$(id -u)" = "0" ]; then
                 # fastapi-app writes this same volume as its own non-root user.
                 # Group-write + setgid on directories lets any account added to
                 # gid $APP_GID keep publishing models here.
-                chmod -R g+rwX,o-w "$ARTIFACT_DIR" 2>/dev/null || true
-                find "$ARTIFACT_DIR" -type d -exec chmod 2775 {} + 2>/dev/null || true
+                chmod -R g+rwX "$ARTIFACT_DIR" 2>/dev/null || true
+                find "$ARTIFACT_DIR" -type d -exec chmod g+s {} + 2>/dev/null || true
             else
                 echo "entrypoint: WARNING could not chown $ARTIFACT_DIR — artifact logging may fail" >&2
             fi

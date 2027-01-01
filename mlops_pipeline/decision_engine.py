@@ -269,7 +269,8 @@ class AdaptiveDecisionEngine:
     def fetch_model_accuracy(fastapi_url: str) -> Optional[float]:
         """Query FastAPI /api/models/status for current model accuracy."""
         try:
-            resp = requests.get(f"{fastapi_url}/api/models/status", timeout=5)
+            resp = requests.get(f"{fastapi_url}/api/models/status", timeout=5,
+                                headers={"X-API-Key": os.getenv("API_KEY", "").strip()})
             if resp.status_code == 200:
                 data = resp.json()
                 acc = data.get("accuracy")

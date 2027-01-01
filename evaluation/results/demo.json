@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T21:59:22.712117+00:00",
+  "generated_at": "2026-12-30T22:04:03.537128+00:00",
   "checks": [
     {
       "check": "interference: fault detected",
@@ -17,9 +17,9 @@
       "detail": ""
     },
     {
-      "check": "interference: remediation (simulated) restores state",
+      "check": "interference: action runs on the simulated RAN and its outcome is measured",
       "passed": true,
-      "detail": ""
+      "detail": "remediated_successfully"
     },
     {
       "check": "congestion: fault detected",
@@ -37,9 +37,9 @@
       "detail": ""
     },
     {
-      "check": "congestion: remediation (simulated) restores state",
+      "check": "congestion: action runs on the simulated RAN and its outcome is measured",
       "passed": true,
-      "detail": ""
+      "detail": "remediated_successfully"
     },
     {
       "check": "coverage_hole: fault detected",
@@ -57,9 +57,9 @@
       "detail": ""
     },
     {
-      "check": "coverage_hole: remediation (simulated) restores state",
+      "check": "coverage_hole: action runs on the simulated RAN and its outcome is measured",
       "passed": true,
-      "detail": ""
+      "detail": "not_recovered"
     },
     {
       "check": "latency_storm: fault detected",
@@ -77,9 +77,9 @@
       "detail": ""
     },
     {
-      "check": "latency_storm: remediation (simulated) restores state",
+      "check": "latency_storm: action runs on the simulated RAN and its outcome is measured",
       "passed": true,
-      "detail": ""
+      "detail": "remediated_successfully"
     },
     {
       "check": "call_drop_wave: fault detected",
@@ -97,24 +97,29 @@
       "detail": ""
     },
     {
-      "check": "call_drop_wave: remediation (simulated) restores state",
+      "check": "call_drop_wave: action runs on the simulated RAN and its outcome is measured",
       "passed": true,
-      "detail": ""
+      "detail": "remediated_successfully"
     },
     {
       "check": "CSV upload trains in background",
       "passed": true,
-      "detail": "Training complete! Accuracy: 100.0%, F1: 100.0%, Precision: 100.0%, Recall: 100."
+      "detail": "Training complete (temporal split). Final test: Accuracy: 100.0%, F1: 100.0%, Pr"
+    },
+    {
+      "check": "uploaded data is split by time, with a separate promotion holdout",
+      "passed": true,
+      "detail": "{\"train\": 561, \"val\": 153, \"promotion\": 153, \"test\": 153, \"unseen_cells\": 27}"
     },
     {
       "check": "custom-schema upload leaves the champion alone",
       "passed": true,
-      "detail": "v15"
+      "detail": "v150"
     },
     {
-      "check": "forecast served",
+      "check": "next hourly reading is forecast",
       "passed": true,
-      "detail": "KEUR_ASS02_e1"
+      "detail": "demo_call_drop_wave"
     },
     {
       "check": "incident report",

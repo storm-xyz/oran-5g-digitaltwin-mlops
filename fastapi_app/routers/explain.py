@@ -3,15 +3,13 @@ Explainability, SHAP attribution, and AI Telecom Copilot insights endpoints.
 """
 
 import logging
-import os
-import threading
 import time
 from collections import deque
 from datetime import datetime, timezone
 import pandas as pd
 from fastapi import APIRouter, HTTPException, Depends
 
-from core.security import require_api_key
+from core.security import require_viewer
 
 from schemas import (
     CopilotExplanationResponse,
@@ -21,7 +19,7 @@ from schemas import (
 )
 from core.state import model_manager, shap_explainer, latest_metrics_store, latest_metrics_global, state_lock
 from core.config import GEMINI_MAX_CALLS_PER_MIN
-from rca_engine import classify_telecom_anomaly, generate_copilot_explanation
+from rca_engine import classify_telecom_anomaly, generate_copilot_explanation, reading
 from services.gemini_service import ask_gemini, suggest_actions
 
 logger = logging.getLogger(__name__)
@@ -34,12 +32,6 @@ DEFAULT_CELL_ID = "POUT02_e11_b"
 # Enough to stop a hammering browser tab from burning the Gemini quota; move to
 # Redis if the API ever runs more than one replica.
 _gemini_calls = deque(maxlen=1000)
-
-# Short TTL cache for /api/copilot/suggestions so repeated dashboard loads
-# return in milliseconds instead of waiting ~20s for Gemini and burning quota.
-_SUGGESTIONS_CACHE_TTL_SEC = float(os.getenv("SUGGESTIONS_CACHE_TTL_SEC", "60"))
-_suggestions_cache_lock = threading.Lock()
-_suggestions_cache: dict = {}
 
 
 def _rate_limit():
@@ -69,13 +61,13 @@ def _current_context():
         }
 
     is_anom = (
-        float(latest.get("prb_util_dl", 0) or 0) > 80 or
-        float(latest.get("sinr_avg", 18) or 18) < 8 or
-        float(latest.get("latency_ms", 10) or 10) > 50 or
-        float(latest.get("kpi_dcr", 0) or 0) > 0.05 or
-        float(latest.get("kpi_rrc_sr", 100) or 100) < 99.0 or
-        float(latest.get("cell_availability", 100) or 100) < 99.0 or
-        float(latest.get("handover_success_rate", 100) or 100) < 95.0
+        reading(latest, "prb_util_dl", 0) > 80 or
+        reading(latest, "sinr_avg", 18) < 8 or
+        reading(latest, "latency_ms", 10) > 50 or
+        reading(latest, "kpi_dcr", 0) > 0.05 or
+        reading(latest, "kpi_rrc_sr", 100) < 99.0 or
+        reading(latest, "cell_availability", 100) < 99.0 or
+        reading(latest, "handover_success_rate", 100) < 95.0
     )
 
     rca = classify_telecom_anomaly(latest) if is_anom else None
@@ -136,7 +128,7 @@ async def get_copilot_explanation():
 
 # Both routes below are sync `def` on purpose: the Gemini call is blocking I/O,
 # so FastAPI runs them in its threadpool instead of stalling the event loop.
-@router.post('/api/copilot/ask', response_model=CopilotAskResponse, dependencies=[Depends(require_api_key)])
+@router.post('/api/copilot/ask', response_model=CopilotAskResponse, dependencies=[Depends(require_viewer)])
 def ask_copilot(payload: CopilotAskRequest):
     """Answers a free-text engineer question, grounded on the live KPIs + RCA diagnosis."""
     _rate_limit()
@@ -154,40 +146,13 @@ def ask_copilot(payload: CopilotAskRequest):
 @router.get('/api/copilot/suggestions', response_model=CopilotSuggestionsResponse)
 def get_copilot_suggestions(count: int = 3):
     """Near-RT RIC optimisation suggestions for the HITL console, generated from the live KPIs."""
-    bounded_count = max(1, min(count, 5))
-    latest, rca, explanation = _current_context()
-    cache_key = (
-        explanation.get("status"),
-        latest.get("cell_id"),
-        rca.get("failure_mode_id") if rca else None,
-        bounded_count,
-    )
-    now = time.monotonic()
-    if _SUGGESTIONS_CACHE_TTL_SEC > 0:
-        with _suggestions_cache_lock:
-            cached = _suggestions_cache.get(cache_key)
-            if cached and (now - cached[0]) < _SUGGESTIONS_CACHE_TTL_SEC:
-                suggestions, source, generated_at = cached[1]
-                return CopilotSuggestionsResponse(
-                    suggestions=suggestions,
-                    source=source,
-                    status=explanation["status"],
-                    generated_at=generated_at,
-                )
-
     _rate_limit()
-    suggestions, source = suggest_actions(latest, explanation, rca, count=bounded_count)
-    generated_at = datetime.now(timezone.utc).isoformat()
-    if _SUGGESTIONS_CACHE_TTL_SEC > 0:
-        with _suggestions_cache_lock:
-            _suggestions_cache[cache_key] = (now, (suggestions, source, generated_at))
-            if len(_suggestions_cache) > 64:
-                oldest_key = min(_suggestions_cache, key=lambda k: _suggestions_cache[k][0])
-                _suggestions_cache.pop(oldest_key, None)
+    latest, rca, explanation = _current_context()
+    suggestions, source = suggest_actions(latest, explanation, rca, count=max(1, min(count, 5)))
 
     return CopilotSuggestionsResponse(
         suggestions=suggestions,
         source=source,
         status=explanation["status"],
-        generated_at=generated_at
+        generated_at=datetime.now(timezone.utc).isoformat()
     )

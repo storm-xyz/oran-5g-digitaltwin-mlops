@@ -22,7 +22,7 @@ export const TelecomKpiGrid = ({
   // 1. Active Base Station / Cell Loads
   const prbNum = hasTelemetry && metrics.prb_util_dl != null ? Number(metrics.prb_util_dl) : null;
   const prbUtil = prbNum !== null ? prbNum.toFixed(1) : '—';
-  const uesCount = hasTelemetry && metrics.connected_ues != null ? metrics.connected_ues : '—';
+  const uesCount = hasTelemetry && metrics.connected_ues != null ? Math.round(Number(metrics.connected_ues)) : '—';
   const cqi = hasTelemetry && metrics.cqi_avg != null ? Number(metrics.cqi_avg).toFixed(1) : '—';
   const throughput = hasTelemetry && metrics.dl_throughput_mbps != null ? Number(metrics.dl_throughput_mbps).toFixed(1) : '—';
 
@@ -179,7 +179,7 @@ export const TelecomKpiGrid = ({
             <div className="flex items-center justify-between text-xs text-[#57534E] font-mono font-medium">
               <span>RAM: <strong className="text-[#1C1917]">{memoryPercent}{memoryPercent !== '—' ? '%' : ''}</strong></span>
               <span className={inCooldown ? 'text-[#D97706] font-bold' : hasEngineStats ? 'text-[#059669] font-bold' : 'text-[#57534E]'}>
-                {!hasEngineStats ? 'Not synced' : inCooldown ? 'Cooldown' : 'Worker Ready'}
+                {!retrainingData ? 'Syncing...' : !hasEngineStats ? 'Not synced' : inCooldown ? 'Cooldown' : 'Worker Ready'}
               </span>
             </div>
             <div className="w-full bg-[#EAE5DA] h-1.5 rounded-full overflow-hidden">

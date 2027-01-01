@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Operations · O-RAN 5G Digital Twin</title><link rel="stylesheet" href="/pages/page.css">
+<style>header{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:16px 24px;background:#fff;border-bottom:1px solid var(--line)}
+header nav{display:flex;gap:16px;align-items:center}main{max-width:1120px;margin:24px auto;padding:0 16px}
+#user-form{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:16px 0 0}#message{min-height:24px;margin:8px 0 0}</style></head>
+<body>
+<header><h1>Operations</h1><nav><span id="who" class="muted"></span><a href="/">Dashboard</a><a href="/#oran5g">5G O-RAN Lab</a><a id="nav-mlflow" href="/mlflow/" hidden>MLflow</a><a id="nav-prom" href="/prometheus/" hidden>Prometheus</a><button id="out" class="quiet">Sign out</button></nav></header>
+<main>
+<p id="problem" class="bad" role="alert"></p>
+<section><h2>Early warning</h2><p id="warning-note" class="muted"></p>
+<div class="scroll"><table><thead><tr><th>Cell</th><th>Now</th><th>Risk in 3 readings</th><th>Risk in 6 readings</th></tr></thead><tbody id="cells"></tbody></table></div></section>
+<section><h2>Actions and their measured result</h2><p class="muted">Actions run on the simulated network, not a real one.</p>
+<div class="scroll"><table><thead><tr><th>Time</th><th>Who</th><th>Cell</th><th>Action</th><th>Result</th></tr></thead><tbody id="actions"></tbody></table></div></section>
+<section><h2>Incident log</h2><p id="incident-note" class="muted"></p>
+<div class="scroll"><table><thead><tr><th>Time</th><th>Cell</th><th>Diagnosis</th><th>Probability</th></tr></thead><tbody id="incidents"></tbody></table></div></section>
+<section id="audit-section" hidden><h2>Audit trail</h2><p class="muted">Every sign-in and change, with the account that made it.</p>
+<div class="scroll"><table><thead><tr><th>Time</th><th>Who</th><th>What</th><th>Status</th></tr></thead><tbody id="audit"></tbody></table></div></section>
+<section id="users-section" hidden><h2>Accounts</h2><p class="muted">A viewer reads. An engineer also runs actions. An admin also manages models, data and accounts. Saving an existing name resets its password.</p>
+<div class="scroll"><table><thead><tr><th>Username</th><th>Role</th><th></th></tr></thead><tbody id="users"></tbody></table></div>
+<form id="user-form"><div><label for="u">Username</label><input id="u" required minlength="3" maxlength="32" autocomplete="off"></div>
+<div><label for="p">Password (10+ characters)</label><input id="p" type="password" required minlength="10" autocomplete="new-password"></div>
+<div><label for="r">Role</label><select id="r"><option>viewer</option><option>engineer</option><option>admin</option></select></div>
+<button>Save account</button></form><p id="message" role="status"></p></section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const time = (iso) => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('en-GB', {dateStyle: 'medium', timeStyle: 'medium'}); };
+const percent = (v) => v == null ? '–' : `${Math.round(v * 100)}%`;
+async function api(path, options) {
+  const answer = await fetch(path, options);
+  if (answer.status === 401) { location.replace('/login?next=/ops'); throw new Error('Signed out'); }
+  const body = await answer.json().catch(() => ({}));
+  if (!answer.ok) throw new Error(typeof body.detail === 'string' ? body.detail : `Request failed (${answer.status})`);
+  return body;
+}
+// Cells are text or [text, class]; textContent keeps cell names from being read as HTML.
+function rows(id, list, empty) {
+  const body = $(id); body.replaceChildren();
+  for (const cells of list.length ? list : [[[empty, 'muted']]]) {
+    const tr = body.insertRow();
+    for (const cell of cells) {
+      const td = tr.insertCell();
+      if (cell instanceof Node) td.append(cell);
+      else { const [text, name] = Array.isArray(cell) ? cell : [cell]; td.textContent = text ?? ''; if (name) td.className = name; }
+      if (!list.length) td.colSpan = 5;
+    }
+  }
+}
+const RESULT = {remediated_successfully: ['Recovered', 'ok'], not_recovered: ['Did not recover', 'bad'], no_feedback: ['No reading afterwards', 'warn']};
+async function refresh() {
+  const [early, actions, log] = await Promise.all([api('/api/early-warning'), api('/api/ric/remediations'), api('/api/incidents?limit=30')]);
+  const live = Object.entries(early.live_since_start).filter(([, v]) => v.precision != null)
+    .map(([h, v]) => `${percent(v.precision)} of ${v.hits + v.false_alarms} warnings at ${h} readings were right`).join('; ');
+  $('warning-note').textContent = early.ready
+    ? `One reading is one hour of measurement. ${live ? 'Since the last restart, ' + live + '.' : 'No warning has reached its time yet, so live accuracy is not known.'}`
+    : 'The early-warning model is not loaded.';
+  const risk = (c, h) => [percent(c.risk[h]) + (c.warning[h] && !c.in_fault_now ? ' – warning' : ''), c.warning[h] && !c.in_fault_now ? 'warn' : ''];
+  rows('cells', early.cells.slice(0, 20).map((c) => [c.cell_id, c.in_fault_now ? ['In fault', 'bad'] : ['Healthy', 'ok'], risk(c, 3), risk(c, 6)]), 'Waiting for 6 readings from a cell.');
+  rows('actions', actions.remediations.slice(0, 20).map((a) => [time(a.timestamp), a.actor || '–', a.cell_id, a.action_type, RESULT[a.status] || ['Not measured', 'muted']]), 'No action has been run yet.');
+  $('incident-note').textContent = `${log.total.toLocaleString('en')} stored. The newest 30 are shown, and the log is kept across restarts.`;
+  rows('incidents', log.incidents.map((i) => [time(i.timestamp), i.cell_id, i.rca_info?.name_en, percent(i.anomaly_probability)]), 'No incident has been recorded.');
+}
+async function loadAudit() {
+  const {entries} = await api('/api/audit?limit=50');
+  rows('audit', entries.map((e) => [time(e.ts), e.role ? `${e.actor} (${e.role})` : e.actor, e.action, [e.status, e.status >= 400 ? 'bad' : '']]), 'Nothing recorded yet.');
+}
+async function loadUsers() {
+  const {users} = await api('/api/users');
+  rows('users', users.map((u) => {
+    const button = document.createElement('button');
+    button.className = 'quiet'; button.textContent = `Delete ${u.username}`;
+    button.onclick = async () => {
+      if (!confirm(`Delete the account ${u.username}?`)) return;
+      try { await api(`/api/users/${encodeURIComponent(u.username)}`, {method: 'DELETE'}); $('message').textContent = `${u.username} deleted.`; await loadUsers(); }
+      catch (e) { $('message').textContent = e.message; }
+    };
+    return [u.username, u.role, button];
+  }), 'No accounts.');
+}
+$('user-form').onsubmit = async (event) => {
+  event.preventDefault();
+  try {
+    await api('/api/users', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({username: $('u').value.trim(), password: $('p').value, role: $('r').value})});
+    $('message').textContent = `${$('u').value.trim()} saved.`; event.target.reset(); await loadUsers();
+  } catch (e) { $('message').textContent = e.message; }
+};
+$('out').onclick = async () => { await fetch('/api/auth/logout', {method: 'POST'}); location.replace('/login'); };
+(async () => {
+  const me = await api('/api/auth/me');
+  $('who').textContent = `${me.username} (${me.role})`;
+  const engineer = me.role !== 'viewer';
+  $('audit-section').hidden = !engineer;
+  if (me.role === 'admin') { $('users-section').hidden = false; $('nav-mlflow').hidden = false; $('nav-prom').hidden = false; await loadUsers(); }
+  const tick = async () => {
+    try { await refresh(); if (engineer) await loadAudit(); $('problem').textContent = ''; }
+    catch (e) { $('problem').textContent = `Could not refresh: ${e.message}`; }
+  };
+  await tick(); setInterval(tick, 5000);
+})().catch((e) => { $('problem').textContent = e.message; });
+</script></body></html>

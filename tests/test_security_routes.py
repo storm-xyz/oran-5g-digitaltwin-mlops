@@ -1,6 +1,6 @@
 """
-Every mutating HTTP route must refuse requests without a valid X-API-Key.
-Routes are enumerated from the app, so a new unprotected one fails this test.
+Every HTTP route except the few in OPEN_PATHS must refuse requests that carry neither
+a login session nor a valid X-API-Key. Routes are enumerated from the app, so a new unprotected one fails this test.
 """
 
 import os
@@ -22,12 +22,14 @@ ROUTES = sorted(
     (method.upper(), path)
     for path, operations in main.app.openapi()["paths"].items()
     for method in operations
-    if method in {"post", "put", "patch", "delete"}
+    if path not in main.OPEN_PATHS
 )
 
 
-def test_there_are_mutating_routes():
-    assert len(ROUTES) >= 8, ROUTES
+def test_routes_are_found():
+    assert len(ROUTES) >= 35, ROUTES
+    assert main.OPEN_PATHS == {"/ops", "/health", "/api/health", "/metrics", "/login", "/api/auth/login",
+                               "/pages/page.css", "/pages/session.js"}
 
 
 @pytest.mark.parametrize("method,path", ROUTES)

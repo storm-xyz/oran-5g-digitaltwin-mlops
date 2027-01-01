@@ -1,0 +1,27 @@
+{
+  "generated_at": "2026-12-31T02:34:07.318334+00:00",
+  "stack": "srsRAN Project (release_24_10 gNB) + srsRAN_4G (release_23_11 srsUE) + Open5GS 5G Core (ZMQ virtual RF)",
+  "rf_profile": "5G NR SA, Band 3 FDD, 10 MHz BW, 15 kHz SCS, ZMQ base_srate=11.52 MSps",
+  "ngap_connected": true,
+  "rrc_connected": true,
+  "pdu_session_ip": "10.45.0.2",
+  "baseline": {
+    "ping": {
+      "loss_pct": 0.0,
+      "rtt_min_ms": 19.985,
+      "rtt_avg_ms": 31.473,
+      "rtt_max_ms": 43.017
+    },
+    "iperf_mbps": 25.58
+  },
+  "after_tc_tbf_1_5mbit": {
+    "ping": {
+      "loss_pct": 0.0,
+      "rtt_min_ms": 19.985,
+      "rtt_avg_ms": 37.405,
+      "rtt_max_ms": 43.363
+    },
+    "iperf_mbps": 1.258
+  },
+  "honest_disclosure": "Software 5G NR gNB + 5G Core over ZeroMQ virtual RF (no physical SDR/RF antenna)."
+}

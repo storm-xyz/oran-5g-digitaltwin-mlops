@@ -48,6 +48,25 @@ def _validate_time_bound(value, name):
     )
 
 
+def keep_measured(df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Training and drift must see measurements only. Leaves out injected and simulated
+    faults (SIM_*), load-test cells, and readings with no measurement time, which come
+    from scenarios and tests. A purely synthetic twin has no measurement time at all:
+    its data is then kept.
+    """
+    keep = pd.Series(True, index=df.index)
+    if 'source_hour' in df.columns and df['source_hour'].notna().any():
+        keep &= df['source_hour'].notna()
+    if 'anomaly_type' in df.columns:
+        keep &= ~df['anomaly_type'].astype(str).str.startswith('SIM_')
+    if 'cell_id' in df.columns:
+        keep &= ~df['cell_id'].astype(str).str.startswith('loadtest_')
+    if not keep.all():
+        logger.info(f"Left out {int((~keep).sum())} simulated or test readings.")
+    return df[keep].reset_index(drop=True)
+
+
 class InfluxLoader:
     def __init__(self):
         self.url = os.getenv("INFLUXDB_URL", "http://influxdb:8086")
@@ -112,6 +131,7 @@ class InfluxLoader:
                 result.rename(columns={'_time': 'timestamp'}, inplace=True)
                 result['timestamp'] = pd.to_datetime(result['timestamp']).dt.tz_localize(None)
 
+            result = keep_measured(result)
             logger.info(f"Loaded {len(result)} rows from InfluxDB.")
             return result
         except Exception as e:

@@ -1,0 +1,14 @@
+:root{--ink:#1c1917;--text:#44403c;--muted:#57534e;--line:#e7e2d8;--paper:#fff;--bg:#faf8f5;--accent:#0f766e;--bad:#b91c1c;--warn:#b45309;--ok:#047857}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.55 "Plus Jakarta Sans",Inter,system-ui,"Segoe UI",sans-serif}
+h1{font-size:22px;line-height:1.3;margin:0;color:var(--ink)} h2{font-size:17px;margin:0 0 4px;color:var(--ink)}
+p{margin:0 0 12px;max-width:75ch} a{color:var(--accent)}
+label{display:block;font-weight:600;color:var(--ink);margin:0 0 4px}
+input,select,button{font:inherit;padding:9px 12px;border-radius:8px;border:1px solid #cfc8bb;background:var(--paper);color:var(--ink);min-height:42px}
+button{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600;cursor:pointer}
+button.quiet{background:var(--paper);color:var(--ink);border-color:#cfc8bb} button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid #5eead4;outline-offset:2px}
+section{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 20px}
+.scroll{overflow-x:auto} table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--muted);font-weight:600} th,td{padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.bad{color:var(--bad);font-weight:600}.warn{color:var(--warn);font-weight:600}.ok{color:var(--ok);font-weight:600}.muted{color:var(--muted)}

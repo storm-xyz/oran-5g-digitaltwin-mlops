@@ -18,11 +18,11 @@ Copy the code and the dataset. `.env` is not copied: the VM creates its own secr
 ```powershell
 $h = "$dns.$loc.cloudapp.azure.com"
 git archive -o code.tar HEAD
-scp code.tar Dataset_Clean_ML.csv "oran@${h}:"
-ssh "oran@$h" "mkdir -p app && tar xf code.tar -C app && mv Dataset_Clean_ML.csv app/ && bash app/deploy/azure/setup-vm.sh $h"
+scp code.tar Dataset_Clean_ML.csv Lower_Layer_Data.db "oran@${h}:"
+ssh "oran@$h" "mkdir -p app && tar xf code.tar -C app && mv Dataset_Clean_ML.csv Lower_Layer_Data.db app/ && bash app/deploy/azure/setup-vm.sh $h"
 ```
 
-The site address, login and operator key are in `~/oran-access.txt` on the VM.
+The site address, site login, app account and service key are in `~/oran-access.txt` on the VM.
 
 The VM is billed while it is allocated, and its disk and public IP are billed until deleted:
 

@@ -1,0 +1,414 @@
+{
+  "generated_at": "2026-12-31T00:10:58.400224+00:00",
+  "simulator": "ns-3.41 dynamic mid-simulation route steering onto 1.5 Mbps TbfQueueDisc scrubber",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "trigger_time_s": 5.0,
+  "summary": {
+    "baseline_1_0_to_2_5s_delay_ms": 7.25,
+    "attack_3_0_to_5_0s_delay_ms": 68.33,
+    "post_trigger_mitigated_5_5_to_8_0s_delay_ms": 7.42,
+    "post_trigger_unmitigated_5_5_to_8_0s_delay_ms": 68.45,
+    "attack_attacker_mbps": 8.62,
+    "post_trigger_mitigated_attacker_mbps": 1.46,
+    "post_trigger_unmitigated_attacker_mbps": 8.58
+  },
+  "mitigated_bins": [
+    {
+      "t_start": 0.0,
+      "t_end": 0.5,
+      "delay_mean_ms": 0.0,
+      "delay_sd_ms": 0.0,
+      "delay_ci95": [
+        0.0,
+        0.0
+      ],
+      "attacker_mean_mbps": 0.0,
+      "attacker_sd_mbps": 0.0
+    },
+    {
+      "t_start": 0.5,
+      "t_end": 1.0,
+      "delay_mean_ms": 7.22,
+      "delay_sd_ms": 0.04,
+      "delay_ci95": [
+        7.19,
+        7.25
+      ],
+      "attacker_mean_mbps": 0.0,
+      "attacker_sd_mbps": 0.0
+    },
+    {
+      "t_start": 1.0,
+      "t_end": 1.5,
+      "delay_mean_ms": 7.23,
+      "delay_sd_ms": 0.03,
+      "delay_ci95": [
+        7.2,
+        7.25
+      ],
+      "attacker_mean_mbps": 0.0,
+      "attacker_sd_mbps": 0.0
+    },
+    {
+      "t_start": 1.5,
+      "t_end": 2.0,
+      "delay_mean_ms": 7.25,
+      "delay_sd_ms": 0.04,
+      "delay_ci95": [
+        7.22,
+        7.28
+      ],
+      "attacker_mean_mbps": 0.0,
+      "attacker_sd_mbps": 0.0
+    },
+    {
+      "t_start": 2.0,
+      "t_end": 2.5,
+      "delay_mean_ms": 7.27,
+      "delay_sd_ms": 0.05,
+      "delay_ci95": [
+        7.24,
+        7.31
+      ],
+      "attacker_mean_mbps": 0.0,
+      "attacker_sd_mbps": 0.0
+    },
+    {
+      "t_start": 2.5,
+      "t_end": 3.0,
+      "delay_mean_ms": 37.48,
+      "delay_sd_ms": 13.84,
+      "delay_ci95": [
+        27.58,
+        47.38
+      ],
+      "attacker_mean_mbps": 6.804,
+      "attacker_sd_mbps": 1.805
+    },
+    {
+      "t_start": 3.0,
+      "t_end": 3.5,
+      "delay_mean_ms": 70.46,
+      "delay_sd_ms": 8.9,
+      "delay_ci95": [
+        64.09,
+        76.83
+      ],
+      "attacker_mean_mbps": 8.782,
+      "attacker_sd_mbps": 0.391
+    },
+    {
+      "t_start": 3.5,
+      "t_end": 4.0,
+      "delay_mean_ms": 68.69,
+      "delay_sd_ms": 9.79,
+      "delay_ci95": [
+        61.69,
+        75.69
+      ],
+      "attacker_mean_mbps": 8.675,
+      "attacker_sd_mbps": 0.425
+    },
+    {
+      "t_start": 4.0,
+      "t_end": 4.5,
+      "delay_mean_ms": 65.17,
+      "delay_sd_ms": 15.7,
+      "delay_ci95": [
+        53.94,
+        76.4
+      ],
+      "attacker_mean_mbps": 8.308,
+      "attacker_sd_mbps": 1.097
+    },
+    {
+      "t_start": 4.5,
+      "t_end": 5.0,
+      "delay_mean_ms": 68.98,
+      "delay_sd_ms": 10.99,
+      "delay_ci95": [
+        61.11,
+        76.84
+      ],
+      "attacker_mean_mbps": 8.717,
+      "attacker_sd_mbps": 0.448
+    },
+    {
+      "t_start": 5.0,
+      "t_end": 5.5,
+      "delay_mean_ms": 19.42,
+      "delay_sd_ms": 3.79,
+      "delay_ci95": [
+        16.71,
+        22.13
+      ],
+      "attacker_mean_mbps": 2.584,
+      "attacker_sd_mbps": 0.466
+    },
+    {
+      "t_start": 5.5,
+      "t_end": 6.0,
+      "delay_mean_ms": 7.4,
+      "delay_sd_ms": 0.08,
+      "delay_ci95": [
+        7.34,
+        7.46
+      ],
+      "attacker_mean_mbps": 1.459,
+      "attacker_sd_mbps": 0.0
+    },
+    {
+      "t_start": 6.0,
+      "t_end": 6.5,
+      "delay_mean_ms": 7.41,
+      "delay_sd_ms": 0.06,
+      "delay_ci95": [
+        7.37,
+        7.45
+      ],
+      "attacker_mean_mbps": 1.448,
+      "attacker_sd_mbps": 0.036
+    },
+    {
+      "t_start": 6.5,
+      "t_end": 7.0,
+      "delay_mean_ms": 7.42,
+      "delay_sd_ms": 0.06,
+      "delay_ci95": [
+        7.37,
+        7.46
+      ],
+      "attacker_mean_mbps": 1.459,
+      "attacker_sd_mbps": 0.0
+    },
+    {
+      "t_start": 7.0,
+      "t_end": 7.5,
+      "delay_mean_ms": 7.45,
+      "delay_sd_ms": 0.06,
+      "delay_ci95": [
+        7.4,
+        7.49
+      ],
+      "attacker_mean_mbps": 1.465,
+      "attacker_sd_mbps": 0.009
+    },
+    {
+      "t_start": 7.5,
+      "t_end": 8.0,
+      "delay_mean_ms": 7.43,
+      "delay_sd_ms": 0.07,
+      "delay_ci95": [
+        7.38,
+        7.48
+      ],
+      "attacker_mean_mbps": 1.47,
+      "attacker_sd_mbps": 0.01
+    }
+  ],
+  "unmitigated_bins": [
+    {
+      "t_start": 0.0,
+      "t_end": 0.5,
+      "delay_mean_ms": 0.0,
+      "delay_sd_ms": 0.0,
+      "delay_ci95": [
+        0.0,
+        0.0
+      ],
+      "attacker_mean_mbps": 0.0,
+      "attacker_sd_mbps": 0.0
+    },
+    {
+      "t_start": 0.5,
+      "t_end": 1.0,
+      "delay_mean_ms": 7.22,
+      "delay_sd_ms": 0.04,
+      "delay_ci95": [
+        7.19,
+        7.25
+      ],
+      "attacker_mean_mbps": 0.0,
+      "attacker_sd_mbps": 0.0
+    },
+    {
+      "t_start": 1.0,
+      "t_end": 1.5,
+      "delay_mean_ms": 7.23,
+      "delay_sd_ms": 0.03,
+      "delay_ci95": [
+        7.2,
+        7.25
+      ],
+      "attacker_mean_mbps": 0.0,
+      "attacker_sd_mbps": 0.0
+    },
+    {
+      "t_start": 1.5,
+      "t_end": 2.0,
+      "delay_mean_ms": 7.25,
+      "delay_sd_ms": 0.04,
+      "delay_ci95": [
+        7.22,
+        7.28
+      ],
+      "attacker_mean_mbps": 0.0,
+      "attacker_sd_mbps": 0.0
+    },
+    {
+      "t_start": 2.0,
+      "t_end": 2.5,
+      "delay_mean_ms": 7.27,
+      "delay_sd_ms": 0.05,
+      "delay_ci95": [
+        7.24,
+        7.31
+      ],
+      "attacker_mean_mbps": 0.0,
+      "attacker_sd_mbps": 0.0
+    },
+    {
+      "t_start": 2.5,
+      "t_end": 3.0,
+      "delay_mean_ms": 37.48,
+      "delay_sd_ms": 13.84,
+      "delay_ci95": [
+        27.58,
+        47.38
+      ],
+      "attacker_mean_mbps": 6.804,
+      "attacker_sd_mbps": 1.805
+    },
+    {
+      "t_start": 3.0,
+      "t_end": 3.5,
+      "delay_mean_ms": 70.46,
+      "delay_sd_ms": 8.9,
+      "delay_ci95": [
+        64.09,
+        76.83
+      ],
+      "attacker_mean_mbps": 8.782,
+      "attacker_sd_mbps": 0.391
+    },
+    {
+      "t_start": 3.5,
+      "t_end": 4.0,
+      "delay_mean_ms": 68.69,
+      "delay_sd_ms": 9.79,
+      "delay_ci95": [
+        61.69,
+        75.69
+      ],
+      "attacker_mean_mbps": 8.675,
+      "attacker_sd_mbps": 0.425
+    },
+    {
+      "t_start": 4.0,
+      "t_end": 4.5,
+      "delay_mean_ms": 65.17,
+      "delay_sd_ms": 15.7,
+      "delay_ci95": [
+        53.94,
+        76.4
+      ],
+      "attacker_mean_mbps": 8.308,
+      "attacker_sd_mbps": 1.097
+    },
+    {
+      "t_start": 4.5,
+      "t_end": 5.0,
+      "delay_mean_ms": 68.98,
+      "delay_sd_ms": 10.99,
+      "delay_ci95": [
+        61.11,
+        76.84
+      ],
+      "attacker_mean_mbps": 8.717,
+      "attacker_sd_mbps": 0.448
+    },
+    {
+      "t_start": 5.0,
+      "t_end": 5.5,
+      "delay_mean_ms": 68.37,
+      "delay_sd_ms": 11.18,
+      "delay_ci95": [
+        60.37,
+        76.37
+      ],
+      "attacker_mean_mbps": 8.548,
+      "attacker_sd_mbps": 0.858
+    },
+    {
+      "t_start": 5.5,
+      "t_end": 6.0,
+      "delay_mean_ms": 69.99,
+      "delay_sd_ms": 10.44,
+      "delay_ci95": [
+        62.52,
+        77.46
+      ],
+      "attacker_mean_mbps": 8.757,
+      "attacker_sd_mbps": 0.494
+    },
+    {
+      "t_start": 6.0,
+      "t_end": 6.5,
+      "delay_mean_ms": 67.02,
+      "delay_sd_ms": 14.76,
+      "delay_ci95": [
+        56.46,
+        77.58
+      ],
+      "attacker_mean_mbps": 8.381,
+      "attacker_sd_mbps": 1.061
+    },
+    {
+      "t_start": 6.5,
+      "t_end": 7.0,
+      "delay_mean_ms": 69.66,
+      "delay_sd_ms": 9.18,
+      "delay_ci95": [
+        63.09,
+        76.23
+      ],
+      "attacker_mean_mbps": 8.598,
+      "attacker_sd_mbps": 0.668
+    },
+    {
+      "t_start": 7.0,
+      "t_end": 7.5,
+      "delay_mean_ms": 69.55,
+      "delay_sd_ms": 7.71,
+      "delay_ci95": [
+        64.04,
+        75.07
+      ],
+      "attacker_mean_mbps": 8.734,
+      "attacker_sd_mbps": 0.269
+    },
+    {
+      "t_start": 7.5,
+      "t_end": 8.0,
+      "delay_mean_ms": 66.01,
+      "delay_sd_ms": 14.14,
+      "delay_ci95": [
+        55.9,
+        76.12
+      ],
+      "attacker_mean_mbps": 8.408,
+      "attacker_sd_mbps": 0.851
+    }
+  ]
+}

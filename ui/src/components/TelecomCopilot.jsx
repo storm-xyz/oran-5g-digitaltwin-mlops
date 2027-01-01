@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
   Bot,
   Sparkles,
@@ -11,6 +11,7 @@ import {
 import { apiGet, apiPost } from '../api/client';
 
 export const TelecomCopilot = ({ anomalyEvent = null }) => {
+  const [contextMode, setContextMode] = useState('5g'); // '5g' | 'lte'
   const [lang, setLang] = useState('ar'); // 'ar' or 'en'
   const [copilotData, setCopilotData] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -18,11 +19,14 @@ export const TelecomCopilot = ({ anomalyEvent = null }) => {
   const [customQuery, setCustomQuery] = useState('');
   const [conversation, setConversation] = useState([]);
   const [asking, setAsking] = useState(false);
+  const lastExplainRef = useRef(0);
 
   const fetchCopilotExplanation = useCallback(() => {
+    lastExplainRef.current = Date.now();
     setLoading(true);
     setExplainError(null);
-    apiGet('/api/copilot/explain', { timeout: 15000 })
+    const url = contextMode === '5g' ? '/api/5g/copilot/explain' : '/api/copilot/explain';
+    apiGet(url, { timeout: 15000 })
       .then((data) => {
         if (data) setCopilotData(data);
       })
@@ -30,10 +34,18 @@ export const TelecomCopilot = ({ anomalyEvent = null }) => {
         setExplainError(err.message || 'Unable to fetch AI Copilot summary.');
       })
       .finally(() => setLoading(false));
-  }, []);
+  }, [contextMode]);
 
+  // Refresh immediately when switching context mode
   useEffect(() => {
     fetchCopilotExplanation();
+  }, [contextMode, fetchCopilotExplanation]);
+
+  // Throttle automatic refreshes triggered by high-frequency anomaly events
+  useEffect(() => {
+    if (Date.now() - lastExplainRef.current >= 10000) {
+      fetchCopilotExplanation();
+    }
   }, [anomalyEvent, fetchCopilotExplanation]);
 
   const ask = (questionEn, questionAr) => {
@@ -43,7 +55,8 @@ export const TelecomCopilot = ({ anomalyEvent = null }) => {
     setConversation((prev) => [...prev, { sender: 'user', text: question }]);
     setAsking(true);
 
-    apiPost('/api/copilot/ask', { question, lang }, { timeout: 45000, includeApiKey: true })
+    const askUrl = contextMode === '5g' ? '/api/5g/copilot/ask' : '/api/copilot/ask';
+    apiPost(askUrl, { question, lang }, { timeout: 45000, includeApiKey: true })
       .then((data) =>
         setConversation((prev) => [
           ...prev,
@@ -114,8 +127,24 @@ export const TelecomCopilot = ({ anomalyEvent = null }) => {
           </div>
         </div>
 
-        {/* Language Switcher & Refresh */}
-        <div className="flex items-center gap-2">
+        {/* Context Switcher, Language Switcher & Refresh */}
+        <div className="flex flex-wrap items-center gap-2">
+          <div className="flex items-center rounded-lg border border-[#DDD5C7] overflow-hidden text-[11px] font-mono font-bold">
+            <button
+              type="button"
+              onClick={() => setContextMode('5g')}
+              className={`px-2.5 py-1.5 cursor-pointer ${contextMode === '5g' ? 'bg-[#0F766E] text-white' : 'bg-[#FAF8F5] text-[#57534E]'}`}
+            >
+              5G Security
+            </button>
+            <button
+              type="button"
+              onClick={() => setContextMode('lte')}
+              className={`px-2.5 py-1.5 cursor-pointer ${contextMode === 'lte' ? 'bg-[#0F766E] text-white' : 'bg-[#FAF8F5] text-[#57534E]'}`}
+            >
+              LTE Radio
+            </button>
+          </div>
           <button
             type="button"
             onClick={() => setLang(lang === 'ar' ? 'en' : 'ar')}
@@ -199,38 +228,39 @@ export const TelecomCopilot = ({ anomalyEvent = null }) => {
           <button
             type="button"
             onClick={() =>
-              ask(
-                'What is the root cause of the current anomaly?',
-                'ما هو السبب الجذري للعطل الحالي في الشبكة؟'
-              )
+              contextMode === '5g'
+                ? ask('What attacks were detected in the latest 5G Kafka stream?', 'ما هي الهجمات المكتشفة في آخر بث Kafka للـ 5G؟')
+                : ask('What is the root cause of the current anomaly?', 'ما هو السبب الجذري للعطل الحالي في الشبكة؟')
             }
             disabled={asking}
             className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#FAF8F5] hover:bg-[#F2ECE1] border border-[#DDD5C7] text-[#57534E] transition cursor-pointer disabled:opacity-40"
           >
-            {isRtl ? 'ما هو السبب الجذري للعطل؟' : 'Explain Root Cause'}
+            {contextMode === '5g'
+              ? (isRtl ? 'حالة بث هجمات 5G' : 'Latest 5G Stream Attacks')
+              : (isRtl ? 'ما هو السبب الجذري للعطل؟' : 'Explain Root Cause')}
           </button>
 
           <button
             type="button"
             onClick={() =>
-              ask(
-                'How does this affect connected 5G users (QoS)?',
-                'كيف يؤثر هذا العطل على جودة خدمة المستخدمين (QoS)؟'
-              )
+              contextMode === '5g'
+                ? ask('What is the latest 5G RF drift status?', 'ما حالة انحراف (Drift) بيانات 5G الحالية؟')
+                : ask('How does this affect connected 5G users (QoS)?', 'كيف يؤثر هذا العطل على جودة خدمة المستخدمين (QoS)؟')
             }
             disabled={asking}
             className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#FAF8F5] hover:bg-[#F2ECE1] border border-[#DDD5C7] text-[#57534E] transition cursor-pointer disabled:opacity-40"
           >
-            {isRtl ? 'ما هو التأثير على المستخدمين؟' : 'User QoS Impact'}
+            {contextMode === '5g'
+              ? (isRtl ? 'حالة انحراف 5G (Drift)' : '5G Drift Status')
+              : (isRtl ? 'ما هو التأثير على المستخدمين؟' : 'User QoS Impact')}
           </button>
 
           <button
             type="button"
             onClick={() =>
-              ask(
-                'What is the recommended O-RAN RIC mitigation?',
-                'ما هو الإجراء الموصى به لمعالجة هذا الخلل ذاتياً؟'
-              )
+              contextMode === '5g'
+                ? ask('What simulated 5G Security xApp action is recommended?', 'ما إجراء Security xApp المحاكى الموصى به؟')
+                : ask('What is the recommended O-RAN RIC mitigation?', 'ما هو الإجراء الموصى به لمعالجة هذا الخلل ذاتياً؟')
             }
             disabled={asking}
             className="px-3 py-1.5 rounded-lg text-xs font-semibold bg-[#FAF8F5] hover:bg-[#F2ECE1] border border-[#DDD5C7] text-[#57534E] transition cursor-pointer disabled:opacity-40"

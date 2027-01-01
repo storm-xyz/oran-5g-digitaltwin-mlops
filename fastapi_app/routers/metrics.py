@@ -4,16 +4,17 @@ Network topology built from the cells that are actually reporting.
 
 from fastapi import APIRouter
 from core.state import latest_metrics_store, state_lock
+from rca_engine import reading
 
 router = APIRouter(tags=["Topology & Visualizations"])
 
 
 def _is_degraded(m: dict) -> bool:
     return (
-        float(m.get("prb_util_dl", 0) or 0) > 85 or
-        float(m.get("sinr_avg", 18) or 18) < 8 or
-        float(m.get("latency_ms", 10) or 10) > 50 or
-        float(m.get("kpi_dcr", 0) or 0) > 0.05
+        reading(m, "prb_util_dl", 0) > 85 or
+        reading(m, "sinr_avg", 18) < 8 or
+        reading(m, "latency_ms", 10) > 50 or
+        reading(m, "kpi_dcr", 0) > 0.05
     )
 
 

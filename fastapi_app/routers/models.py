@@ -11,9 +11,8 @@ from schemas import (
     ModelInfoResponse, ReloadResponse, RollbackResponse,
     ModelBenchmarkItem, ModelBenchmarkResponse
 )
-from core.security import require_api_key
+from core.security import require_admin
 from core.state import model_manager, shap_explainer, startup_time
-from services.alert_notifier import notify_alert
 from services.inference_service import pick_metric
 
 logger = logging.getLogger(__name__)
@@ -21,7 +20,7 @@ logger = logging.getLogger(__name__)
 router = APIRouter(tags=["Model Management"])
 
 
-@router.post('/reload', response_model=ReloadResponse, dependencies=[Depends(require_api_key)])
+@router.post('/reload', response_model=ReloadResponse, dependencies=[Depends(require_admin)])
 async def reload_model():
     """Reloads the latest model version from MLflow."""
     old_version = model_manager.model_version
@@ -31,20 +30,6 @@ async def reload_model():
         raw_model = model_manager.get_raw_model()
         if raw_model:
             shap_explainer.update_model(raw_model, model_manager.model_version or "")
-
-        if model_manager.model_version and model_manager.model_version != old_version:
-            notify_alert(
-                key=f"model_reload:{model_manager.model_version}",
-                text=(
-                    f"✅ O-RAN Model Hot-Reloaded: v{old_version or 'none'} → "
-                    f"v{model_manager.model_version} ({model_manager.model_type or 'MLflow'})"
-                ),
-                metadata={
-                    "previous_version": old_version,
-                    "new_version": model_manager.model_version,
-                    "model_type": model_manager.model_type,
-                },
-            )
 
         return ReloadResponse(
             status="success",
@@ -94,7 +79,7 @@ async def api_models_status():
 @router.get('/api/models/history')
 async def api_models_history():
     """Returns full model version history from MLflow."""
-    versions = model_manager.get_all_registered_versions()
+    versions = await run_in_threadpool(model_manager.get_all_registered_versions)
     local_history = model_manager.get_version_history()
     return {
         "registered_versions": versions,
@@ -104,7 +89,7 @@ async def api_models_history():
     }
 
 
-@router.post('/api/models/rollback/{version}', dependencies=[Depends(require_api_key)])
+@router.post('/api/models/rollback/{version}', dependencies=[Depends(require_admin)])
 async def api_rollback(version: str):
     """Rollback to a specific model version."""
     old_version = model_manager.model_version
@@ -120,12 +105,6 @@ async def api_rollback(version: str):
         raw_model = model_manager.get_raw_model()
         if raw_model:
             shap_explainer.update_model(raw_model, model_manager.model_version or "")
-
-        notify_alert(
-            key=f"model_rollback:{version}",
-            text=f"⚠️ O-RAN Model Rollback: v{old_version or 'none'} → v{version} ({model_manager.model_type or 'MLflow'})",
-            metadata={"previous_version": old_version, "rollback_version": version},
-        )
 
         return RollbackResponse(
             status="success",
@@ -215,7 +194,7 @@ async def get_model_benchmarks_endpoint():
         raise HTTPException(status_code=503, detail=f"MLflow unavailable: {str(e)[:150]}")
 
 
-@router.post('/api/mlops/sync', dependencies=[Depends(require_api_key)])
+@router.post('/api/mlops/sync', dependencies=[Depends(require_admin)])
 async def api_mlops_sync(data: dict):
     """Receives retraining history and engine stats from the MLOps pipeline."""
     model_manager.sync_retraining_data(
@@ -225,7 +204,7 @@ async def api_mlops_sync(data: dict):
     return {"status": "synced"}
 
 
-@router.post('/api/drift/sync', dependencies=[Depends(require_api_key)])
+@router.post('/api/drift/sync', dependencies=[Depends(require_admin)])
 async def api_drift_sync(data: dict):
     """Receives drift status from the MLOps pipeline."""
     model_manager.set_drift_status(data)

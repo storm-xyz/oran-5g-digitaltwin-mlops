@@ -16,7 +16,7 @@ fi
 INFLUXDB_ORG="${INFLUXDB_ORG:-oran_lab}"
 INFLUXDB_BUCKET="${INFLUXDB_BUCKET:-five_g_metrics}"
 GRAFANA_URL="http://localhost:${GRAFANA_PORT:-3001}"
-MLFLOW_URL="http://localhost:5000"
+MLFLOW_URL="http://localhost/mlflow"
 FASTAPI_URL="http://localhost:${FASTAPI_PORT:-8000}"
 INFLUXDB_URL="http://localhost:8086"
 
@@ -137,7 +137,7 @@ while true; do
             ;;
         13)
             echo "📦 عدد نسخ النموذج في MLflow:"
-            curl -s "${MLFLOW_URL}/api/2.0/mlflow/registered-models/get?name=${MODEL_NAME:-oran_5g_anomaly_detector}" 2>&1 | grep -o '"version":' | wc -l
+            docker exec -e M="${MODEL_NAME:-oran_5g_anomaly_detector}" oran-mlflow python -c "import os; from mlflow import MlflowClient; print(len(MlflowClient('http://localhost:5000').search_model_versions('name=\'' + os.environ['M'] + '\'')))"
             echo ""
             ;;
         14)

@@ -136,7 +136,7 @@ export const CellTopologyMap = ({
                 Nominal
               </span>
               <span className="flex items-center gap-1.5 text-[#9F1239] font-bold">
-                <span className="w-2 h-2 rounded-full bg-[#E11D48] animate-ping" />
+                <span className="w-2 h-2 rounded-full bg-[#E11D48] animate-pulse" />
                 Anomaly Active
               </span>
             </div>

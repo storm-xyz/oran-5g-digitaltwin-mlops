@@ -1,0 +1,329 @@
+{
+  "generated_at": "2026-12-31T21:04:30.896890+00:00",
+  "lower_layer_control_vs_traffic": {
+    "total_rows": 45244,
+    "by_class_all_days": {
+      "Benign": {
+        "n_rows": 10664,
+        "days": [
+          "2025-05-09",
+          "2025-05-12",
+          "2025-05-13",
+          "2025-05-15",
+          "2025-07-01"
+        ],
+        "pucch_snr_mean": 18.88,
+        "pucch_snr_median": 20.0,
+        "pucch_snr_p10": 18.0,
+        "pusch_snr_mean": 20.14,
+        "pusch_snr_median": 18.5,
+        "pusch_snr_p10": 15.0,
+        "pucch_minus_pusch_mean": -1.26,
+        "dl_bler_mean": 0.0616,
+        "ul_bler_mean": 0.0768,
+        "in_sync_pct": 100.0,
+        "cqi_mean": 14.9
+      },
+      "BruteForce": {
+        "n_rows": 3057,
+        "days": [
+          "2025-06-27"
+        ],
+        "pucch_snr_mean": 19.64,
+        "pucch_snr_median": 20.0,
+        "pucch_snr_p10": 18.0,
+        "pusch_snr_mean": 20.11,
+        "pusch_snr_median": 19.5,
+        "pusch_snr_p10": 17.5,
+        "pucch_minus_pusch_mean": -0.47,
+        "dl_bler_mean": 0.0583,
+        "ul_bler_mean": 0.0643,
+        "in_sync_pct": 100.0,
+        "cqi_mean": 15.0
+      },
+      "DDoS": {
+        "n_rows": 15084,
+        "days": [
+          "2025-07-01"
+        ],
+        "pucch_snr_mean": 13.44,
+        "pucch_snr_median": 18.0,
+        "pucch_snr_p10": 1.0,
+        "pusch_snr_mean": 12.86,
+        "pusch_snr_median": 16.5,
+        "pusch_snr_p10": 1.5,
+        "pucch_minus_pusch_mean": 0.58,
+        "dl_bler_mean": 0.3536,
+        "ul_bler_mean": 0.4263,
+        "in_sync_pct": 100.0,
+        "cqi_mean": 14.32
+      },
+      "DoS": {
+        "n_rows": 4721,
+        "days": [
+          "2025-06-27",
+          "2025-07-01"
+        ],
+        "pucch_snr_mean": 17.55,
+        "pucch_snr_median": 19.0,
+        "pucch_snr_p10": 3.0,
+        "pusch_snr_mean": 17.1,
+        "pusch_snr_median": 18.5,
+        "pusch_snr_p10": 2.0,
+        "pucch_minus_pusch_mean": 0.44,
+        "dl_bler_mean": 0.157,
+        "ul_bler_mean": 0.2024,
+        "in_sync_pct": 100.0,
+        "cqi_mean": 14.77
+      },
+      "Probe": {
+        "n_rows": 8445,
+        "days": [
+          "2025-06-25"
+        ],
+        "pucch_snr_mean": 19.69,
+        "pucch_snr_median": 20.0,
+        "pucch_snr_p10": 18.0,
+        "pusch_snr_mean": 20.24,
+        "pusch_snr_median": 18.5,
+        "pusch_snr_p10": 16.5,
+        "pucch_minus_pusch_mean": -0.55,
+        "dl_bler_mean": 0.0283,
+        "ul_bler_mean": 0.0497,
+        "in_sync_pct": 100.0,
+        "cqi_mean": 15.0
+      },
+      "Web Attacks": {
+        "n_rows": 3273,
+        "days": [
+          "2025-06-30"
+        ],
+        "pucch_snr_mean": 19.46,
+        "pucch_snr_median": 19.0,
+        "pucch_snr_p10": 18.0,
+        "pusch_snr_mean": 19.45,
+        "pusch_snr_median": 19.0,
+        "pusch_snr_p10": 16.5,
+        "pucch_minus_pusch_mean": 0.01,
+        "dl_bler_mean": 0.0766,
+        "ul_bler_mean": 0.0856,
+        "in_sync_pct": 100.0,
+        "cqi_mean": 14.99
+      }
+    },
+    "same_day_controlled_2025_07_01": {
+      "Benign": {
+        "n_rows": 2357,
+        "days": [
+          "2025-07-01"
+        ],
+        "pucch_snr_mean": 15.95,
+        "pucch_snr_median": 19.0,
+        "pucch_snr_p10": 1.0,
+        "pusch_snr_mean": 16.42,
+        "pusch_snr_median": 18.5,
+        "pusch_snr_p10": 2.5,
+        "pucch_minus_pusch_mean": -0.47,
+        "dl_bler_mean": 0.2246,
+        "ul_bler_mean": 0.2737,
+        "in_sync_pct": 100.0,
+        "cqi_mean": 14.57
+      },
+      "DDoS": {
+        "n_rows": 15084,
+        "days": [
+          "2025-07-01"
+        ],
+        "pucch_snr_mean": 13.44,
+        "pucch_snr_median": 18.0,
+        "pucch_snr_p10": 1.0,
+        "pusch_snr_mean": 12.86,
+        "pusch_snr_median": 16.5,
+        "pusch_snr_p10": 1.5,
+        "pucch_minus_pusch_mean": 0.58,
+        "dl_bler_mean": 0.3536,
+        "ul_bler_mean": 0.4263,
+        "in_sync_pct": 100.0,
+        "cqi_mean": 14.32
+      },
+      "DoS": {
+        "n_rows": 1633,
+        "days": [
+          "2025-07-01"
+        ],
+        "pucch_snr_mean": 13.59,
+        "pucch_snr_median": 18.0,
+        "pucch_snr_p10": 1.0,
+        "pusch_snr_mean": 12.6,
+        "pusch_snr_median": 16.5,
+        "pusch_snr_p10": 1.5,
+        "pucch_minus_pusch_mean": 0.98,
+        "dl_bler_mean": 0.3233,
+        "ul_bler_mean": 0.4047,
+        "in_sync_pct": 100.0,
+        "cqi_mean": 14.32
+      }
+    },
+    "confounding_note": "All-day averages mix May (clean high-SNR) and June/July (lower-SNR) days due to 53-day drift. Use same_day_controlled_2025_07_01 for an unconfounded Benign vs DDoS channel comparison."
+  },
+  "zeek_conn_state_full_1_72m": {
+    "total_flows": 1723817,
+    "by_class": {
+      "benign": {
+        "n_flows": 170865,
+        "clean_SF_pct": 89.04,
+        "unanswered_S0_pct": 4.94,
+        "blocked_REJ_pct": 0.01,
+        "reset_aborted_pct": 1.74,
+        "incomplete_pct": 3.39
+      },
+      "bruteforce": {
+        "n_flows": 28566,
+        "clean_SF_pct": 82.55,
+        "unanswered_S0_pct": 8.49,
+        "blocked_REJ_pct": 3.62,
+        "reset_aborted_pct": 1.35,
+        "incomplete_pct": 2.07
+      },
+      "ddos": {
+        "n_flows": 420282,
+        "clean_SF_pct": 4.16,
+        "unanswered_S0_pct": 11.79,
+        "blocked_REJ_pct": 9.32,
+        "reset_aborted_pct": 50.77,
+        "incomplete_pct": 22.81
+      },
+      "dos": {
+        "n_flows": 632507,
+        "clean_SF_pct": 2.87,
+        "unanswered_S0_pct": 24.87,
+        "blocked_REJ_pct": 50.65,
+        "reset_aborted_pct": 14.95,
+        "incomplete_pct": 5.57
+      },
+      "probe": {
+        "n_flows": 183293,
+        "clean_SF_pct": 2.38,
+        "unanswered_S0_pct": 23.71,
+        "blocked_REJ_pct": 72.47,
+        "reset_aborted_pct": 1.1,
+        "incomplete_pct": 0.17
+      },
+      "web": {
+        "n_flows": 288304,
+        "clean_SF_pct": 99.57,
+        "unanswered_S0_pct": 0.25,
+        "blocked_REJ_pct": 0.0,
+        "reset_aborted_pct": 0.03,
+        "incomplete_pct": 0.06
+      }
+    },
+    "interpretation": "Zeek conn_state serves as an L4 signaling/completion proxy: REJ = rejected/blocked connection, S0 = unanswered attempt (SYN without reply), RSTO/RSTOS0/RSTR = aborted/reset connection, SF = normal finish."
+  },
+  "srsran_nr_channel_counts": {
+    "generated_at": "2026-12-31T21:04:28.870387+00:00",
+    "source_logs_present": {
+      "gnb": true,
+      "ue": true,
+      "ue_stdout": true
+    },
+    "groups": [
+      {
+        "group": "Broadcast & Paging",
+        "channels": [
+          {
+            "channel": "PBCH",
+            "gnb_hits": 1,
+            "ue_hits": 0
+          },
+          {
+            "channel": "SIB1",
+            "gnb_hits": 2,
+            "ue_hits": 4
+          },
+          {
+            "channel": "Paging",
+            "gnb_hits": 2,
+            "ue_hits": 0
+          }
+        ]
+      },
+      {
+        "group": "Random Access (Contention)",
+        "channels": [
+          {
+            "channel": "PRACH",
+            "gnb_hits": 6,
+            "ue_hits": 7
+          },
+          {
+            "channel": "RACH",
+            "gnb_hits": 2,
+            "ue_hits": 7
+          },
+          {
+            "channel": "RAR",
+            "gnb_hits": 1,
+            "ue_hits": 3
+          }
+        ]
+      },
+      {
+        "group": "Control Channels (Signaling)",
+        "channels": [
+          {
+            "channel": "PDCCH",
+            "gnb_hits": 6530,
+            "ue_hits": 1011470
+          },
+          {
+            "channel": "PUCCH",
+            "gnb_hits": 5172,
+            "ue_hits": 8816
+          },
+          {
+            "channel": "SRB0",
+            "gnb_hits": 5,
+            "ue_hits": 4
+          },
+          {
+            "channel": "SRB1",
+            "gnb_hits": 95,
+            "ue_hits": 1586
+          },
+          {
+            "channel": "rrcSetup",
+            "gnb_hits": 2,
+            "ue_hits": 3
+          }
+        ]
+      },
+      {
+        "group": "Traffic Channels (User Data)",
+        "channels": [
+          {
+            "channel": "PDSCH",
+            "gnb_hits": 10714,
+            "ue_hits": 15149
+          },
+          {
+            "channel": "PUSCH",
+            "gnb_hits": 7145,
+            "ue_hits": 2962
+          },
+          {
+            "channel": "DRB",
+            "gnb_hits": 67607,
+            "ue_hits": 81289
+          }
+        ]
+      }
+    ],
+    "note": "Exact substring event counts from captured srsRAN Project gNB + srsUE logs (ZeroMQ virtual RF; 10s ping + iperf3 session)."
+  },
+  "honest_boundaries": [
+    "MO (Call Originated) vs MT (Call Terminated) are NOT separated in Dataset_Clean_ML.csv (both aggregated into KPI_RRC_SR).",
+    "MIB/SIB broadcast drop, Paging failure rate, PRACH preamble collision rate, and PDCCH CCE blocking require commercial OSS PM counters not present in public datasets.",
+    "srsRAN channel counts come from real software 5G NR SA logs over ZeroMQ virtual RF (not a commercial RF tower)."
+  ]
+}

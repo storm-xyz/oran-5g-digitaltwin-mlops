@@ -1,7 +1,10 @@
 """
-Network State Forecaster
-=========================
+Hourly Next-Reading Forecaster
+==============================
 Per-cell estimate of the next reading: the mean of that cell's last 6 readings.
+The source data is hourly, so the next reading is the next hour of measurement
+(the twin replays one such reading every couple of seconds). This is the only
+horizon served.
 
 Chosen on measurement, not taste: in evaluation/results/FORECAST.md (real hourly
 KPIs) the 6-reading mean or persistence beat a linear trend for every KPI and
@@ -74,8 +77,6 @@ class NetworkForecaster:
         if len(history) < self._window:
             return {
                 'status': 'insufficient_data',
-                'objective': 'hourly_next_reading_forecast',
-                'horizon_unit': 'hourly_reading',
                 'message': f'Need {self._window} readings for one cell, have {len(history)}',
                 'cell_id': cell_id,
                 'horizons': [],
@@ -110,16 +111,13 @@ class NetworkForecaster:
 
         return {
             'status': 'ok',
-            'objective': 'hourly_next_reading_forecast',
-            'horizon_unit': 'hourly_reading',
             'generated_at': datetime.now(timezone.utc).isoformat(),
             'cell_id': cell_id,
-            'method': f'mean of last {self._window} hourly readings',
+            'method': f'mean of last {self._window} readings',
+            'horizon': 'next hourly reading',
             'data_points_used': len(history),
             'horizons': [{
                 'horizon_steps': 1,
-                'horizon_hours': 1,
-                'horizon_unit': 'hourly_reading',
                 'projected_kpis': projected,
                 'trends_per_reading': trends,
                 'risk_level': risk_level,

@@ -1,0 +1,344 @@
+{
+ "generated_at": "2026-12-30T19:24:26.199938+00:00",
+ "dataset_name": "NetsLab-5GORAN-IDD (OpenAirInterface 5G + USRP SDRs)",
+ "note": "Real measured 5G RF/MAC & flow data with ground-truth cyber/traffic attack labels (NOT natural tower hardware faults).",
+ "lower_layer": {
+  "rows": 45244,
+  "duplicates": 0,
+  "date_min": "2025-05-09 14:05:06.701000+00:00",
+  "date_max": "2025-07-01 13:09:17.835000+00:00",
+  "unique_cells": 1,
+  "unique_ues": 9,
+  "categories": {
+   "DDoS": 15084,
+   "Benign": 10664,
+   "Probe": 8445,
+   "DoS": 4721,
+   "Web Attacks": 3273,
+   "BruteForce": 3057
+  },
+  "subcategories": {
+   "Benign": 10664,
+   "Probe_OsFingerprinting": 6036,
+   "DDoS_UDP": 4458,
+   "DDoS_SYN": 3568,
+   "DDoS_ICMP": 3294,
+   "Probe_PortScan": 2409,
+   "DDoS_ACK": 1934,
+   "DDoS_Slowloris": 1830,
+   "BruteForce_SSH": 1666,
+   "BruteForce_FTP": 1391,
+   "DoS_Slowloris": 1104,
+   "Web_HTTP_Bruteforce": 1098,
+   "DoS_UDP": 1040,
+   "DoS_ICMP": 1037,
+   "DoS_SYN": 892,
+   "Web_XSS": 783,
+   "Web_SQL_Injection": 752,
+   "DoS_ACK": 648,
+   "Web_Directory_Bruteforce": 640
+  },
+  "rf_features": [
+   "dlMcs",
+   "dlBler",
+   "ulMcs",
+   "ulBler",
+   "ri",
+   "phr",
+   "pcmax",
+   "rsrq",
+   "sinr",
+   "rsrp",
+   "rssi",
+   "cqi",
+   "pucchSnr",
+   "puschSnr"
+  ],
+  "mac_only_features": [
+   "dlMcs",
+   "dlBler",
+   "ulMcs",
+   "ulBler",
+   "ri",
+   "phr",
+   "pcmax",
+   "cqi"
+  ],
+  "models": {
+   "xgb_rf_all_14_stratified": {
+    "n": 11311,
+    "pos_rate": 0.7643,
+    "precision": 0.9682,
+    "recall": 0.9907,
+    "f1": 0.9794,
+    "roc_auc": 0.9897,
+    "pr_auc": 0.9963
+   },
+   "rf_rf_all_14_stratified": {
+    "n": 11311,
+    "pos_rate": 0.7643,
+    "precision": 0.9612,
+    "recall": 0.9927,
+    "f1": 0.9767,
+    "roc_auc": 0.9885,
+    "pr_auc": 0.9959
+   },
+   "xgb_mac_only_8_no_rsrp_sinr_stratified": {
+    "n": 11311,
+    "pos_rate": 0.7643,
+    "precision": 0.9104,
+    "recall": 0.9737,
+    "f1": 0.941,
+    "roc_auc": 0.9434,
+    "pr_auc": 0.979
+   },
+   "rf_mac_only_8_no_rsrp_sinr_stratified": {
+    "n": 11311,
+    "pos_rate": 0.7643,
+    "precision": 0.9084,
+    "recall": 0.978,
+    "f1": 0.9419,
+    "roc_auc": 0.9429,
+    "pr_auc": 0.9788
+   },
+   "iforest_label_free_rf_all_14": {
+    "n": 37780,
+    "pos_rate": 0.9153,
+    "precision": 0.9091,
+    "recall": 0.9047,
+    "f1": 0.9069,
+    "roc_auc": 0.5345,
+    "pr_auc": 0.9374
+   },
+   "iforest_label_free_mac_only_8": {
+    "n": 37780,
+    "pos_rate": 0.9153,
+    "precision": 0.9223,
+    "recall": 0.8659,
+    "f1": 0.8932,
+    "roc_auc": 0.6105,
+    "pr_auc": 0.933
+   }
+  },
+  "leave_one_attack_out": {
+   "rf_all_14": {
+    "BruteForce": {
+     "n": 6257,
+     "pos_rate": 0.4886,
+     "precision": 0.5178,
+     "recall": 0.9967,
+     "f1": 0.6815,
+     "roc_auc": 0.5138,
+     "pr_auc": 0.4828
+    },
+    "DDoS": {
+     "n": 18284,
+     "pos_rate": 0.825,
+     "precision": 0.8514,
+     "recall": 0.9948,
+     "f1": 0.9175,
+     "roc_auc": 0.6219,
+     "pr_auc": 0.8621
+    },
+    "DoS": {
+     "n": 7921,
+     "pos_rate": 0.596,
+     "precision": 0.6142,
+     "recall": 0.961,
+     "f1": 0.7494,
+     "roc_auc": 0.466,
+     "pr_auc": 0.5765
+    },
+    "Probe": {
+     "n": 11645,
+     "pos_rate": 0.7252,
+     "precision": 0.7254,
+     "recall": 0.8654,
+     "f1": 0.7892,
+     "roc_auc": 0.4111,
+     "pr_auc": 0.6454
+    },
+    "Web Attacks": {
+     "n": 6473,
+     "pos_rate": 0.5056,
+     "precision": 0.5406,
+     "recall": 0.9994,
+     "f1": 0.7016,
+     "roc_auc": 0.5119,
+     "pr_auc": 0.4739
+    }
+   },
+   "mac_only_8": {
+    "BruteForce": {
+     "n": 6257,
+     "pos_rate": 0.4886,
+     "precision": 0.5206,
+     "recall": 0.9764,
+     "f1": 0.6791,
+     "roc_auc": 0.478,
+     "pr_auc": 0.4346
+    },
+    "DDoS": {
+     "n": 18284,
+     "pos_rate": 0.825,
+     "precision": 0.8458,
+     "recall": 0.9763,
+     "f1": 0.9064,
+     "roc_auc": 0.7008,
+     "pr_auc": 0.9004
+    },
+    "DoS": {
+     "n": 7921,
+     "pos_rate": 0.596,
+     "precision": 0.6261,
+     "recall": 0.9716,
+     "f1": 0.7615,
+     "roc_auc": 0.4997,
+     "pr_auc": 0.5837
+    },
+    "Probe": {
+     "n": 11645,
+     "pos_rate": 0.7252,
+     "precision": 0.6808,
+     "recall": 0.6354,
+     "f1": 0.6573,
+     "roc_auc": 0.3521,
+     "pr_auc": 0.6226
+    },
+    "Web Attacks": {
+     "n": 6473,
+     "pos_rate": 0.5056,
+     "precision": 0.5411,
+     "recall": 0.9976,
+     "f1": 0.7016,
+     "roc_auc": 0.6314,
+     "pr_auc": 0.5328
+    }
+   }
+  },
+  "multiclass_macro_f1": {
+   "rf_all_14_stratified": 0.8225
+  },
+  "ue_counts_by_category": {
+   "Benign": {
+    "1": 4265,
+    "2": 4028,
+    "15": 954,
+    "4": 917,
+    "18": 449,
+    "3": 51
+   },
+   "BruteForce": {
+    "1": 3057
+   },
+   "DDoS": {
+    "1": 4362,
+    "4": 4362,
+    "5": 3770,
+    "6": 1144,
+    "13": 592,
+    "2": 427,
+    "15": 427
+   },
+   "DoS": {
+    "1": 4169,
+    "4": 552
+   },
+   "Probe": {
+    "1": 8380,
+    "2": 65
+   },
+   "Web Attacks": {
+    "1": 3273
+   }
+  }
+ },
+ "network_flows": {
+  "total_rows_in_file": 1723817,
+  "sample_rows": 206550,
+  "categories_full_file": {
+   "ddos": 420282,
+   "bruteforce": 28566,
+   "probe": 183293,
+   "web": 288304,
+   "dos": 632507,
+   "benign": 170865
+  },
+  "feature_count": 31,
+  "excluded_leaky_columns": [
+   "uid",
+   "src_ip",
+   "src_port",
+   "dst_ip",
+   "dst_port",
+   "history"
+  ],
+  "models": {
+   "xgb_behavioral_stratified": {
+    "n": 51638,
+    "pos_rate": 0.9003,
+    "precision": 0.9801,
+    "recall": 0.9933,
+    "f1": 0.9866,
+    "roc_auc": 0.9945,
+    "pr_auc": 0.9994
+   },
+   "iforest_label_free_behavioral": {
+    "n": 192136,
+    "pos_rate": 0.9678,
+    "precision": 0.9979,
+    "recall": 0.3036,
+    "f1": 0.4656,
+    "roc_auc": 0.8184,
+    "pr_auc": 0.9919
+   }
+  },
+  "leave_one_attack_out": {
+   "bruteforce": {
+    "n": 9659,
+    "pos_rate": 0.3604,
+    "precision": 0.6962,
+    "recall": 0.7216,
+    "f1": 0.7087,
+    "roc_auc": 0.8801,
+    "pr_auc": 0.7254
+   },
+   "ddos": {
+    "n": 56634,
+    "pos_rate": 0.8909,
+    "precision": 0.9781,
+    "recall": 0.9915,
+    "f1": 0.9848,
+    "roc_auc": 0.9918,
+    "pr_auc": 0.9989
+   },
+   "dos": {
+    "n": 81856,
+    "pos_rate": 0.9245,
+    "precision": 0.9873,
+    "recall": 0.9878,
+    "f1": 0.9875,
+    "roc_auc": 0.9892,
+    "pr_auc": 0.9991
+   },
+   "probe": {
+    "n": 28176,
+    "pos_rate": 0.7807,
+    "precision": 0.9469,
+    "recall": 0.997,
+    "f1": 0.9713,
+    "roc_auc": 0.99,
+    "pr_auc": 0.9971
+   },
+   "web": {
+    "n": 40523,
+    "pos_rate": 0.8475,
+    "precision": 0.9634,
+    "recall": 0.937,
+    "f1": 0.9501,
+    "roc_auc": 0.9545,
+    "pr_auc": 0.9837
+   }
+  }
+ }
+}

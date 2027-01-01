@@ -11,11 +11,14 @@ from typing import List, Dict, Any
 from model_loader import ModelManager
 from shap_explainer import SHAPExplainer
 from forecaster import NetworkForecaster
+from core.store import store
+from early_warning import EarlyWarning
 
 # Core engines
 model_manager = ModelManager()
 shap_explainer = SHAPExplainer()
 forecaster = NetworkForecaster()
+early_warning = EarlyWarning()
 startup_time = datetime.now(timezone.utc)
 
 # Thread lock guarding shared in-memory stores mutated across async & worker threads
@@ -47,6 +50,24 @@ def store_reading(cell_id: str, reading: Dict[str, Any]) -> None:
 # Tracking stores for closed-loop, chaos scenarios, and uploads
 recent_remediations: List[Dict[str, Any]] = []
 recent_chaos_events: List[Dict[str, Any]] = []
+
+recent_warnings: List[Dict[str, Any]] = []
+
+
+def remember(entries: List[Dict[str, Any]], new: List[Dict[str, Any]], keep: int) -> None:
+    """Puts new entries first and keeps the list short. Call with state_lock held."""
+    entries[:0] = new
+    del entries[keep:]
+
+
+def load_history() -> None:
+    """Fills the in-memory lists from the database, so a restart does not empty the dashboard."""
+    with state_lock:
+        anomaly_history[:] = store.events("incident", 100)
+        recent_remediations[:] = store.events("remediation", 50)
+        recent_chaos_events[:] = store.events("chaos", 50)
+        recent_warnings[:] = store.events("warning", 50)
+
 
 upload_status: Dict[str, Any] = {
     "last_upload": None,

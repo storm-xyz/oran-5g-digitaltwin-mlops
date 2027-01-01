@@ -13,6 +13,7 @@ When an anomaly is detected, SHAP tells us *why* — e.g.:
 
 import logging
 import threading
+import warnings
 import numpy as np
 import pandas as pd
 from typing import Optional, Dict, Any
@@ -171,6 +172,8 @@ class SHAPExplainer:
         raw_model = model
         try:
             import shap
+            # After the import, which resets the filters; the message repeats on every prediction.
+            warnings.filterwarnings("ignore", message="LightGBM binary classifier with TreeExplainer")
 
             # TreeExplainer needs the native estimator; anything still wearing
             # its MLflow wrapper is rejected outright with InvalidModelError.

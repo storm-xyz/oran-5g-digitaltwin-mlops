@@ -193,20 +193,26 @@ CHAOS_PRESETS = [
 # -------------------------------------------------------------------
 # Core Classification Logic
 # -------------------------------------------------------------------
+def reading(metrics: Dict[str, Any], key: str, default: float) -> float:
+    """KPI value, or the default when it was not sent. 0 is a real reading (a dead cell)."""
+    value = metrics.get(key)
+    return float(default if value is None else value)
+
+
 def classify_telecom_anomaly(metrics: Dict[str, Any], shap_contributions: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
     """
     Classifies a detected anomaly into a standard O-RAN telecom failure mode.
     Combines direct KPI threshold checks with SHAP feature attribution weights.
     """
-    prb_dl = float(metrics.get("prb_util_dl", 0) or 0)
-    prb_ul = float(metrics.get("prb_util_ul", 0) or 0)
-    ues = float(metrics.get("connected_ues", 0) or 0)
-    sinr = float(metrics.get("sinr_avg", 18) or 18)
-    cqi = float(metrics.get("cqi_avg", 11) or 11)
-    rsrp = float(metrics.get("rsrp_avg", -85) or -85)
-    latency = float(metrics.get("latency_ms", 10) or 10)
-    dcr = float(metrics.get("kpi_dcr", 0) or 0)
-    rrc_sr = float(metrics.get("kpi_rrc_sr", 100) or 100)
+    prb_dl = reading(metrics, "prb_util_dl", 0)
+    prb_ul = reading(metrics, "prb_util_ul", 0)
+    ues = reading(metrics, "connected_ues", 0)
+    sinr = reading(metrics, "sinr_avg", 18)
+    cqi = reading(metrics, "cqi_avg", 11)
+    rsrp = reading(metrics, "rsrp_avg", -85)
+    latency = reading(metrics, "latency_ms", 10)
+    dcr = reading(metrics, "kpi_dcr", 0)
+    rrc_sr = reading(metrics, "kpi_rrc_sr", 100)
 
     scores = {
         "congestion": 0.0,
@@ -292,11 +298,11 @@ def generate_copilot_explanation(metrics: Dict[str, Any], anomaly_status: bool, 
     Generates rich, bilingual executive telecom insights for the AI Copilot.
     """
     cell_id = metrics.get("cell_id", "POUT02_e11_b")
-    prb = round(float(metrics.get("prb_util_dl", 0) or 0), 1)
-    latency = round(float(metrics.get("latency_ms", 10) or 10), 1)
-    dl_mbps = round(float(metrics.get("dl_throughput_mbps", 0) or 0), 1)
-    sinr = round(float(metrics.get("sinr_avg", 18) or 18), 1)
-    ues = int(metrics.get("connected_ues", 0) or 0)
+    prb = round(reading(metrics, "prb_util_dl", 0), 1)
+    latency = round(reading(metrics, "latency_ms", 10), 1)
+    dl_mbps = round(reading(metrics, "dl_throughput_mbps", 0), 1)
+    sinr = round(reading(metrics, "sinr_avg", 18), 1)
+    ues = int(reading(metrics, "connected_ues", 0))
 
     if not anomaly_status:
         return {

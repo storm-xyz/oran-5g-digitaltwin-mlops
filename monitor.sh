@@ -24,7 +24,7 @@ INFLUXDB_ORG="${INFLUXDB_ORG:-oran_lab}"
 INFLUXDB_BUCKET="${INFLUXDB_BUCKET:-five_g_metrics}"
 
 GRAFANA_URL="http://localhost:${GRAFANA_PORT:-3001}"
-MLFLOW_URL="http://localhost:5000"
+MLFLOW_URL="http://localhost/mlflow"
 FASTAPI_URL="http://localhost:${FASTAPI_PORT:-8000}"
 INFLUXDB_URL="http://localhost:8086"
 

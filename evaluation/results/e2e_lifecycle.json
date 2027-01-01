@@ -1,47 +1,46 @@
 {
-  "generated_at": "2026-12-23T21:52:52.235885+00:00",
-  "served_before": "14",
+  "generated_at": "2026-12-30T22:05:32.510142+00:00",
+  "served_before": "150",
   "training": {
-    "registered_version": "15",
-    "promoted": true,
-    "gate": {
-      "promoted": true,
-      "decision": "promoted_better",
-      "reason": "challenger F1 0.9809 >= champion F1 0.9783 + 0.0",
-      "incumbent_version": "14",
-      "incumbent_test_f1": 0.9783174327840416,
-      "challenger_test_f1": 0.9808917197452229
-    },
-    "f1_score": 0.9808917197452229
-  },
-  "second_training": {
-    "registered_version": "16",
+    "registered_version": "154",
     "promoted": false,
     "gate": {
       "promoted": false,
       "decision": "rejected_worse",
-      "reason": "challenger F1 0.9774 < champion F1 0.9794 + 0.0",
-      "incumbent_version": "15",
-      "incumbent_test_f1": 0.9793577981651376,
-      "challenger_test_f1": 0.9773574089997134
+      "reason": "challenger F1 0.9753 < champion F1 0.9794 + 0.002",
+      "incumbent_version": "150",
+      "incumbent_holdout_f1": 0.9794379712131597,
+      "challenger_holdout_f1": 0.9752916952642416
     },
-    "f1_score": 0.9773574089997134
+    "f1_score": 0.9711733658140479
+  },
+  "second_training": {
+    "registered_version": "155",
+    "promoted": false,
+    "gate": {
+      "promoted": false,
+      "decision": "rejected_worse",
+      "reason": "challenger F1 0.9741 < champion F1 0.9790 + 0.002",
+      "incumbent_version": "150",
+      "incumbent_holdout_f1": 0.9789872545642438,
+      "challenger_holdout_f1": 0.9740753543034912
+    },
+    "f1_score": 0.9734726688102894
   },
   "traffic": {
-    "ok": 430,
+    "ok": 623,
     "failed": 0,
     "versions": [
-      "14",
-      "15",
-      "14",
-      "15"
+      "150",
+      "149",
+      "150"
     ]
   },
   "checks": [
     {
       "check": "training registered a new version",
       "passed": true,
-      "detail": "v15"
+      "detail": "v154"
     },
     {
       "check": "reload succeeds",
@@ -51,12 +50,12 @@
     {
       "check": "serving follows the gate decision",
       "passed": true,
-      "detail": "gate=promoted_better served=v15 expected=v15"
+      "detail": "gate=rejected_worse served=v150 expected=v150"
     },
     {
       "check": "rollback succeeds",
       "passed": true,
-      "detail": "v15 -> v14"
+      "detail": "v150 -> v149"
     },
     {
       "check": "predictions use the rolled-back version",
@@ -81,7 +80,7 @@
     {
       "check": "restore original champion",
       "passed": true,
-      "detail": "v15"
+      "detail": "v150"
     },
     {
       "check": "next training can still score the serving champion",
@@ -91,12 +90,12 @@
     {
       "check": "serving follows the second gate decision",
       "passed": true,
-      "detail": "v15"
+      "detail": "v150"
     },
     {
       "check": "no failed /predict during the whole cycle",
       "passed": true,
-      "detail": "ok=430 failed=0"
+      "detail": "ok=623 failed=0"
     }
   ]
 }

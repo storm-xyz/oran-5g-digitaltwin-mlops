@@ -12,9 +12,9 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-import websockets
+from websockets.asyncio.client import connect
 
-from e2e_lifecycle import PROBE, call
+from e2e_lifecycle import KEY, PROBE, call
 
 PROBE = {**PROBE, "cell_id": "ws_load", "kpi_dcr": 2.0, "kpi_rrc_sr": 90.0}  # anomalous -> broadcast
 
@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 async def client(url, stop_at, stats):
     try:
-        async with websockets.connect(url, open_timeout=20) as ws:
+        async with connect(url, open_timeout=20, additional_headers={"X-API-Key": KEY}) as ws:
             stats["connected"] += 1
             count = 0
             while time.time() < stop_at:

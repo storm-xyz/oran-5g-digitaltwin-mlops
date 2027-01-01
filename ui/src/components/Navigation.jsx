@@ -13,7 +13,8 @@ import {
   Zap,
   FileText,
   Bot,
-  ShieldCheck
+  ShieldCheck,
+  Network
 } from 'lucide-react';
 
 export const Navigation = ({
@@ -28,12 +29,14 @@ export const Navigation = ({
   hasOperatorKey = false
 }) => {
   const tabs = [
-    { id: 'overview',    label: 'Overview',          icon: Activity,    badge: null },
+    { id: 'oran5g',      label: '5G O-RAN Lab',      icon: Radio,       badge: 'CORE' },
+    { id: 'srsran',      label: '5G NR Stack',       icon: Network,     badge: 'ZMQ' },
+    { id: 'benchmark',   label: 'Model Arena',       icon: Trophy,      badge: null },
     { id: 'copilot',     label: 'Copilot & HITL',    icon: Bot,         badge: 'AI' },
+    { id: 'overview',    label: 'LTE Overview',      icon: Activity,    badge: null },
     { id: 'network',     label: 'Live Telemetry',    icon: Radio,       badge: wsConnected ? 'LIVE' : null },
     { id: 'topology',    label: 'Cell Topology',     icon: MapPin,      badge: null },
-    { id: 'closedloop',  label: 'Closed-Loop RIC',   icon: Cpu,         badge: anomalyCount > 0 ? String(anomalyCount) : 'xApp' },
-    { id: 'benchmark',   label: 'Model Arena',       icon: Trophy,      badge: null },
+    { id: 'closedloop',  label: 'LTE Closed-Loop',   icon: Cpu,         badge: anomalyCount > 0 ? String(anomalyCount) : 'xApp' },
     { id: 'mlops',       label: 'MLOps Pipeline',    icon: Layers,      badge: null },
     { id: 'predictions', label: 'Predictions & XAI', icon: TrendingUp,  badge: null },
     { id: 'data',        label: 'Data Ingestion',    icon: UploadCloud, badge: null },
@@ -50,7 +53,7 @@ export const Navigation = ({
           {/* Left: Platform Logo & Title */}
           <button
             type="button"
-            onClick={() => onTabChange('overview')}
+            onClick={() => onTabChange('oran5g')}
             className="flex items-center gap-3 text-left cursor-pointer group"
           >
             <div className="relative flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-[#115E59] to-[#0F766E] shadow-md shadow-[#115E59]/15">
@@ -68,7 +71,7 @@ export const Navigation = ({
                 </span>
               </div>
               <p className="text-xs text-[#57534E] hidden sm:block font-medium">
-                MLOps, Digital Twin &amp; Simulated Closed-Loop RIC
+                5G O-RAN Security &amp; Drift-Aware MLOps Platform (+ LTE Harness)
               </p>
             </div>
           </button>

@@ -1,8 +1,8 @@
-# Forecasting — per-cell error on real hourly KPIs
+# Hourly next-reading forecast — per-cell error on real KPIs
 
-Generated 2026-12-21T20:29:11.746943+00:00 by `evaluation/forecast_eval.py` (2000 cells).
+Generated 2026-12-28T15:43:47.718667+00:00 by `evaluation/forecast_eval.py` (2000 cells).
 
-Horizons are hours: the data is hourly, so 5/10/15-minute accuracy is **not validated**.
+Scope: the project forecasts the **next hourly reading** (h = 1), the only horizon the API serves. h = 2 and 3 show how the error grows. The data is hourly, so no shorter horizon is offered or claimed.
 
 | KPI | h | persistence MAE / RMSE | mean6 MAE / RMSE | linear6 MAE / RMSE | best (MAE) |
 |---|---|---|---|---|---|

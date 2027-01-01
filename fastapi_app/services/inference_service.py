@@ -4,16 +4,13 @@ and SHAP root cause explanations.
 """
 
 import logging
-import os
 from datetime import datetime, timezone
 from typing import List, Optional, Tuple, Dict, Any
 import pandas as pd
 from fastapi import HTTPException
 
 from schemas import CellMetricsInput, PredictionResponse, BatchPredictionResponse, RootCauseAnalysis
-from core.prometheus_metrics import record_prediction
 from core.state import model_manager, shap_explainer
-from services.alert_notifier import notify_alert
 
 logger = logging.getLogger(__name__)
 
@@ -57,7 +54,6 @@ def run_prediction(metrics: CellMetricsInput) -> PredictionResponse:
     """Shared prediction logic with model inference and fallback rule-based engine."""
     if not model_manager.is_loaded:
         is_anomaly, anomaly_prob = run_rule_based_check(metrics)
-        record_prediction(is_anomaly)
         return PredictionResponse(
             cell_id=metrics.cell_id,
             is_anomaly=is_anomaly,
@@ -73,7 +69,6 @@ def run_prediction(metrics: CellMetricsInput) -> PredictionResponse:
         # update_state=True: this reading becomes part of the cell's window history.
         predictions, probabilities, X_prepared = model_manager.predict_df_with_features(df, update_state=True)
         is_anomaly = bool(predictions[0])
-        record_prediction(is_anomaly)
 
         if probabilities.ndim == 2 and probabilities.shape[1] >= 2:
             anomaly_prob = float(probabilities[0][1])
@@ -89,38 +84,6 @@ def run_prediction(metrics: CellMetricsInput) -> PredictionResponse:
                     root_cause = RootCauseAnalysis(**explanation)
             except Exception as e:
                 logger.debug(f"SHAP explanation failed for this prediction: {e}")
-
-        # Background replay cycles through 20,250 distinct cell_ids every 2s, so
-        # continuous stream alerts are opt-in (ALERT_STREAM_ENABLED=true) and
-        # throttled globally across all cells (ALERT_STREAM_COOLDOWN_SEC, default 30m).
-        stream_alerts_on = os.getenv("ALERT_STREAM_ENABLED", "false").strip().lower() in ("1", "true", "yes")
-        if stream_alerts_on and is_anomaly:
-            try:
-                alert_threshold = float(os.getenv("ALERT_ANOMALY_THRESHOLD", "0.95"))
-            except ValueError:
-                alert_threshold = 0.95
-            try:
-                stream_cd = int(os.getenv("ALERT_STREAM_COOLDOWN_SEC", "1800"))
-            except ValueError:
-                stream_cd = 1800
-            if anomaly_prob >= alert_threshold:
-                contribs = getattr(root_cause, "contributions", None) or getattr(root_cause, "top_contributors", None)
-                top_feat = contribs[0].feature if contribs else "n/a"
-                notify_alert(
-                    key="stream_anomaly_global",
-                    text=(
-                        f"🚨 O-RAN Stream Anomaly Summary | Cell: {metrics.cell_id} | "
-                        f"Prob: {anomaly_prob:.2%} | Top KPI: {top_feat} | "
-                        f"Model: v{model_manager.model_version or 'heuristic'}"
-                    ),
-                    metadata={
-                        "cell_id": metrics.cell_id,
-                        "anomaly_probability": round(anomaly_prob, 4),
-                        "top_feature": top_feat,
-                        "model_version": model_manager.model_version,
-                    },
-                    cooldown_sec=stream_cd,
-                )
 
         return PredictionResponse(
             cell_id=metrics.cell_id,
